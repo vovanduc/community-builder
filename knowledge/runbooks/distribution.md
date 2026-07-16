@@ -4,7 +4,14 @@ title: Kênh xuất bản & chiến lược phân phối (hub-and-spoke)
 description: Đăng nội dung ở đâu để phủ rộng + làm dày bằng chứng, không dính trùng lặp SEO và không loãng.
 tags: [runbook, distribution, publishing, channels]
 timestamp: 2026-07-16T00:00:00Z
+verified: 2026-07-16 (web research — canonical support DEV/Hashnode/Medium, Viblo active, AWS CB 2026 evidence rules)
 ---
+# Yêu cầu bằng chứng AWS CB 2026 (verify 2026-07-16)
+- Đơn cần **3 link công khai** showcase đóng góp — phần quan trọng nhất của hồ sơ.
+- Cần **≥2 đóng góp thật, trong vòng 12 tháng gần nhất** (đánh giá momentum, không phải thành tích cũ).
+- Mọi bằng chứng phải **public** — không tính private repo, nội dung sau paywall.
+- Loại được tính: blog post/tutorial (có code + architecture diagram), video, OSS, talk, trả lời forum, meetup.
+
 # Nguyên tắc hub-and-spoke
 - **HUB (canonical):** blog trên **tên miền riêng** = bản gốc, nguồn sự thật để nộp hồ sơ. Sở hữu hoàn toàn, không mất khi nền tảng đổi chính sách.
 - **SPOKES (đồng bộ):** đăng lại ở nơi khác **có `rel=canonical` trỏ về hub** → phủ rộng mà không bị Google phạt trùng lặp.
@@ -20,7 +27,7 @@ timestamp: 2026-07-16T00:00:00Z
 ## 2. Nền tảng dev đa lĩnh vực (spoke, phủ rộng)
 - **DEV.to** — cộng đồng dev lớn, hỗ trợ canonical, dễ lan.
 - **Hashnode** — có thể vừa làm hub (custom domain) vừa spoke.
-- **Medium** — reach rộng ngoài giới dev; đặt canonical.
+- **Medium** — reach rộng ngoài giới dev; dùng **"Import a story"** (tự set canonical về hub). Publication đáng nhắm: AWS in Plain English.
 - **Hackernoon / freeCodeCamp News** — biên tập, uy tín cao (freeCodeCamp cần pitch).
 
 ## 3. Kênh CHÍNH CHỦ hãng (spoke — tính bằng chứng trực tiếp cho danh hiệu)
@@ -29,7 +36,10 @@ timestamp: 2026-07-16T00:00:00Z
 - **Google Cloud:** **Google Cloud Community** / **Medium – Google Cloud Community publication** + hoạt động **GDG** → bằng chứng cho Champion Innovators/GDE.
 
 ## 4. Cộng đồng Việt Nam (spoke — đúng định vị "giúp dev Việt")
-- **Viblo** — nền tảng kỹ thuật lớn của dev Việt.
+- **Viblo** (viblo.asia) — nền tảng kỹ thuật lớn nhất của dev Việt, còn hoạt động mạnh (verify 2026-07).
+- **AWS Study Group / First Cloud Journey** (~41k thành viên) — cộng đồng AWS lớn nhất VN; đóng góp ở đây (bài, mentor, talk) = bằng chứng cộng đồng mạnh cho AWS CB.
+- **AWS Community Day Vietnam** (awscommunitydayvn.com) — nộp CFP nói talk = bằng chứng lớp 3 (presentation).
+- **devops.vn** — cộng đồng DevOps VN, đăng event/bài.
 - **Facebook groups / Discord** dev VN, **GDG/AWS UG/Azure UG** địa phương.
 
 ## 5. Video & social (amplify)
