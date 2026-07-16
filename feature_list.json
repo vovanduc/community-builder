@@ -51,6 +51,16 @@
       "dependencies": [
         "F004"
       ]
+    },
+    {
+      "id": "F006",
+      "name": "Content ops — Postiz self-hosted",
+      "description": "Dựng Postiz (OSS, AGPL) quản lý post tập trung: DEV.to/Hashnode/LinkedIn/X/Reddit. Medium/Viblo/Builder Center vẫn đăng tay theo runbook distribution.",
+      "status": "not-started",
+      "evidence": "",
+      "dependencies": [
+        "F004"
+      ]
     }
   ]
 }

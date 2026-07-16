@@ -46,6 +46,11 @@ verified: 2026-07-16 (web research — canonical support DEV/Hashnode/Medium, Vi
 - **YouTube** — clip demo/talk (lớp 3 của content engine).
 - **LinkedIn** (chính, cho hồ sơ chuyên môn) · **X** · **Reddit** (r/aws, r/devops, r/MachineLearning) — kéo về hub.
 
+# Tool quản lý tập trung (chọn 2026-07-16)
+- **Postiz** (github.com/gitroomhq/postiz-app) — open-source AGPL-3.0, self-host không giới hạn tính năng, ~32k sao. Post/schedule tập trung: **DEV.to, Hashnode, WordPress + LinkedIn/X/Reddit/Discord/YouTube** (33 nền tảng). Stack: NestJS + Next.js + Postgres + Redis (docker-compose).
+- **Giới hạn biết trước:** **Medium không còn API công khai** → luôn đăng tay bằng "Import a story" (tự canonical). **Viblo, AWS Builder Center** không có trong Postiz → đăng tay.
+- Alternative nhẹ: CLI `cross-post` / GitHub Actions từ repo blog (Astro/Hugo) tự đẩy DEV+Hashnode kèm canonical — đủ nếu chỉ cần spoke, không cần lịch + social.
+
 # Quy trình mỗi bài
 1. Xuất bản trên **hub** trước (canonical).
 2. Sau 2–3 ngày, đăng spoke (DEV/Hashnode/Medium) với `rel=canonical` → hub.
