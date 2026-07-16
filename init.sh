@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Baseline verify cho repo tri thức/kế hoạch (không phải codebase).
-set -uo pipefail
+set -euo pipefail
 cd "$(dirname "$0")"
 fail=0
 
@@ -38,5 +38,13 @@ sys.exit(0 if not bad else 1)
 PY
 fi
 
-[ "$fail" = 0 ] && echo "== BASELINE OK ==" || echo "== BASELINE FAIL =="
+if [ "$fail" = 0 ]; then
+  echo "== BASELINE OK — repo restartable =="
+  echo "Next steps:"
+  echo "1. Đọc feature_list.json — feature đang in-progress"
+  echo "2. Đọc progress.md + session-handoff.md"
+  echo "3. Làm đúng 1 feature; chạy lại ./init.sh trước khi tuyên bố done"
+else
+  echo "== BASELINE FAIL =="
+fi
 exit $fail

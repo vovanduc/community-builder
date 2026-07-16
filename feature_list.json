@@ -8,35 +8,49 @@
       "name": "Lộ trình + tracker + OKF knowledge",
       "description": "Roadmap AWS-first, tracker Excel 5 sheet, bundle tri thức OKF (domain/decisions/runbooks/gotchas).",
       "status": "done",
-      "evidence": "roadmap/roadmap.md, roadmap/application-calendar.md, tracker/Community_Builder_Tracker.xlsx, knowledge/ (0 broken md links)"
+      "evidence": "roadmap/roadmap.md, roadmap/application-calendar.md, tracker/Community_Builder_Tracker.xlsx, knowledge/ (0 broken md links)",
+      "dependencies": []
     },
     {
       "id": "F002",
       "name": "Content intake + distribution",
       "description": "Phễu phân tích nguồn (content/intake + template), runbook intake & distribution, gotcha nguyên gốc.",
       "status": "done",
-      "evidence": "content/intake/, knowledge/runbooks/content-intake.md, knowledge/runbooks/distribution.md, knowledge/gotchas/originality-attribution.md"
+      "evidence": "content/intake/, knowledge/runbooks/content-intake.md, knowledge/runbooks/distribution.md, knowledge/gotchas/originality-attribution.md",
+      "dependencies": [
+        "F001"
+      ]
     },
     {
       "id": "F003",
       "name": "Harness + CLAUDE.md (dcnet-workflow)",
       "description": "Khởi tạo CLAUDE.md routing + state files + init.sh + docs/specs|plans theo dcnet-workflow.",
-      "status": "in-progress",
-      "evidence": "CLAUDE.md, feature_list.json, progress.md, init.sh, session-handoff.md, docs/specs, docs/plans"
+      "status": "done",
+      "evidence": "validate-harness.mjs 100/100 (2026-07-16, all 25 checks PASS); ./init.sh BASELINE OK; CLAUDE.md, feature_list.json, progress.md, init.sh, session-handoff.md, docs/specs, docs/plans",
+      "dependencies": [
+        "F001"
+      ]
     },
     {
       "id": "F004",
       "name": "Bậc 1 — khởi động content engine",
       "description": "Xuất bản 3–4 bài kỹ thuật có demo thật + repo, log bằng chứng, vào waitlist AWS CB.",
       "status": "not-started",
-      "evidence": ""
+      "evidence": "",
+      "dependencies": [
+        "F002",
+        "F003"
+      ]
     },
     {
       "id": "F005",
       "name": "Nộp AWS Community Builders",
       "description": "Gom community portfolio từ evidence/ và nộp khi cửa mở (hạng mục AI Engineering/Serverless).",
       "status": "not-started",
-      "evidence": ""
+      "evidence": "",
+      "dependencies": [
+        "F004"
+      ]
     }
   ]
 }

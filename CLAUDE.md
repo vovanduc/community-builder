@@ -10,7 +10,7 @@ Xương sống: *đưa AI agent lên production trên cloud*. Định vị: *"ng
 ## Startup workflow (đầu phiên)
 1. Đọc `feature_list.json` (feature đang `in-progress`) + `progress.md` + `session-handoff.md`.
 2. Đọc `knowledge/index.md` (OKF) — progressive disclosure, chỉ mở concept liên quan.
-3. Chạy `./init.sh` (verify nhanh). Hỏng → sửa baseline trước.
+3. Chạy `./init.sh` (verify/test nhanh: file bắt buộc + JSON hợp lệ + link markdown). Hỏng → sửa baseline trước.
 
 ## Nguyên tắc
 - **One feature at a time:** chỉ 1 feature `in-progress`.
