@@ -1,0 +1,32 @@
+# Knowledge — Open Knowledge Format (OKF)
+
+> Lớp tri thức lâu bền của repo, theo chuẩn **OKF v0.1 (Google Cloud, 2026-06-12)** — vendor-neutral: tri thức = thư mục markdown + YAML frontmatter, liên kết dạng graph. Field bắt buộc duy nhất: `type`.
+> **State** nói "đang ở đâu" (dùng tracker/roadmap); **Knowledge** nói "hệ thống *là gì*". Dữ kiện còn đúng ở phiên sau & việc khác → ghi vào đây.
+
+## Bản đồ concept
+
+### domain/ — chương trình & khái niệm
+- [Bức tranh Community Builder toàn cảnh](domain/community-builder-landscape.md)
+- [AWS — Builder Center / Community Builders / Heroes](domain/aws-programs.md)
+- [Google — Innovators / Champion Innovators / GDG / GDE](domain/google-programs.md)
+- [Microsoft — Q&A / MVP / Regional Director](domain/microsoft-programs.md)
+- [Danh hiệu mở rộng — GitHub Stars, Docker, CNCF, HashiCorp…](domain/extended-badges.md)
+- [Glossary](domain/glossary.md)
+
+### decisions/ — ADR
+- [0001 — Bắt đầu bằng AWS Community Builders](decisions/0001-aws-first.md)
+- [0002 — Một xương sống kỹ thuật duy nhất](decisions/0002-single-technical-spine.md)
+- [0003 — Dùng OKF làm lớp tri thức](decisions/0003-okf-knowledge-layer.md)
+
+### runbooks/ — quy trình
+- [Vận hành content engine](runbooks/content-engine.md)
+- [Content intake — phân tích nguồn → nội dung gốc](runbooks/content-intake.md)
+- [Kênh xuất bản & phân phối (hub-and-spoke)](runbooks/distribution.md)
+- [Quy trình nộp đơn & chuẩn bị hồ sơ](runbooks/how-to-apply.md)
+
+### gotchas/ — cạm bẫy
+- [Lỡ cửa mở đơn](gotchas/application-windows.md)
+- [Ranh giới nguyên gốc & ghi nguồn](gotchas/originality-attribution.md)
+
+## Nhật ký
+Xem [log.md](log.md).

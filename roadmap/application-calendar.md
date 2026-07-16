@@ -1,0 +1,28 @@
+# Lịch mở đơn & cơ chế xét — theo dõi
+
+> Cập nhật: 2026-07-16. **Luôn kiểm tra lại trên trang chính thức** — lịch các hãng thay đổi theo năm. Cột "Xác minh" cho biết mức tin cậy hiện tại.
+
+## A. Chương trình CÓ NỘP ĐƠN (chủ động ứng tuyển)
+
+| Chương trình | Cơ chế | Nhịp mở đơn (tham khảo) | Trạng thái hiện tại | Nguồn | Xác minh |
+|---|---|---|---|---|---|
+| **AWS Community Builders** | Nộp đơn, xét 1 lần/năm | ~1 đợt/năm | Đang "Join the waitlist" | https://builder.aws.com/community/community-builders | ✅ Đã đọc trang (2026-07-16) |
+| **Google Cloud Champion Innovators** | Nộp đơn theo hạng mục kỹ thuật GCP | Xét định kỳ trong năm | Kiểm tra trang | https://cloud.google.com/innovators | ⚠️ Cần xác nhận lịch |
+| **CNCF Ambassador** | Nộp đơn | Thường ~2 đợt/năm (VD nửa đầu & cuối năm) | Kiểm tra trang | https://www.cncf.io/people/ambassadors/ | ⚠️ Nhịp theo trí nhớ — cần xác nhận |
+| **HashiCorp Ambassador** | Nộp đơn | Thường mở hằng năm (thường cuối năm/đầu năm) | Kiểm tra trang | https://www.hashicorp.com/community/ambassadors | ⚠️ Cần xác nhận lịch |
+| **Docker Captains** | Nộp đơn / đề cử (rolling) | Nhận liên tục, xét theo đợt | Đang mở nộp ("Apply today") | https://www.docker.com/community/captains/ | ✅ Đã đọc trang (2026-07-16) |
+
+## B. Chương trình CHỈ ĐƯỢC MỜI / ĐỀ CỬ (không nộp — là "hệ quả")
+
+| Chương trình | Cơ chế | Ghi chú | Nguồn |
+|---|---|---|---|
+| **Microsoft MVP** | Đề cử / tự đề cử | Tự đề cử được; cần hồ sơ 12 tháng rộng-sâu-đều. Xét lại hằng năm. | https://mvp.microsoft.com |
+| **AWS Heroes** | Chỉ được mời | Không nộp đơn; AWS chủ động mời dựa trên ảnh hưởng. | https://aws.amazon.com/developer/community/heroes/ |
+| **Google Developer Expert (GDE)** | Referral + phỏng vấn | Cần một GDE/Googler giới thiệu; qua phỏng vấn cộng đồng + kỹ thuật. | https://developers.google.com/community/experts |
+| **GitHub Stars** | Đề cử / nội bộ chọn | Dành cho người có ảnh hưởng OSS & leadership. | https://stars.github.com |
+| **Microsoft Regional Director** | Chỉ được mời | Tầng đỉnh, số lượng rất nhỏ toàn cầu. | https://rd.microsoft.com |
+
+## C. Việc cần làm ngay (không phụ thuộc lịch)
+- [ ] Vào **waitlist AWS Community Builders** hôm nay.
+- [ ] Đánh dấu lịch kiểm tra trang chính thức mỗi tháng cho nhóm A.
+- [ ] Xây bằng chứng song song — để cửa mở là nộp được luôn (đừng lỡ cửa, chờ thêm ~12 tháng).

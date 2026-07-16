@@ -1,0 +1,8 @@
+# Knowledge Log (OKF)
+
+Nhật ký thay đổi tri thức (mới nhất trên cùng).
+
+- 2026-07-16 — Khởi tạo bundle OKF. Ghi: landscape 3 hãng + danh hiệu mở rộng (domain), 3 ADR (aws-first, single-spine, okf-layer), 2 runbook (content-engine, how-to-apply), 1 gotcha (application-windows). Nguồn AWS Community Builders & Docker Captains đã đọc trực tiếp; lịch CNCF/HashiCorp/GCP đánh dấu ⚠️ cần xác nhận.
+- 2026-07-16 — Thêm chiến lược **content intake**: runbook `runbooks/content-intake.md` + gotcha `gotchas/originality-attribution.md`; tạo `content/intake/` (index + template phân tích nguồn). Nối vào content engine (verdict → idea, luôn ghi công nguồn).
+- 2026-07-16 — Thêm runbook **distribution** (hub-and-spoke): blog tên miền riêng làm canonical; spoke DEV.to/Hashnode/Medium + kênh chính chủ hãng (Builder Center/Tech Community/GCP Community) tính bằng chứng trực tiếp; Viblo cho cộng đồng VN; YouTube/LinkedIn/X/Reddit amplify.
+- 2026-07-16 — Init harness theo dcnet-workflow: CLAUDE.md (con trỏ), feature_list.json (F001–F005, 1 in-progress), progress.md, session-handoff.md, init.sh (baseline verify: file bắt buộc + WIP-limit + link md), docs/specs|plans. harness-creator chưa cài → tạo thủ công theo đặc tả skill (không chạy validate-harness.mjs).
