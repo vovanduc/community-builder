@@ -21,3 +21,4 @@ F004 Bậc 1: brainstorm spec bài kỹ thuật #1 (`docs/specs/`) theo xương 
 ## Ghi chú
 - harness-creator ĐÃ có tại `~/.claude/skills/harness-creator` → audit bằng `node .../validate-harness.mjs --target .`.
 - Lịch mở đơn CNCF/HashiCorp/GCP còn ⚠️ cần xác nhận (xem roadmap/application-calendar.md).
+- **AWS CB:** đã vào waitlist (2026-07-16 22:14, evidence/aws-cb-waitlist-2026-07-16.md). Đợt 2026 đã đóng 21/01/2026; đợt sau dự kiến **đầu tháng 1/2027** — sẽ nhận 1 email báo mở đơn (không có email xác nhận waitlist). Check trang chính thức dày hơn từ tháng 12/2026.

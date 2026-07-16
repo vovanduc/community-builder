@@ -6,7 +6,7 @@
 
 | Chương trình | Cơ chế | Nhịp mở đơn (tham khảo) | Trạng thái hiện tại | Nguồn | Xác minh |
 |---|---|---|---|---|---|
-| **AWS Community Builders** | Nộp đơn, xét 1 lần/năm | ~1 đợt/năm | Đang "Join the waitlist" | https://builder.aws.com/community/community-builders | ✅ Đã đọc trang (2026-07-16) |
+| **AWS Community Builders** | Nộp đơn, xét 1 lần/năm | Mở tuần đầu tháng 1, cửa ~2 tuần (đợt 2026 đóng 21/01/2026) → dự kiến đợt sau: **đầu tháng 1/2027** | Đã vào waitlist (2026-07-16) — chờ email báo mở đơn | https://builder.aws.com/community/community-builders | ✅ Đã đọc trang + xác nhận waitlist (2026-07-16) |
 | **Google Cloud Champion Innovators** | Nộp đơn theo hạng mục kỹ thuật GCP | Xét định kỳ trong năm | Kiểm tra trang | https://cloud.google.com/innovators | ⚠️ Cần xác nhận lịch |
 | **CNCF Ambassador** | Nộp đơn | Thường ~2 đợt/năm (VD nửa đầu & cuối năm) | Kiểm tra trang | https://www.cncf.io/people/ambassadors/ | ⚠️ Nhịp theo trí nhớ — cần xác nhận |
 | **HashiCorp Ambassador** | Nộp đơn | Thường mở hằng năm (thường cuối năm/đầu năm) | Kiểm tra trang | https://www.hashicorp.com/community/ambassadors | ⚠️ Cần xác nhận lịch |
@@ -23,6 +23,6 @@
 | **Microsoft Regional Director** | Chỉ được mời | Tầng đỉnh, số lượng rất nhỏ toàn cầu. | https://rd.microsoft.com |
 
 ## C. Việc cần làm ngay (không phụ thuộc lịch)
-- [ ] Vào **waitlist AWS Community Builders** hôm nay.
+- [x] Vào **waitlist AWS Community Builders** — xong 2026-07-16, 22:14 (bằng chứng: [evidence/aws-cb-waitlist-2026-07-16.md](../evidence/aws-cb-waitlist-2026-07-16.md)). Lưu ý: AWS **không gửi email xác nhận**; chỉ nhận **1 email** khi form mở lại.
 - [ ] Đánh dấu lịch kiểm tra trang chính thức mỗi tháng cho nhóm A.
 - [ ] Xây bằng chứng song song — để cửa mở là nộp được luôn (đừng lỡ cửa, chờ thêm ~12 tháng).
