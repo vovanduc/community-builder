@@ -11,7 +11,7 @@ Chọn **AWS Community Builders** làm danh hiệu mục tiêu đầu tiên; cá
 # Lý do
 - Đường ứng tuyển tương đối rõ, chấp nhận người **đang trên hành trình** xây cộng đồng.
 - Bằng chứng cần có (blog, demo GitHub, workshop, mentoring, Q&A, meetup) **tái sử dụng được** cho GDE/MVP/Docker/CNCF/HashiCorp.
-- Hạng mục AI Engineering/Serverless khớp trục "AI agent lên production trên cloud".
+- Hạng mục AI Engineering/Serverless khớp trục "đưa sản phẩm AI lên production trên cloud".
 
 # Đánh đổi
 - AWS CB mở đơn ~1 lần/năm → phải canh cửa (xem [gotcha](../gotchas/application-windows.md)).

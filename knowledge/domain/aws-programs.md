@@ -18,8 +18,8 @@ resource: https://builder.aws.com/community/community-builders
 - Quyền lợi: tiếp cận service team & thông tin sản phẩm mới, webinar hằng tuần, AWS Promotional Credits, hỗ trợ CFP/speaking.
 - **Hạng mục hiện có:** AI Engineering, Containers, Data (databases/analytics), Developer Tools, Cloud Ops, Machine Learning, Network Content & Delivery, Security, Serverless.
 
-# Gợi ý cho xương sống AI-agent
-Chọn hạng mục **AI Engineering** hoặc **Serverless**. Trục "AI agent lên production trên cloud" khớp trực tiếp.
+# Gợi ý cho xương sống sản-phẩm-AI
+Chọn hạng mục **AI Engineering** hoặc **Serverless**. Trục "đưa sản phẩm AI lên production trên cloud" khớp trực tiếp.
 
 # Liên quan
 [Landscape](community-builder-landscape.md) · [ADR 0001 — AWS-first](../decisions/0001-aws-first.md) · [Lịch mở đơn](../../roadmap/application-calendar.md)

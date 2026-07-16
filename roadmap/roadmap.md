@@ -4,9 +4,10 @@
 
 ## 1. Xương sống kỹ thuật (chọn 1, giữ nguyên ≥12 tháng)
 
-**Trục chính:** *Đưa AI agent lên production trên cloud.*
-- **Lớp phụ trợ 1 — DevOps/IaC:** cách triển khai, vận hành, bảo mật agent (Terraform, CI/CD, observability).
-- **Lớp phụ trợ 2 — Cloud nền:** bắt đầu trên **AWS** (Bedrock/AgentCore, Lambda, ECS), đối chiếu sang Azure/GCP khi có góc nhìn kỹ thuật thật.
+**Trục chính:** *Đưa sản phẩm AI lên production trên cloud — build cloud-native, vận hành đáng tin cậy.*
+(AI agent, RAG, GenAI feature… đều là kỹ thuật con bên trong "sản phẩm AI". Góc nhìn độc quyền: dev → devops → cloud infra → lead product — người đã ship và vận hành sản phẩm AI thật.)
+- **Lớp phụ trợ 1 — DevOps/IaC:** cách triển khai, vận hành, bảo mật sản phẩm AI (Terraform, CI/CD, observability).
+- **Lớp phụ trợ 2 — Cloud nền:** kiến trúc **cloud-native by design** (container, IaC, OpenTelemetry, chuẩn mở) — deploy target #1 là **AWS** (Bedrock/AgentCore, Lambda, ECS), đối chiếu sang Azure/GCP/Cloudflare khi có góc nhìn kỹ thuật thật.
 
 > Người ta phải nhớ bạn vì **một câu**, không phải ba từ khóa rời rạc.
 

@@ -1,6 +1,6 @@
 {
   "project": "community-builder-journey",
-  "spine": "Đưa AI agent lên production trên cloud (AWS-first)",
+  "spine": "Đưa sản phẩm AI lên production trên cloud — build cloud-native, vận hành đáng tin cậy (AWS-first)",
   "wip_limit": 1,
   "features": [
     {

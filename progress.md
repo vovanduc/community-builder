@@ -16,7 +16,7 @@
 - (không có — chọn F004 để bắt đầu)
 
 ## Recommended Next Step
-F004 Bậc 1: brainstorm spec bài kỹ thuật #1 (`docs/specs/`) theo xương sống "AI agent lên production trên AWS"; flip F004 → in-progress.
+F004 Bậc 1: brainstorm spec bài kỹ thuật #1 (`docs/specs/`) theo xương sống "đưa sản phẩm AI lên production trên cloud" (AWS-first); flip F004 → in-progress.
 
 ## Ghi chú
 - harness-creator ĐÃ có tại `~/.claude/skills/harness-creator` → audit bằng `node .../validate-harness.mjs --target .`.

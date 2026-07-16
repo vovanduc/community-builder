@@ -5,7 +5,7 @@ source_url: <url>
 source_author: <tác giả/kênh>
 source_type: blog | youtube | talk | docs | paper
 date_analyzed: YYYY-MM-DD
-spine_fit: 0-5          # độ hợp với "AI agent lên production trên cloud"
+spine_fit: 0-5          # độ hợp với "đưa sản phẩm AI lên production trên cloud"
 verdict: learn-rebuild | remix | reference | skip
 tags: []
 ---
@@ -19,7 +19,7 @@ tags: []
 - (điều gì khiến nguồn này nổi bật so với những gì bạn đã biết)
 
 # 3. Độ hợp xương sống & tính học được
-- Hợp trục AI-agent-on-cloud? vì sao:
+- Hợp trục sản-phẩm-AI-lên-production-trên-cloud? vì sao:
 - Có làm lại hands-on được không? cần gì (SDK, account, dữ liệu):
 
 # 4. Góc "biến tấu thành của bạn" (chọn ≥1)

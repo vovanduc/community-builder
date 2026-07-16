@@ -1,7 +1,7 @@
 ---
 type: domain
 title: Cloudflare — Community MVP & Developer Champs
-description: Chương trình danh hiệu cộng đồng của Cloudflare, yêu cầu, cách nominate, độ khớp với xương sống AI-agent-lên-cloud.
+description: Chương trình danh hiệu cộng đồng của Cloudflare, yêu cầu, cách nominate, độ khớp với xương sống sản-phẩm-AI-lên-cloud.
 tags: [domain, cloudflare, mvp, developer-champs, community-program]
 timestamp: 2026-07-16T00:00:00Z
 verified: 2026-07-16 (web research — forum chính chủ chặn fetch, dữ liệu từ search snippets các thread Meta/Developers trên community.cloudflare.com)
@@ -17,7 +17,7 @@ Ghi nhận người giúp đỡ cộng đồng trên **forum community.cloudflar
 ## Developer Champs
 Nhánh cho dev: đóng góp **Workers ecosystem** — tutorial, code sample, giúp người khác trong Workers community/Discord.
 
-# Độ khớp xương sống ("AI agent lên production trên cloud")
+# Độ khớp xương sống ("đưa sản phẩm AI lên production trên cloud")
 **Khớp mạnh — ứng viên #2 sau AWS.** Cloudflare có stack agent riêng: **Agents SDK, Workers AI, AI Gateway, Durable Objects, Vectorize** — cùng đề tài bài viết "đưa agent lên production" chỉ đổi runtime. Một bài AWS có thể có bài chị em phiên bản Cloudflare Workers → 1 công nghiên cứu, 2 nguồn bằng chứng cho 2 chương trình.
 
 # Chiến thuật

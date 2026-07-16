@@ -1,9 +1,9 @@
-# Community Builder Journey — Cloud × AI Agent
+# Community Builder Journey — Đưa sản phẩm AI lên production
 
 > Repo tổng hợp **nội dung + lộ trình + bằng chứng** trên hành trình trở thành *Community Builder* của một developer/PO Việt Nam.
-> Một xương sống kỹ thuật duy nhất — **đưa AI agent lên production trên cloud** — dùng chung cho mọi danh hiệu (AWS, Google, Microsoft và hơn thế).
+> Một xương sống kỹ thuật duy nhất — **đưa sản phẩm AI lên production trên cloud, build cloud-native, vận hành đáng tin cậy** — dùng chung cho mọi danh hiệu (AWS, Google, Microsoft và hơn thế).
 
-**Định vị (một câu):** *"Người giúp developer Việt Nam xây và vận hành hệ thống cloud/AI đáng tin cậy."*
+**Định vị (một câu):** *"Người giúp dev Việt Nam đưa sản phẩm AI ra production — không chỉ demo."*
 Danh hiệu là **hệ quả**, không phải mục tiêu.
 
 ---
