@@ -34,9 +34,9 @@
     {
       "id": "F004",
       "name": "Bậc 1 — khởi động content engine",
-      "description": "Xuất bản 3–4 bài kỹ thuật có demo thật + repo, log bằng chứng, vào waitlist AWS CB.",
-      "status": "not-started",
-      "evidence": "",
+      "description": "Xuất bản 3–4 bài kỹ thuật có demo thật + repo, log bằng chứng, vào waitlist AWS CB. Chủ đề đã chốt: series 4 bài 'Cloudflare Drop teardown + clone open-source' (deploy CF → AWS → agent-first/MCP), xem content/index.md.",
+      "status": "in-progress",
+      "evidence": "Waitlist AWS CB: evidence/aws-cb-waitlist-2026-07-16.md. Spec bài #1: docs/specs/2026-07-16-bai-1-drop-teardown-clone-design.md (chờ user duyệt). Intake: content/intake/2026-07-16-cloudflare-drop.md.",
       "dependencies": [
         "F002",
         "F003"

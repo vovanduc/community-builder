@@ -1,7 +1,7 @@
 ---
 title: <Tiêu đề bài>
 date: YYYY-MM-DD
-topic: AI Agent × Cloud   # giữ đúng xương sống
+topic: <chủ đề>           # bám xương sống: đưa sản phẩm AI lên production trên cloud
 status: draft             # idea | draft | published
 serves: [aws-cb]          # danh hiệu mà nội dung này phục vụ
 ---

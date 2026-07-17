@@ -11,12 +11,15 @@
 - F001 Lộ trình + tracker + OKF knowledge — done.
 - F002 Content intake + distribution — done.
 - F003 Harness + CLAUDE.md (dcnet-workflow) — done (evidence: audit 100/100, 2026-07-16).
+- Vào waitlist AWS CB (2026-07-16 22:14) — evidence/aws-cb-waitlist-2026-07-16.md; đợt sau dự kiến 01/2027.
+- Chốt trục mới (ADR 0002 update): "đưa sản phẩm AI lên production trên cloud — build cloud-native, vận hành đáng tin cậy"; hạng mục AWS CB = AI Engineering.
+- Chốt chủ đề F004: series 4 bài "Cloudflare Drop teardown + clone" (intake + content/index.md); spec bài #1 đã viết.
 
 ## Đang làm
-- (không có — chọn F004 để bắt đầu)
+- **F004 (in-progress)** — bài #1: spec tại `docs/specs/2026-07-16-bai-1-drop-teardown-clone-design.md`, **CHỜ USER DUYỆT** (user hẹn review 2026-07-17).
 
 ## Recommended Next Step
-F004 Bậc 1: brainstorm spec bài kỹ thuật #1 (`docs/specs/`) theo xương sống "đưa sản phẩm AI lên production trên cloud" (AWS-first); flip F004 → in-progress.
+User duyệt spec bài #1 → gọi `superpowers:writing-plans` viết plan vào `docs/plans/` → implement clone (worktree/repo riêng) + viết bài.
 
 ## Ghi chú
 - harness-creator ĐÃ có tại `~/.claude/skills/harness-creator` → audit bằng `node .../validate-harness.mjs --target .`.

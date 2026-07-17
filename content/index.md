@@ -14,7 +14,11 @@ Nơi soạn & lưu bài viết. Mỗi nội dung đi qua 3 lớp: **blog → rep
 
 | Ngày | Tiêu đề | Chủ đề | Trạng thái | Link |
 |---|---|---|---|---|
-| _(ví dụ)_ 2026-07 | Xây AI agent đầu tiên trên AWS Bedrock AgentCore | AI Agent × Cloud | idea | — |
+| 2026-07 | **Bài #1** — Teardown Cloudflare Drop + dựng clone open-source (lõi portable, chạy local) | Serverless × Product teardown | draft (spec: [design](../docs/specs/2026-07-16-bai-1-drop-teardown-clone-design.md)) | — |
+| 2026-08 | **Bài #2** — Deploy clone lên Cloudflare (Workers + R2 + KV) | Serverless × Cloudflare | idea | — |
+| 2026-08 | **Bài #3** — Deploy clone lên AWS serverless (S3+CloudFront+Lambda+DynamoDB TTL) + so sánh chi phí/độ trễ/DX với Cloudflare | Serverless × AWS | idea | — |
+| 2026-09 | **Bài #4** — Agent-first by design: llms.txt + API + MCP server để AI agent tự deploy site lên clone | AI Engineering × AX | idea | — |
+| backlog | AI Event Triage — pipeline event → Bedrock phân loại → cảnh báo (structured output, DLQ, cost/latency) | AI Engineering × Serverless | idea | — |
 | | | | | |
 
 > Tạo bài mới: copy `_template.md` thành `YYYY-MM-DD-tieu-de.md`.

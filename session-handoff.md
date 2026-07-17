@@ -3,10 +3,10 @@
 **Last Updated:** 2026-07-16
 
 ## Current Objective
-**F004 — Khởi động content engine (Bậc 1).** Mục tiêu: 3–4 bài kỹ thuật có demo thật + repo, log bằng chứng vào evidence/, vào waitlist AWS CB.
+**F004 (in-progress) — Khởi động content engine (Bậc 1).** Chủ đề đã chốt: series 4 bài **"Cloudflare Drop teardown + clone open-source"** — #1 teardown+clone local, #2 deploy Cloudflare, #3 deploy AWS serverless + benchmark, #4 agent-first (llms.txt/API/MCP, kéo về ngăn AI Engineering). Waitlist AWS CB đã vào (2026-07-16).
 
 ## Recommended Next Step
-Flip F004 → in-progress, chọn đề tài bài #1 theo `roadmap/roadmap.md` (xương sống: đưa sản phẩm AI lên production trên cloud, AWS-first), brainstorm spec vào `docs/specs/`.
+**User đang nợ review spec bài #1** (`docs/specs/2026-07-16-bai-1-drop-teardown-clone-design.md`, hẹn 2026-07-17). Duyệt xong → `superpowers:writing-plans` (plan vào `docs/plans/`) → implement clone + viết bài. Điểm cần chốt trong/sau review: tên repo clone (check trùng GitHub/npm), hub blog (Hashnode custom domain hay DEV.to canonical tạm).
 
 ## Files
 - `feature_list.json` — trạng thái feature (F004 not-started, deps F002+F003)

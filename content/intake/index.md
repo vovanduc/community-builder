@@ -20,4 +20,5 @@ Nơi lưu phân tích các nguồn bạn đọc/xem (bài viết, YouTube, talk.
 | Ngày | Nguồn | Loại | Hợp xương sống? | Verdict | Góc biến tấu | Đã thành idea? |
 |---|---|---|---|---|---|---|
 | _(ví dụ)_ 2026-07-18 | (url bài/video) | Blog/YouTube | 4/5 | remix | Chạy trên AWS + benchmark chi phí | [ ] |
+| 2026-07-16 | [Cloudflare Drop](https://www.cloudflare.com/drop/) ([phân tích](2026-07-16-cloudflare-drop.md)) | Docs/Product | 4/5 | learn-rebuild | Clone open-source + deploy CF & AWS + agent-first (MCP) | [x] |
 | | | | | | | |
