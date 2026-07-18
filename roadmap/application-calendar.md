@@ -1,6 +1,6 @@
 # Lịch mở đơn & cơ chế xét — theo dõi
 
-> Cập nhật: 2026-07-16. **Luôn kiểm tra lại trên trang chính thức** — lịch các hãng thay đổi theo năm. Cột "Xác minh" cho biết mức tin cậy hiện tại.
+> Cập nhật: 2026-07-18. **Luôn kiểm tra lại trên trang chính thức** — lịch các hãng thay đổi theo năm. Cột "Xác minh" cho biết mức tin cậy hiện tại.
 
 ## A. Chương trình CÓ NỘP ĐƠN (chủ động ứng tuyển)
 
@@ -22,7 +22,14 @@
 | **GitHub Stars** | Đề cử / nội bộ chọn | Dành cho người có ảnh hưởng OSS & leadership. | https://stars.github.com |
 | **Microsoft Regional Director** | Chỉ được mời | Tầng đỉnh, số lượng rất nhỏ toàn cầu. | https://rd.microsoft.com |
 
-## C. Việc cần làm ngay (không phụ thuộc lịch)
+## C. Sự kiện / thử thách một lần (không phải title program — cân nhắc như bàn đạp)
+
+| Sự kiện | Là gì | Thời hạn | Giá trị với lộ trình | Nguồn | Xác minh |
+|---|---|---|---|---|---|
+| **AI Riser Vietnam 2026** (Google) | Thử thách build ứng dụng bằng Google AI Studio/Gemini (#VibeCoding, #BuildwithGoogleAI); 10 chủ đề; training + cộng đồng builder VN; chứng nhận online | Đăng ký **18/07–30/08/2026**; kickoff **01/08/2026** | KHÔNG phải title program. Giá trị gián tiếp: (1) chân trong hệ sinh thái Google VN → đường tới referral GDE / Champion Innovators; (2) nguyên liệu content nếu build đúng trục "AI lên production" (deploy thật, không dừng ở demo); (3) networking builder VN. Rủi ro: phân tán F004 nếu sa đà — đăng ký free trước, quyết mức đầu tư sau. | https://goo.gle/airiservietnam (→ rsvp.withgoogle.com/events/airiservietnam) · kickoff: http://goo.gle/airiservietnamkickoff | ✅ Link redirect về trang RSVP chính chủ Google (kiểm tra 2026-07-18) |
+
+## D. Việc cần làm ngay (không phụ thuộc lịch)
 - [x] Vào **waitlist AWS Community Builders** — xong 2026-07-16, 22:14 (bằng chứng: [evidence/aws-cb-waitlist-2026-07-16.md](../evidence/aws-cb-waitlist-2026-07-16.md)). Lưu ý: AWS **không gửi email xác nhận**; chỉ nhận **1 email** khi form mở lại.
 - [ ] Đánh dấu lịch kiểm tra trang chính thức mỗi tháng cho nhóm A.
 - [ ] Xây bằng chứng song song — để cửa mở là nộp được luôn (đừng lỡ cửa, chờ thêm ~12 tháng).
+- [ ] **Quyết định AI Riser Vietnam 2026 trước 30/08/2026** — đăng ký free thì làm sớm (trước kickoff 01/08 càng tốt); mức đầu tư thêm chỉ quyết sau khi bài #1 F004 xong.
