@@ -1,6 +1,6 @@
 # Lịch mở đơn & cơ chế xét — theo dõi
 
-> Cập nhật: 2026-07-18. **Luôn kiểm tra lại trên trang chính thức** — lịch các hãng thay đổi theo năm. Cột "Xác minh" cho biết mức tin cậy hiện tại.
+> Cập nhật: 2026-07-20. **Luôn kiểm tra lại trên trang chính thức** — lịch các hãng thay đổi theo năm. Cột "Xác minh" cho biết mức tin cậy hiện tại.
 
 ## A. Chương trình CÓ NỘP ĐƠN (chủ động ứng tuyển)
 
@@ -27,9 +27,11 @@
 | Sự kiện | Là gì | Thời hạn | Giá trị với lộ trình | Nguồn | Xác minh |
 |---|---|---|---|---|---|
 | **AI Riser Vietnam 2026** (Google) | Thử thách build ứng dụng bằng Google AI Studio/Gemini (#VibeCoding, #BuildwithGoogleAI); 10 chủ đề; training + cộng đồng builder VN; chứng nhận online. Cơ chế tier: Bronze (nộp form: link AI Studio + video demo ≤2' + post LinkedIn) → Silver top 500 (chấm 100đ ý tưởng + 10đ tích hợp Google tech + 10đ **deploy Cloud Run/Google Play**) → Gold top 50 (ưu tiên app có user thật) → Platinum top 10. 1 email = 1 bài nộp; team OK (1 swag). Chạy 01–30/08/2026. | Đăng ký **18/07–30/08/2026**; kickoff **01/08/2026** | KHÔNG phải title program. Giá trị gián tiếp: (1) chân trong hệ sinh thái Google VN → đường tới referral GDE / Champion Innovators; (2) nguyên liệu content nếu build đúng trục "AI lên production" (deploy thật, không dừng ở demo); (3) networking builder VN. Rủi ro: phân tán F004 nếu sa đà — đăng ký free trước, quyết mức đầu tư sau. | https://goo.gle/airiservietnam (→ rsvp.withgoogle.com/events/airiservietnam) · kickoff: http://goo.gle/airiservietnamkickoff | ✅ Link redirect về trang RSVP chính chủ Google (kiểm tra 2026-07-18) |
+| **Google Cloud Arcade Facilitator 2026** (cohort 2) | Chương trình học gamified trên Google Skills: cày Arcade games + skill badges đổi điểm → swag; kèm free credits pass. Tham gia vai trò **user/learner** dưới 1 facilitator team. Vai trò **Facilitator** (giá trị community-builder thật sự) là closed program — tuyển qua interest form nhiều đợt/năm. Chạy 13/07–14/09/2026. | Form user đóng **20/07/2026** — **ĐÃ ĐĂNG KÝ 2026-07-20** ([bằng chứng](../evidence/arcade-facilitator-enrolment-2026-07-20.md)); chờ email 24–48h | Giá trị phụ: credits free + quen hệ sinh thái Google Skills/GEAR badge. KHÔNG cam kết cày milestone (trùng timeline F007 AI Riser — ưu tiên AI Riser). Dài hạn: điền **facilitator interest form** cho cohort sau. | https://rsvp.withgoogle.com/events/arcade-facilitator/enrol | ✅ Đã đọc trang enrol + FAQs + points system (2026-07-20) |
 
 ## D. Việc cần làm ngay (không phụ thuộc lịch)
 - [x] Vào **waitlist AWS Community Builders** — xong 2026-07-16, 22:14 (bằng chứng: [evidence/aws-cb-waitlist-2026-07-16.md](../evidence/aws-cb-waitlist-2026-07-16.md)). Lưu ý: AWS **không gửi email xác nhận**; chỉ nhận **1 email** khi form mở lại.
 - [ ] Đánh dấu lịch kiểm tra trang chính thức mỗi tháng cho nhóm A.
 - [ ] Xây bằng chứng song song — để cửa mở là nộp được luôn (đừng lỡ cửa, chờ thêm ~12 tháng).
 - [ ] **AI Riser Vietnam 2026 — ĐÃ QUYẾT THAM GIA (2026-07-18, backlog F007).** Việc ngay: user tự đăng ký tại goo.gle/airiservietnam + RSVP kickoff 01/08; chốt ý tưởng trước 01/08. Hồ sơ đầy đủ: [ai-riser-vietnam-2026.md](ai-riser-vietnam-2026.md).
+- [x] **Arcade Facilitator 2026 — đã đăng ký user enrolment (2026-07-20)** ([bằng chứng](../evidence/arcade-facilitator-enrolment-2026-07-20.md)). Việc tiếp: (1) canh email từ `googlecloudedu-noreply@google.com` trong 24–48h (check SPAM/Promotions; email chỉ gửi 1 lần → star ngay); (2) lấy credits pass theo hướng dẫn trong email; (3) dài hạn: điền **facilitator interest form** (link trong FAQ trang event) cho cohort sau.

@@ -7,6 +7,7 @@ Trung tâm gom **mọi bằng chứng cộng đồng** để khi nộp danh hi�
 | Ngày | Loại | Tiêu đề / Mô tả | Chủ đề | Link công khai | Tác động | Phục vụ |
 |---|---|---|---|---|---|---|
 | _(ví dụ)_ 2026-07-20 | Blog | Build AI agent trên AWS | AI×Cloud | (url) | 1.2k views | AWS CB, MVP |
+| 2026-07-20 | Community | Đăng ký Google Cloud Arcade Facilitator 2026 (user/learner) — [chi tiết](arcade-facilitator-enrolment-2026-07-20.md) | Google Cloud | rsvp.withgoogle.com/events/arcade-facilitator | Chờ email 24–48h (credits pass) | GDE / Champion Innovators (gián tiếp) |
 | | | | | | | |
 
 ## Thư mục con
