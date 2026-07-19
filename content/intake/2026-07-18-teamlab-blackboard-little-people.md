@@ -43,6 +43,26 @@ tags: [game, agent-simulation, gemini, ai-riser-2026, canvas, cloud-run, F007]
 - Đóng góp GỐC: chủ đề làng quê Việt Nam + cơ chế AI-native (vẽ-gì-cũng-sống bằng Gemini vision, nhân vật có tính cách LLM, lệnh tiếng Việt) + bản web công khai ai cũng chơi được (bản gốc chỉ có tại chỗ lắp đặt).
 - Ghi công: giới thiệu là "lấy cảm hứng từ dòng tác phẩm Little People của teamLab" + link nguồn khi viết bài/post.
 
+# 5b. Đối chiếu bản tổng hợp ChatGPT của user (đọc 2026-07-19, link share)
+
+Nguồn: https://chatgpt.com/share/6a5c942d-21f4-83ec-bcd3-c921eaf1712b — user đã brainstorm trước với ChatGPT. Nội dung chính:
+
+**Ý tưởng gameplay (hội tụ với phân tích trên):**
+- "Living World" god-game touch-first, không level/thắng thua; chuỗi nhân-quả: mây→mưa→mầm→hoa→người chạy tới; kéo mặt trời → chu kỳ ngày/đêm (NPC ngủ, bật đèn, đốt lửa); sông→cá→câu cá; nhà→cửa mở→gia đình đi dạo.
+- **Thế giới bền vững (persistent):** hôm qua trồng mầm, hôm nay thành cây, tuần sau ra quả — NPC tới hái. → Hook giữ user quay lại (đúng tiêu chí Gold "active user engagement").
+- NPC có personality (Farmer thích cây/nước/bò; Child thích bướm/hoa/cầu vồng); hướng xa: LLM cho NPC suy nghĩ theo mục tiêu thay vì state machine cứng.
+- Multiplayer cùng-tạo-thế-giới (2–4 người, không PvP).
+
+**Tầm nhìn dài hạn (của user, giữ làm định hướng SAU event):**
+- "Interactive Ecosystem Engine" → đổi asset ra Village/Aquarium/Farm/Dinosaur/Space/Smart City…
+- Chiến lược open-core: engine MIT → plugin architecture → asset marketplace → enterprise (theo mẫu Godot/GitLab/Grafana). "Vàng" ở content/AI/asset/community (80%), không ở engine (20%).
+- Stack: **web-first** (React + PixiJS/Phaser), **core simulation bằng TypeScript tách khỏi renderer** (web = canvas, mobile/kiosk = Godot renderer sau); save format **JSON để AI đọc/sinh được**; multiplayer server Go/Rust sync state-diff; backend Go+Postgres+Redis+S3.
+- Ý đắt nhất cho AI Riser: **"Prompt → Generate World → JSON → Engine"** — mô tả thế giới bằng ngôn ngữ tự nhiên, AI sinh world JSON, engine render. Với Gemini structured output đây là feature khả thi trong scope 1 tháng.
+
+**Điểm KHÁC quan điểm (đã nêu với user):** ChatGPT khuyên SDK-first (repo đầu là engine, game chỉ là example). Với deadline 30/08 thì NGƯỢC LẠI: demo-first — build game hoàn chỉnh trước, trích SDK sau khi có cộng đồng quan tâm. Platform-ization sớm là bẫy scope. Godot/multiplayer real-time: KHÔNG làm trong tháng 8.
+
+**Slice chốt cho AI Riser (đề xuất):** web app PixiJS + core sim TypeScript, skin làng quê VN, persistent world, 3 feature Gemini: (1) vẽ-gì-cũng-sống (vision), (2) NPC personality + thoại (text), (3) tả-thế-giới-bằng-tiếng-Việt → world JSON (structured output). Build trong AI Studio, deploy Cloud Run. SDK open-source = giai đoạn sau, đồng thời là evidence OSS cho hồ sơ CB.
+
 # 6. Verdict & hành động tiếp
 
 - Verdict: **remix** — không clone y nguyên; xây sandbox "bảng làng" AI-native lấy cảm hứng từ cơ chế gốc.
