@@ -22,6 +22,7 @@
 User duyệt spec bài #1 → gọi `superpowers:writing-plans` viết plan vào `docs/plans/` → implement clone (worktree/repo riêng) + viết bài.
 
 ## Ghi chú
+- **AI Riser Vietnam 2026 (Google): ĐÃ QUYẾT THAM GIA** (2026-07-18) → backlog F007, hồ sơ event đầy đủ tại `roadmap/ai-riser-vietnam-2026.md`. Việc user cần tự làm: đăng ký goo.gle/airiservietnam + RSVP kickoff 01/08. Cần chốt ý tưởng trước 01/08; target Gold (cần user thật + deploy Cloud Run).
 - harness-creator ĐÃ có tại `~/.claude/skills/harness-creator` → audit bằng `node .../validate-harness.mjs --target .`.
 - Lịch mở đơn CNCF/HashiCorp/GCP còn ⚠️ cần xác nhận (xem roadmap/application-calendar.md).
 - **AWS CB:** đã vào waitlist (2026-07-16 22:14, evidence/aws-cb-waitlist-2026-07-16.md). Đợt 2026 đã đóng 21/01/2026; đợt sau dự kiến **đầu tháng 1/2027** — sẽ nhận 1 email báo mở đơn (không có email xác nhận waitlist). Check trang chính thức dày hơn từ tháng 12/2026.

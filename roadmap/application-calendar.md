@@ -32,4 +32,4 @@
 - [x] Vào **waitlist AWS Community Builders** — xong 2026-07-16, 22:14 (bằng chứng: [evidence/aws-cb-waitlist-2026-07-16.md](../evidence/aws-cb-waitlist-2026-07-16.md)). Lưu ý: AWS **không gửi email xác nhận**; chỉ nhận **1 email** khi form mở lại.
 - [ ] Đánh dấu lịch kiểm tra trang chính thức mỗi tháng cho nhóm A.
 - [ ] Xây bằng chứng song song — để cửa mở là nộp được luôn (đừng lỡ cửa, chờ thêm ~12 tháng).
-- [ ] **Quyết định AI Riser Vietnam 2026 trước 30/08/2026** — đăng ký free thì làm sớm (trước kickoff 01/08 càng tốt); mức đầu tư thêm chỉ quyết sau khi bài #1 F004 xong.
+- [ ] **AI Riser Vietnam 2026 — ĐÃ QUYẾT THAM GIA (2026-07-18, backlog F007).** Việc ngay: user tự đăng ký tại goo.gle/airiservietnam + RSVP kickoff 01/08; chốt ý tưởng trước 01/08. Hồ sơ đầy đủ: [ai-riser-vietnam-2026.md](ai-riser-vietnam-2026.md).
