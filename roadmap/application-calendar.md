@@ -11,6 +11,7 @@
 | **CNCF Ambassador** | Nộp đơn | Thường ~2 đợt/năm (VD nửa đầu & cuối năm) | Kiểm tra trang | https://www.cncf.io/people/ambassadors/ | ⚠️ Nhịp theo trí nhớ — cần xác nhận |
 | **HashiCorp Ambassador** | Nộp đơn | Thường mở hằng năm (thường cuối năm/đầu năm) | Kiểm tra trang | https://www.hashicorp.com/community/ambassadors | ⚠️ Cần xác nhận lịch |
 | **Docker Captains** | Nộp đơn / đề cử (rolling) | Nhận liên tục, xét theo đợt | Đang mở nộp ("Apply today") | https://www.docker.com/community/captains/ | ✅ Đã đọc trang (2026-07-16) |
+| **Cloudflare Developer Expert** | Nộp form (rolling) | Nhận liên tục — nhưng blog announce duy nhất 12/2021, không thấy cohort mới → kỳ vọng thấp | **ĐÃ NỘP 2026-07-20**, nhận auto-reply "rolling basis" ([bằng chứng](../evidence/cloudflare-programs-2026-07-20.md)) | https://www.cloudflare.com/developer-expert-program | ✅ Form live + auto-reply nhận 2026-07-20 |
 
 ## B. Chương trình CHỈ ĐƯỢC MỜI / ĐỀ CỬ (không nộp — là "hệ quả")
 
@@ -21,6 +22,7 @@
 | **Google Developer Expert (GDE)** | Referral + phỏng vấn | Cần một GDE/Googler giới thiệu; qua phỏng vấn cộng đồng + kỹ thuật. | https://developers.google.com/community/experts |
 | **GitHub Stars** | Đề cử / nội bộ chọn | Dành cho người có ảnh hưởng OSS & leadership. | https://stars.github.com |
 | **Microsoft Regional Director** | Chỉ được mời | Tầng đỉnh, số lượng rất nhỏ toàn cầu. | https://rd.microsoft.com |
+| **Cloudflare MVP & Champs** | Công nhận theo đóng góp (nomination mở theo quý, xét thường niên) | KHÔNG nộp trực tiếp. Track: MVP (forum) / Champ (Discord). Đã join Discord + forum + Innovator (2026-07-20). Interest form: https://forms.gle/6EFdaHLgdEbweU1c7. Quyền lợi: free Business/Ent account, hỗ trợ meetup VN (pizza + expert). Canh thêm: Champions relaunch hè 2026. | https://community.cloudflare.com/t/about-the-cloudflare-community-mvp-champs-programs/785041 |
 
 ## C. Sự kiện / thử thách một lần (không phải title program — cân nhắc như bàn đạp)
 

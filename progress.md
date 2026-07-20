@@ -22,6 +22,7 @@
 User duyệt spec bài #1 → gọi `superpowers:writing-plans` viết plan vào `docs/plans/` → implement clone (worktree/repo riêng) + viết bài.
 
 ## Ghi chú
+- **Cloudflare programs (2026-07-20):** đã nộp Developer Expert (auto-reply "rolling", kỳ vọng thấp), join Innovator + Discord + forum. Track chính: **MVP & Champs** — công nhận theo đóng góp (forum/Discord/blog/meetup), khớp F004 series Drop. Evidence: evidence/cloudflare-programs-2026-07-20.md. Canh: Champions relaunch hè 2026, Birthday Week ~Q3.
 - **Arcade Facilitator 2026 (Google Cloud): đã đăng ký user enrolment 2026-07-20** (evidence/arcade-facilitator-enrolment-2026-07-20.md). Chờ email 24–48h từ `googlecloudedu-noreply@google.com` (chỉ gửi 1 lần → star ngay; check SPAM/Promotions) để lấy free credits pass. KHÔNG cam kết cày milestone — trùng timeline F007 AI Riser, ưu tiên AI Riser. Dài hạn: điền facilitator interest form (closed program) cho cohort sau.
 - **AI Riser Vietnam 2026 (Google): ĐÃ QUYẾT THAM GIA** (2026-07-18) → backlog F007, hồ sơ event đầy đủ tại `roadmap/ai-riser-vietnam-2026.md`. Việc user cần tự làm: đăng ký goo.gle/airiservietnam + RSVP kickoff 01/08. Cần chốt ý tưởng trước 01/08; target Gold (cần user thật + deploy Cloud Run).
 - harness-creator ĐÃ có tại `~/.claude/skills/harness-creator` → audit bằng `node .../validate-harness.mjs --target .`.
