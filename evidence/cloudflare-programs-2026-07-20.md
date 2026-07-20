@@ -9,7 +9,7 @@
 ## MVP & Champs — track chính (không nộp đơn trực tiếp)
 - Thể lệ: https://community.cloudflare.com/t/about-the-cloudflare-community-mvp-champs-programs/785041
 - Cơ chế: công nhận dựa trên **đóng góp bền vững** (đánh giá thường niên, nomination mở theo quý). 2 track: Community MVP (forum) / Developer Champ (Discord).
-- Interest form ("tell us about yourself"): https://forms.gle/6EFdaHLgdEbweU1c7 — không bảo đảm vào, chỉ để được biết tên.
+- Interest form ("tell us about yourself"): https://forms.gle/6EFdaHLgdEbweU1c7 — **HOÃN NỘP (quyết định 2026-07-20)**: form bắt buộc link bằng chứng đóng góp, hồ sơ hiện tại rỗng. Nộp lại **sau khi publish bài #1–2 series Drop + có forum/Discord answers** (nomination mở theo quý — không mất cửa).
 - Quyền lợi: free Business/Enterprise/Pro (non-commercial), direct access product/eng teams, **hỗ trợ tổ chức meetup tại VN** (pizza + expert).
 - Cách tích điểm khớp F004: trả lời [topic chưa có reply](https://community.cloudflare.com/search?q=status%3Anoreplies%20order%3Alatest), blog/tutorial (series Drop), meetup ≥1/quý (dài hạn).
 

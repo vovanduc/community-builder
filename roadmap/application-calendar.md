@@ -22,7 +22,7 @@
 | **Google Developer Expert (GDE)** | Referral + phỏng vấn | Cần một GDE/Googler giới thiệu; qua phỏng vấn cộng đồng + kỹ thuật. | https://developers.google.com/community/experts |
 | **GitHub Stars** | Đề cử / nội bộ chọn | Dành cho người có ảnh hưởng OSS & leadership. | https://stars.github.com |
 | **Microsoft Regional Director** | Chỉ được mời | Tầng đỉnh, số lượng rất nhỏ toàn cầu. | https://rd.microsoft.com |
-| **Cloudflare MVP & Champs** | Công nhận theo đóng góp (nomination mở theo quý, xét thường niên) | KHÔNG nộp trực tiếp. Track: MVP (forum) / Champ (Discord). Đã join Discord + forum + Innovator (2026-07-20). Interest form: https://forms.gle/6EFdaHLgdEbweU1c7. Quyền lợi: free Business/Ent account, hỗ trợ meetup VN (pizza + expert). Canh thêm: Champions relaunch hè 2026. | https://community.cloudflare.com/t/about-the-cloudflare-community-mvp-champs-programs/785041 |
+| **Cloudflare MVP & Champs** | Công nhận theo đóng góp (nomination mở theo quý, xét thường niên) | KHÔNG nộp trực tiếp. Track: MVP (forum) / Champ (Discord). Đã join Discord + forum + Innovator (2026-07-20). Interest form: https://forms.gle/6EFdaHLgdEbweU1c7 — **hoãn nộp tới khi publish bài #1–2 series Drop** (form đòi link đóng góp bắt buộc; nomination mở theo quý). Quyền lợi: free Business/Ent account, hỗ trợ meetup VN (pizza + expert). Canh thêm: Champions relaunch hè 2026. | https://community.cloudflare.com/t/about-the-cloudflare-community-mvp-champs-programs/785041 |
 
 ## C. Sự kiện / thử thách một lần (không phải title program — cân nhắc như bàn đạp)
 
