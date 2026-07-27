@@ -57,7 +57,7 @@
       "name": "AI Riser Vietnam 2026 — tham gia (target Gold/top 50)",
       "description": "Challenge Google 01–30/08/2026: build app bằng AI Studio, deploy Cloud Run, nộp form trước 30/08 (app link + video ≤2' + LinkedIn post). ĐÃ QUYẾT tham gia. Hồ sơ event + thể lệ + chiến lược: roadmap/ai-riser-vietnam-2026.md. Cần chốt ý tưởng trước 01/08.",
       "status": "not-started",
-      "evidence": "",
+      "evidence": "Demo prototype 2026-07-27: demos/bang-lang/ (3 bản PixiJS/Three.js, trâu phấn trắng, click mây→mưa→cỏ) + spec docs/specs/2026-07-27-demo-bang-lang-trau.md.",
       "dependencies": []
     },
     {
