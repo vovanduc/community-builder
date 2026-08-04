@@ -21,4 +21,6 @@ Nơi lưu phân tích các nguồn bạn đọc/xem (bài viết, YouTube, talk.
 |---|---|---|---|---|---|---|
 | _(ví dụ)_ 2026-07-18 | (url bài/video) | Blog/YouTube | 4/5 | remix | Chạy trên AWS + benchmark chi phí | [ ] |
 | 2026-07-16 | [Cloudflare Drop](https://www.cloudflare.com/drop/) ([phân tích](2026-07-16-cloudflare-drop.md)) | Docs/Product | 4/5 | learn-rebuild | Clone open-source + deploy CF & AWS + agent-first (MCP) | [x] |
+| 2026-07-28 | [Lambda Self-Managed S3 Buckets](https://aws.amazon.com/blogs/compute/introducing-self-managed-amazon-s3-buckets-for-aws-lambda-function-code/) ([phân tích](2026-07-28-lambda-self-managed-s3.md)) | Blog | 4/5 | remix | Bedrock AI API + benchmark + chaos test + auto-rollback + IaC | [x] |
+| 2026-08-04 | [@cloudflare/computer](https://blog.cloudflare.com/cloudflare-computer/) ([phân tích](2026-08-04-cloudflare-computer.md)) | Blog | 5/5 | remix | Benchmark isolate-first vs container-per-agent, so sánh CF vs AWS AgentCore vs E2B, đâm giới hạn just-bash | [x] |
 | | | | | | | |

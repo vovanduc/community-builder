@@ -19,6 +19,8 @@ Nơi soạn & lưu bài viết. Mỗi nội dung đi qua 3 lớp: **blog → rep
 | 2026-08 | **Bài #3** — Deploy clone lên AWS serverless (S3+CloudFront+Lambda+DynamoDB TTL) + so sánh chi phí/độ trễ/DX với Cloudflare | Serverless × AWS | idea | — |
 | 2026-09 | **Bài #4** — Agent-first by design: llms.txt + API + MCP server để AI agent tự deploy site lên clone | AI Engineering × AX | idea | — |
 | backlog | AI Event Triage — pipeline event → Bedrock phân loại → cảnh báo (structured output, DLQ, cost/latency) | AI Engineering × Serverless | idea | — |
+| **2026-08 (quick-win, user chốt làm)** | Deploy AI API lên Lambda với Self-Managed S3 Code Storage (REFERENCE mode): benchmark COPY vs REFERENCE, chaos test `Inactive`, auto-rollback bằng Version ID — nguồn: [intake](intake/2026-07-28-lambda-self-managed-s3.md) | Serverless × AI Engineering × Ops | idea | — |
+| **backlog (user chốt theo 2026-08-04)** | Agent sandbox: isolate-first (`@cloudflare/computer`) vs container-per-agent — benchmark + so sánh CF vs AWS Bedrock AgentCore vs E2B, đâm giới hạn just-bash — nguồn: [intake](intake/2026-08-04-cloudflare-computer.md) | AI Engineering × Serverless × Cloudflare | idea | — |
 | | | | | |
 
 > Tạo bài mới: copy `_template.md` thành `YYYY-MM-DD-tieu-de.md`.

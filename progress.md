@@ -17,9 +17,10 @@
 
 ## Đang làm
 - **F004 (in-progress)** — bài #1: spec tại `docs/specs/2026-07-16-bai-1-drop-teardown-clone-design.md`, **CHỜ USER DUYỆT** (user hẹn review 2026-07-17).
+- **F004 quick-win (user chốt 2026-07-28):** bài "Lambda Self-Managed S3 Code Storage (REFERENCE mode)" — intake `content/intake/2026-07-28-lambda-self-managed-s3.md`. Feature AWS mới 07/2026, timeliness cao. Đã verify: LocalStack KHÔNG hỗ trợ; Terraform `hashicorp/aws` CHƯA có param (đường vòng: awscc provider / SAM — verify awscc khi bắt đầu). Angle: Bedrock AI API + benchmark COPY vs REFERENCE + chaos test `Inactive` + auto-rollback Version ID.
 
 ## Recommended Next Step
-User duyệt spec bài #1 → gọi `superpowers:writing-plans` viết plan vào `docs/plans/` → implement clone (worktree/repo riêng) + viết bài.
+Bài Lambda quick-win: `superpowers:brainstorming` → spec `docs/specs/` → plan → implement (repo demo riêng) + viết bài. Bài #1 Drop: spec vẫn chờ user duyệt.
 
 ## Ghi chú
 - **Demo Bảng Làng (F007 prep, 2026-07-27):** 3 bản prototype đàn trâu phấn trắng tại `demos/bang-lang/` (v1 nông trại nhiều hàng — user thích hướng "thực tế"; v2 teamLab-style 1 mặt phẳng + chồng tầng + click mây→mưa→cỏ; v3 Three.js so sánh). Spec + tính năng user yêu cầu + so sánh Pixi/Three: `docs/specs/2026-07-27-demo-bang-lang-trau.md`. Kết luận: PixiJS thắng cho line-art 2D; sim tách renderer đã xác nhận. Chờ user lên ý tưởng tiếp từ v1.
