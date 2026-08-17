@@ -2,6 +2,8 @@
 
 Nhật ký thay đổi tri thức (mới nhất trên cùng).
 
+- 2026-08-17 — Cloudflare refresh 08/2026: cập nhật domain/cloudflare-programs.md (2 track mới: **Ambassador** — cohort 1 năm, đã nộp 17/08, kết quả 05/10; **Community Engineer** — OSS, quỹ $2M, chưa mở đơn). Thêm runbook **oss-contribution.md**: quy trình biến F004 thành issue/PR trên Hono/workers-sdk/Agents SDK (1 repo chính, issue-có-repro trước, PR nhỏ, mục tiêu 3–5 merged PR trước khi đơn mở).
+
 - 2026-07-16 — Khởi tạo bundle OKF. Ghi: landscape 3 hãng + danh hiệu mở rộng (domain), 3 ADR (aws-first, single-spine, okf-layer), 2 runbook (content-engine, how-to-apply), 1 gotcha (application-windows). Nguồn AWS Community Builders & Docker Captains đã đọc trực tiếp; lịch CNCF/HashiCorp/GCP đánh dấu ⚠️ cần xác nhận.
 - 2026-07-16 — Thêm chiến lược **content intake**: runbook `runbooks/content-intake.md` + gotcha `gotchas/originality-attribution.md`; tạo `content/intake/` (index + template phân tích nguồn). Nối vào content engine (verdict → idea, luôn ghi công nguồn).
 - 2026-07-16 — Thêm runbook **distribution** (hub-and-spoke): blog tên miền riêng làm canonical; spoke DEV.to/Hashnode/Medium + kênh chính chủ hãng (Builder Center/Tech Community/GCP Community) tính bằng chứng trực tiếp; Viblo cho cộng đồng VN; YouTube/LinkedIn/X/Reddit amplify.

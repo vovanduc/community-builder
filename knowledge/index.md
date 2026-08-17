@@ -10,7 +10,7 @@
 - [AWS — Builder Center / Community Builders / Heroes](domain/aws-programs.md)
 - [Google — Innovators / Champion Innovators / GDG / GDE](domain/google-programs.md)
 - [Microsoft — Q&A / MVP / Regional Director](domain/microsoft-programs.md)
-- [Cloudflare — Community MVP / Developer Champs](domain/cloudflare-programs.md)
+- [Cloudflare — Ambassador / Community Engineer / MVP / Champs](domain/cloudflare-programs.md)
 - [Danh hiệu mở rộng — GitHub Stars, Docker, CNCF, HashiCorp…](domain/extended-badges.md)
 - [Glossary](domain/glossary.md)
 
@@ -24,6 +24,7 @@
 - [Content intake — phân tích nguồn → nội dung gốc](runbooks/content-intake.md)
 - [Kênh xuất bản & phân phối (hub-and-spoke)](runbooks/distribution.md)
 - [Quy trình nộp đơn & chuẩn bị hồ sơ](runbooks/how-to-apply.md)
+- [OSS contribution — sẵn sàng tạo PR (hệ Cloudflare)](runbooks/oss-contribution.md)
 
 ### gotchas/ — cạm bẫy
 - [Lỡ cửa mở đơn](gotchas/application-windows.md)

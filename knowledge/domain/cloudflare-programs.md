@@ -1,12 +1,27 @@
 ---
 type: domain
-title: Cloudflare — Community MVP & Developer Champs
-description: Chương trình danh hiệu cộng đồng của Cloudflare, yêu cầu, cách nominate, độ khớp với xương sống sản-phẩm-AI-lên-cloud.
-tags: [domain, cloudflare, mvp, developer-champs, community-program]
+title: Cloudflare — Ambassador / Community Engineer / MVP / Developer Champs
+description: Các chương trình danh hiệu cộng đồng của Cloudflare (gồm refresh 08/2026), yêu cầu, cách vào, độ khớp với xương sống sản-phẩm-AI-lên-cloud.
+tags: [domain, cloudflare, ambassador, community-engineer, mvp, developer-champs, community-program]
 timestamp: 2026-07-16T00:00:00Z
-verified: 2026-07-16 (web research — forum chính chủ chặn fetch, dữ liệu từ search snippets các thread Meta/Developers trên community.cloudflare.com)
+verified: 2026-08-17 (đọc blog.cloudflare.com/community-program-refresh + cloudflare.com/community; phần MVP/Champs verify 2026-07-16 qua search snippets)
 ---
-# Hai chương trình
+# Refresh 08/2026 — hai track mới (blog: community-program-refresh)
+
+## Cloudflare Ambassadors — track "community builder" chính thức
+- **Việc:** tổ chức event địa phương, dẫn dắt nhóm sinh viên, viết tutorial, host meetup/hackathon.
+- **Cơ chế:** nộp đơn theo cohort **1 năm**, reapply được năm 2 (blog nói "up to two years"). Không giới hạn địa lý; "non-technical enthusiasts welcome to apply". **Không trả lương.**
+- **Quyền lợi:** credits, marketing assets, tài nguyên kỹ thuật, role riêng Discord/community.
+- **Đợt đầu:** đơn đến 06/09/2026, kết quả trước 05/10/2026. Apply: cloudflare.com/community.
+- **Trạng thái ta:** ĐÃ NỘP 2026-08-17 (evidence/cloudflare-ambassador-2026-08-17.md).
+
+## Cloudflare Community Engineers — track OSS
+- **Cho ai:** contributor/maintainer các project "trong quỹ đạo" Cloudflare — Astro, **Hono**, **Agents SDK**, Vite ecosystem…
+- **Quyền lợi:** grant từ quỹ **$2M** ($1M Vite công bố trước + $1M mới), designation riêng Discord. Không giới hạn nhiệm kỳ.
+- **Đơn:** CHƯA mở (2026-08-17), ngày chưa công bố — canh blog/Discord.
+- **Chuẩn bị:** KHÔNG phải "điền form là vào" — cần track record contribution thật trước khi đơn mở. Xem [runbook OSS contribution](../runbooks/oss-contribution.md). Nếu đậu Ambassador → hỏi timeline qua kênh nội bộ Ambassador.
+
+# Hai chương trình cũ (vẫn chạy song song)
 
 ## Community MVP (từ 2018)
 Ghi nhận người giúp đỡ cộng đồng trên **forum community.cloudflare.com**, sự kiện, social.
