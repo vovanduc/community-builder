@@ -23,6 +23,7 @@
 Bài Lambda quick-win: `superpowers:brainstorming` → spec `docs/specs/` → plan → implement (repo demo riêng) + viết bài. Bài #1 Drop: spec vẫn chờ user duyệt.
 
 ## Ghi chú
+- **Devin (Windsurf/Cognition) Ambassador (2026-09-14): ĐÃ NỘP ĐƠN** qua devin.ai/community — evidence/devin-ambassador-2026-09-14.md. Canh email next steps từ `sydney@bemyapp.com` (check SPAM). Nếu đậu: NDA khi onboard → backlog F008.
 - **Demo Bảng Làng (F007 prep, 2026-07-27):** 3 bản prototype đàn trâu phấn trắng tại `demos/bang-lang/` (v1 nông trại nhiều hàng — user thích hướng "thực tế"; v2 teamLab-style 1 mặt phẳng + chồng tầng + click mây→mưa→cỏ; v3 Three.js so sánh). Spec + tính năng user yêu cầu + so sánh Pixi/Three: `docs/specs/2026-07-27-demo-bang-lang-trau.md`. Kết luận: PixiJS thắng cho line-art 2D; sim tách renderer đã xác nhận. Chờ user lên ý tưởng tiếp từ v1.
 - **Cloudflare Ambassador (2026-08-17): ĐÃ NỘP ĐƠN** (refresh chương trình cộng đồng 08/2026; đơn đóng 06/09, kết quả trước 05/10) — evidence/cloudflare-ambassador-2026-08-17.md. Track 2 (Community Engineer, quỹ $2M) CHƯA mở đơn — chuẩn bị bằng contribution OSS vào Hono/workers-sdk từ nguyên liệu F004 (xem roadmap/application-calendar.md mục D).
 - **Cloudflare programs (2026-07-20):** đã nộp Developer Expert (auto-reply "rolling", kỳ vọng thấp), join Innovator + Discord + forum. Track chính: **MVP & Champs** — công nhận theo đóng góp (forum/Discord/blog/meetup), khớp F004 series Drop. Evidence: evidence/cloudflare-programs-2026-07-20.md. Canh: Champions relaunch hè 2026, Birthday Week ~Q3.

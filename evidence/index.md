@@ -7,6 +7,7 @@ Trung tâm gom **mọi bằng chứng cộng đồng** để khi nộp danh hi�
 | Ngày | Loại | Tiêu đề / Mô tả | Chủ đề | Link công khai | Tác động | Phục vụ |
 |---|---|---|---|---|---|---|
 | _(ví dụ)_ 2026-07-20 | Blog | Build AI agent trên AWS | AI×Cloud | (url) | 1.2k views | AWS CB, MVP |
+| 2026-09-14 | Community | Nộp đơn Devin (Windsurf/Cognition) Ambassador Program — chờ email next steps từ sydney@bemyapp.com — [chi tiết](devin-ambassador-2026-09-14.md) | Devin / AI coding agent | devin.ai/community | Đã submit, "will be in touch soon" | Ambassador title + content "AI agents in production" |
 | 2026-07-23 | Community | Đăng ký Alibaba Cloud Agentic AI Hackathon Vietnam — kick-off 24/07, deadline 03/08 — [chi tiết](alibaba-agentic-hackathon-2026-07-23.md) | Alibaba Cloud / AI agent | luma.com/sw5m9n8q | Kick-off 24/07 14:30, VP Alibaba Cloud HCM | Content + networking (gián tiếp) |
 | 2026-07-20 | Community | Đăng ký Google Cloud Arcade Facilitator 2026 (user/learner) — [chi tiết](arcade-facilitator-enrolment-2026-07-20.md) | Google Cloud | rsvp.withgoogle.com/events/arcade-facilitator | Chờ email 24–48h (credits pass) | GDE / Champion Innovators (gián tiếp) |
 | 2026-07-19 | Community | Đăng ký AI Riser Vietnam 2026, email xác nhận kickoff 2026-07-20 — [chi tiết](ai-riser-registration-2026-07-19.md) | Google AI | rsvp.withgoogle.com/events/airiservietnam | Kickoff bắt buộc 01/08 13:30 | F007 · GDE / Champion Innovators (gián tiếp) |

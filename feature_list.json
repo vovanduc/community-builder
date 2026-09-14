@@ -61,6 +61,14 @@
       "dependencies": []
     },
     {
+      "id": "F008",
+      "name": "Devin (Windsurf/Cognition) Ambassador — onboard + kế hoạch đóng góp",
+      "description": "Đã nộp đơn 2026-09-14 (devin.ai/community). Nếu đậu: ký NDA khi onboarding, lên kế hoạch content 'AI coding agents in production workflow' + meetup VN. Canh email next steps từ sydney@bemyapp.com.",
+      "status": "not-started",
+      "evidence": "Đơn đã submit: evidence/devin-ambassador-2026-09-14.md",
+      "dependencies": []
+    },
+    {
       "id": "F006",
       "name": "Content ops — Postiz self-hosted",
       "description": "Dựng Postiz (OSS, AGPL) quản lý post tập trung: DEV.to/Hashnode/LinkedIn/X/Reddit. Medium/Viblo/Builder Center vẫn đăng tay theo runbook distribution.",
