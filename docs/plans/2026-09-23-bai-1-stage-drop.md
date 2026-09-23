@@ -6,14 +6,23 @@
 - **Repo demo:** `vovanduc/stage-drop` (public). Tên = stage (vùng tạm) + drop (kéo-thả). README: *inspired by Cloudflare Drop*, không dùng thương hiệu Cloudflare trong tên package.
 - **Hub blog:** DEV.to làm canonical tạm; bản Việt trên Viblo; spoke Hashnode/AWS Builder Center sau.
 - **Stack:** TypeScript + Hono + Vitest. Core portable + adapter local (FS + SQLite/in-memory). Chưa deploy cloud (#2/#3).
-- **GitHub Pages (static landing only):**
+- **GitHub Pages (static docs only):**
   - Source = **Deploy from a branch** (không dùng GitHub Actions / `actions/deploy-pages`).
   - Branch = `master`, Folder = **`/docs`**.
-  - Live: https://vovanduc.github.io/stage-drop/
+  - Live docs: https://vovanduc.github.io/stage-drop/
   - Nội dung: `docs/index.html` + `docs/styles.css` (+ gallery `docs/shot-*.js`). Thêm `docs/.nojekyll` để Pages serve HTML tĩnh (tránh Jekyll README).
   - **Bật "Use your GitHub Pages website"** trong Settings → Pages (checkbox) — bắt buộc để site được serve/hiển thị đúng; đừng bỏ qua sau khi chọn branch `/docs`.
   - **Không** chạy upload/claim API trên Pages — API chỉ `npm run dev` / sau này Workers (bài #2).
   - Nếu Source = branch mà vẫn có workflow `deploy-pages` → Actions fail ~9s; xóa workflow (đã làm commit `96de48c`).
+- **Lab domain (live demo — bài #2+):**
+  - Base: **`https://lab.vovanduc.tech/`** (domain `vovanduc.tech`).
+  - stage-drop: **`https://lab.vovanduc.tech/stage-drop/`**.
+  - Tương lai: thêm lab khác dưới **`lab.vovanduc.tech/<name>/`** (path-based multi-demo).
+  - Hosting: Cloudflare Workers (hoặc tương đương) — **không** GitHub Pages.
+  - **CI/CD từ GitHub:**
+    - **Pages docs:** giữ nguyên (branch `/docs`, không Actions deploy-pages) — lab domain **không ảnh hưởng** pipeline docs.
+    - **Lab API:** pipeline **riêng** (ví dụ GitHub Actions + `wrangler deploy`) trên push `master`; route Worker gắn `lab.vovanduc.tech/stage-drop/*`. DNS/SSL `lab` trỏ Cloudflare một lần.
+    - Path `/stage-drop/` cần base path / route prefix trong app (Hono `basePath`) + có thể một Worker router hoặc nhiều Worker routes theo path — thiết kế chi tiết ở bài #2, không chặn CI GitHub.
 - **Landing UX (Pages):**
   - Theme: **default sáng**, nút sáng/tối (localStorage `stage-drop-theme`).
   - Ngôn ngữ: **VI + EN**, **default tiếng Việt** (audience VN), nút VI/EN (localStorage `stage-drop-lang`).
@@ -61,8 +70,8 @@ Người đọc hiểu Drop (product + kiến trúc suy luận), chạy được
 3. Draft blog EN (milestone B) — publish cần account DEV.to của user.
 4. Evidence + flush knowledge.
 
-## Ngoài scope
-Deploy CF/AWS · llms.txt/MCP (#4) · custom domain · talk/clip · Postiz (F006).
+## Ngoài scope (bài #1)
+Deploy CF/AWS live · lab.vovanduc.tech DNS/Workers (bài #2) · llms.txt/MCP (#4) · talk/clip · Postiz (F006).
 
 ## Definition of Done (bài #1)
 Khớp spec §6: repo public + README reproduce + tests xanh · blog hub+spoke+Viblo · evidence logged · `./init.sh` xanh.
