@@ -1,11 +1,12 @@
 # Progress
 
-**Last Updated:** 2026-07-27
+**Last Updated:** 2026-09-23
 
-## Current Verified State (2026-07-16)
+## Current Verified State (2026-09-23)
 - Repo khởi tạo: roadmap, tracker (5 sheet), content engine + intake, evidence, knowledge/ (OKF).
 - Harness hoàn chỉnh theo dcnet-workflow: **validate-harness.mjs 100/100** (25/25 checks PASS).
 - Verify: `./init.sh` BASELINE OK (cấu trúc + JSON + 0 broken md links) — fail-fast (`set -euo pipefail`).
+- **stage-drop** scaffolded: https://github.com/vovanduc/stage-drop (local-first Hono core + Vitest green).
 
 ## Đã xong
 - F001 Lộ trình + tracker + OKF knowledge — done.
@@ -13,14 +14,14 @@
 - F003 Harness + CLAUDE.md (dcnet-workflow) — done (evidence: audit 100/100, 2026-07-16).
 - Vào waitlist AWS CB (2026-07-16 22:14) — evidence/aws-cb-waitlist-2026-07-16.md; đợt sau dự kiến 01/2027.
 - Chốt trục mới (ADR 0002 update): "đưa sản phẩm AI lên production trên cloud — build cloud-native, vận hành đáng tin cậy"; hạng mục AWS CB = AI Engineering.
-- Chốt chủ đề F004: series 4 bài "Cloudflare Drop teardown + clone" (intake + content/index.md); spec bài #1 đã viết.
+- Chốt chủ đề F004: series 4 bài "Cloudflare Drop teardown + clone" (intake + content/index.md); spec bài #1 **approved 2026-09-23** (repo `stage-drop`, hub DEV.to).
 
 ## Đang làm
-- **F004 (in-progress)** — bài #1: spec tại `docs/specs/2026-07-16-bai-1-drop-teardown-clone-design.md`, **CHỜ USER DUYỆT** (user hẹn review 2026-07-17).
-- **F004 quick-win (user chốt 2026-07-28):** bài "Lambda Self-Managed S3 Code Storage (REFERENCE mode)" — intake `content/intake/2026-07-28-lambda-self-managed-s3.md`. Feature AWS mới 07/2026, timeliness cao. Đã verify: LocalStack KHÔNG hỗ trợ; Terraform `hashicorp/aws` CHƯA có param (đường vòng: awscc provider / SAM — verify awscc khi bắt đầu). Angle: Bedrock AI API + benchmark COPY vs REFERENCE + chaos test `Inactive` + auto-rollback Version ID.
+- **F004 (in-progress)** — Current work: scaffolding **stage-drop** (core + local adapters + tests xanh trên box).
+- Recommended next: finish tests + blog draft (bài #1 teardown + clone) trên DEV.to.
 
 ## Recommended Next Step
-Bài Lambda quick-win: `superpowers:brainstorming` → spec `docs/specs/` → plan → implement (repo demo riêng) + viết bài. Bài #1 Drop: spec vẫn chờ user duyệt.
+Finish remaining polish on stage-drop if any, write blog draft (teardown + local clone demo), publish hub DEV.to (do **not** auto-publish credentials). Bài Lambda quick-win vẫn backlog phụ.
 
 ## Ghi chú
 - **Devin (Windsurf/Cognition) Ambassador (2026-09-14): ĐÃ NỘP ĐƠN** qua devin.ai/community — evidence/devin-ambassador-2026-09-14.md. Canh email next steps từ `sydney@bemyapp.com` (check SPAM). Nếu đậu: NDA khi onboard → backlog F008.
