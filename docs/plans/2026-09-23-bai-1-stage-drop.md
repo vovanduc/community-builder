@@ -11,6 +11,7 @@
   - Branch = `master`, Folder = **`/docs`**.
   - Live: https://vovanduc.github.io/stage-drop/
   - Nội dung: `docs/index.html` + `docs/styles.css` (+ gallery `docs/shot-*.js`). Thêm `docs/.nojekyll` để Pages serve HTML tĩnh (tránh Jekyll README).
+  - **Bật "Use your GitHub Pages website"** trong Settings → Pages (checkbox) — bắt buộc để site được serve/hiển thị đúng; đừng bỏ qua sau khi chọn branch `/docs`.
   - **Không** chạy upload/claim API trên Pages — API chỉ `npm run dev` / sau này Workers (bài #2).
   - Nếu Source = branch mà vẫn có workflow `deploy-pages` → Actions fail ~9s; xóa workflow (đã làm commit `96de48c`).
 - **Landing UX (Pages):**
