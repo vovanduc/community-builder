@@ -8,7 +8,8 @@
 - Verify: `./init.sh` BASELINE OK (cấu trúc + JSON + 0 broken md links) — fail-fast (`set -euo pipefail`).
 - **stage-drop** scaffolded: https://github.com/vovanduc/stage-drop (local-first Hono core + Vitest green).
 - **Pages landing live:** https://vovanduc.github.io/stage-drop/ — bilingual VI default + EN, light theme default, Mermaid+expand; **skin locked Custom polish** (2026-09-23); layout/lang fix shipped (~`9fa3953` / `3a7d3c2`).
-- **Cloudflare agent setup (2026-09-23):** portable docs pushed on stage-drop (`docs/agent-setup.md`); official prompt + cloudflare/skills + MCP URLs; CF MCPs connected on agent side. Account check: **0 Workers**, zone **vovanduc.tech not on account yet**. Next still **blog EN draft**.
+- **Cloudflare agent setup (2026-09-23):** portable docs on stage-drop (`docs/agent-setup.md`); official prompt + cloudflare/skills + MCP URLs; CF MCPs connected. Account: **0 Workers**, zone **vovanduc.tech not on account yet**.
+- **Blog EN draft (2026-09-23):** [content/drafts/2026-09-23-stage-drop-bai-1-en.md](content/drafts/2026-09-23-stage-drop-bai-1-en.md) — DEV.to-ready, **not published**. Next: user review → publish hub DEV.to → Viblo VI.
 
 ## Đã xong
 - F001 Lộ trình + tracker + OKF knowledge — done.
@@ -19,12 +20,13 @@
 - Chốt chủ đề F004: series 4 bài "Cloudflare Drop teardown + clone" (intake + content/index.md); spec bài #1 **approved 2026-09-23** (repo `stage-drop`, hub DEV.to).
 - Milestone Pages: landing + bilingual + theme + **skin Custom polish** locked; layout/lang fix done.
 - Milestone agent-setup: portable Cloudflare skills/MCP doc on stage-drop + community-builder runbook (2026-09-23).
+- Milestone blog EN draft F004 bài #1 (2026-09-23) — file in `content/drafts/`; unpublished.
 
 ## Đang làm
-- **F004 (in-progress)** — stage-drop repo + Pages companion + agent-setup xong; **next: blog EN draft** (bài #1 teardown + clone) trên DEV.to.
+- **F004 (in-progress)** — repo + Pages + agent-setup + EN draft xong; **next: user review & publish DEV.to** (+ Viblo VI sau).
 
 ## Recommended Next Step
-Write blog draft (teardown Cloudflare Drop + local clone demo, link repo + Pages). Do **not** auto-publish (no DEV.to credentials). User review → publish hub DEV.to → spoke. Bài Lambda quick-win vẫn backlog phụ.
+User review EN draft → publish hub DEV.to (canonical tạm) → spoke. Agent must **not** auto-publish. Bài Lambda quick-win vẫn backlog phụ. Bài #2 blocked on zone `vovanduc.tech` gắn CF account.
 
 ## Ghi chú
 - **Devin (Windsurf/Cognition) Ambassador (2026-09-14): ĐÃ NỘP ĐƠN** qua devin.ai/community — evidence/devin-ambassador-2026-09-14.md. Canh email next steps từ `sydney@bemyapp.com` (check SPAM). Nếu đậu: NDA khi onboard → backlog F008.
