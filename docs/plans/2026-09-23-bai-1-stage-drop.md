@@ -17,6 +17,8 @@
   - Theme: **default sáng**, nút sáng/tối (localStorage `stage-drop-theme`).
   - Ngôn ngữ: **VI + EN**, **default tiếng Việt** (audience VN), nút VI/EN (localStorage `stage-drop-lang`).
   - Architecture diagram: **Mermaid** + SVG fallback + nút **Phóng to** (modal).
+  - **Skin chốt: Custom polish** (reviewed 7 options 2026-09-23; keep current hand-rolled `docs/index.html` + `styles.css`). Do not restyle to other skins.
+  - Layout/lang fix đã ship trên remote (commits ~`9fa3953` styles, `3a7d3c2` index).
 
 ## Mục tiêu
 Người đọc hiểu Drop (product + kiến trúc suy luận), chạy được clone local ≤5 phút, muốn đón bài #2/#3.

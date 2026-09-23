@@ -7,6 +7,7 @@
 - Harness hoàn chỉnh theo dcnet-workflow: **validate-harness.mjs 100/100** (25/25 checks PASS).
 - Verify: `./init.sh` BASELINE OK (cấu trúc + JSON + 0 broken md links) — fail-fast (`set -euo pipefail`).
 - **stage-drop** scaffolded: https://github.com/vovanduc/stage-drop (local-first Hono core + Vitest green).
+- **Pages landing live:** https://vovanduc.github.io/stage-drop/ — bilingual VI default + EN, light theme default, Mermaid+expand; **skin locked Custom polish** (2026-09-23); layout/lang fix shipped (~`9fa3953` / `3a7d3c2`).
 
 ## Đã xong
 - F001 Lộ trình + tracker + OKF knowledge — done.
@@ -15,13 +16,13 @@
 - Vào waitlist AWS CB (2026-07-16 22:14) — evidence/aws-cb-waitlist-2026-07-16.md; đợt sau dự kiến 01/2027.
 - Chốt trục mới (ADR 0002 update): "đưa sản phẩm AI lên production trên cloud — build cloud-native, vận hành đáng tin cậy"; hạng mục AWS CB = AI Engineering.
 - Chốt chủ đề F004: series 4 bài "Cloudflare Drop teardown + clone" (intake + content/index.md); spec bài #1 **approved 2026-09-23** (repo `stage-drop`, hub DEV.to).
+- Milestone Pages: landing + bilingual + theme + **skin Custom polish** locked; layout/lang fix done.
 
 ## Đang làm
-- **F004 (in-progress)** — Current work: scaffolding **stage-drop** (core + local adapters + tests xanh trên box).
-- Recommended next: finish tests + blog draft (bài #1 teardown + clone) trên DEV.to.
+- **F004 (in-progress)** — stage-drop repo + Pages companion xong phần landing; **next: blog EN draft** (bài #1 teardown + clone) trên DEV.to.
 
 ## Recommended Next Step
-Finish remaining polish on stage-drop if any, write blog draft (teardown + local clone demo), publish hub DEV.to (do **not** auto-publish credentials). Bài Lambda quick-win vẫn backlog phụ.
+Write blog draft (teardown Cloudflare Drop + local clone demo, link repo + Pages). Do **not** auto-publish (no DEV.to credentials). User review → publish hub DEV.to → spoke. Bài Lambda quick-win vẫn backlog phụ.
 
 ## Ghi chú
 - **Devin (Windsurf/Cognition) Ambassador (2026-09-14): ĐÃ NỘP ĐƠN** qua devin.ai/community — evidence/devin-ambassador-2026-09-14.md. Canh email next steps từ `sydney@bemyapp.com` (check SPAM). Nếu đậu: NDA khi onboard → backlog F008.
