@@ -1,6 +1,8 @@
 # Design spec — Bài #1: Teardown Cloudflare Drop + dựng clone open-source
 
-**Ngày:** 2026-07-16 · **Feature:** F004 (Bậc 1 — khởi động content engine) · **Trạng thái:** chờ user duyệt
+> **Approval note (2026-09-23):** Spec **approved**. Repo clone chốt tên **`stage-drop`** — https://github.com/vovanduc/stage-drop. Hub blog tạm: **DEV.to** (canonical). Scaffolding core đã đẩy lên GitHub; tiếp theo: finish tests polish + blog draft.
+
+**Ngày:** 2026-07-16 · **Feature:** F004 (Bậc 1 — khởi động content engine) · **Trạng thái:** approved 2026-09-23
 
 ## 1. Bối cảnh & mục tiêu
 
@@ -34,7 +36,7 @@ Mục tiêu kép của series: (a) học service thật của 2 hãng qua một 
 
 ## 4. Thiết kế clone
 
-**Tên repo:** chốt khi tạo repo — ứng viên: `sitedrop`, `webdrop`, `dropkit` (kiểm tra trùng tên GitHub/npm trước; KHÔNG dùng chữ "Cloudflare" hay "Drop" đơn lẻ gây nhầm thương hiệu; README ghi "inspired by Cloudflare Drop" + link).
+**Tên repo:** chốt **`stage-drop`** (2026-09-23) — https://github.com/vovanduc/stage-drop. README ghi "inspired by Cloudflare Drop" + link. (Ứng viên cũ: `sitedrop`, `webdrop`, `dropkit`.)
 
 **Nguyên tắc:** cloud-native by design — lõi thuần TypeScript chạy được mọi runtime, hạ tầng nói chuyện qua interface adapter. Đây chính là luận điểm kỹ thuật trung tâm của cả series (một codebase, hai cloud).
 
@@ -87,6 +89,6 @@ Deploy Cloudflare/AWS (#2/#3) · llms.txt/MCP/API cho agent (#4) · custom domai
 
 - **Phình scope clone** → khóa scope theo mục 4; tính năng phát sinh ghi vào backlog content/index.md.
 - **Drop thay đổi/biến mất** (sản phẩm mới) → teardown chụp screenshot + ghi ngày quan sát; clone vẫn đứng độc lập.
-- **Hub blog chưa tồn tại** (Bậc 0 roadmap mới là kế hoạch) → trước khi publish phải chốt hub: nhanh nhất là Hashnode + custom domain; nếu chưa kịp, đăng DEV.to làm canonical tạm rồi dời canonical về hub sau. Việc dựng hub là task trong plan bài #1.
-- **Trùng tên repo** → check GitHub/npm trước khi tạo.
+- **Hub blog chưa tồn tại** (Bậc 0 roadmap mới là kế hoạch) → trước khi publish phải chốt hub: nhanh nhất là Hashnode + custom domain; nếu chưa kịp, đăng DEV.to làm canonical tạm rồi dời canonical về hub sau. Việc dựng hub là task trong plan bài #1. **Chốt 2026-09-23: hub tạm = DEV.to.**
+- **Trùng tên repo** → check GitHub/npm trước khi tạo. **Đã chốt: stage-drop.**
 - **Lệch ngăn AI Engineering** nếu dừng giữa series → cam kết bài #4; nếu tới 12/2026 hồ sơ nghiêng serverless, đổi ngăn lúc nộp (đã ghi ở F005).
