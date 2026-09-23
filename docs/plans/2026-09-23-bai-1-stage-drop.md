@@ -13,6 +13,10 @@
   - Nội dung: `docs/index.html` + `docs/styles.css` (+ gallery `docs/shot-*.js`). Thêm `docs/.nojekyll` để Pages serve HTML tĩnh (tránh Jekyll README).
   - **Không** chạy upload/claim API trên Pages — API chỉ `npm run dev` / sau này Workers (bài #2).
   - Nếu Source = branch mà vẫn có workflow `deploy-pages` → Actions fail ~9s; xóa workflow (đã làm commit `96de48c`).
+- **Landing UX (Pages):**
+  - Theme: **default sáng**, nút sáng/tối (localStorage `stage-drop-theme`).
+  - Ngôn ngữ: **VI + EN**, **default tiếng Việt** (audience VN), nút VI/EN (localStorage `stage-drop-lang`).
+  - Architecture diagram: **Mermaid** + SVG fallback + nút **Phóng to** (modal).
 
 ## Mục tiêu
 Người đọc hiểu Drop (product + kiến trúc suy luận), chạy được clone local ≤5 phút, muốn đón bài #2/#3.
