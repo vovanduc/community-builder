@@ -6,6 +6,8 @@
 - **Repo demo:** `vovanduc/stage-drop` (public). Tên = stage (vùng tạm) + drop (kéo-thả). README: *inspired by Cloudflare Drop*, không dùng thương hiệu Cloudflare trong tên package.
 - **Hub blog:** DEV.to làm canonical tạm; bản Việt trên Viblo; spoke Hashnode/AWS Builder Center sau.
 - **Stack:** TypeScript + Hono + Vitest. Core portable + adapter local (FS + SQLite/in-memory). Chưa deploy cloud (#2/#3).
+- **Cloudflare tooling (2026-09-23):** official [agent-setup prompt](https://developers.cloudflare.com/agent-setup/prompt.md) + `cloudflare/skills` (`npx -y skills add cloudflare/skills --skill '*' --yes --global`) + Wrangler in-repo ở **bài #2**. Setup **portable** across Claude / OpenCode / Orca / Cursor / Windsurf — host-specific plugins are optional convenience only (not the primary path). Doc shipped: `stage-drop` → [docs/agent-setup.md](https://github.com/vovanduc/stage-drop/blob/master/docs/agent-setup.md). Runbook: [knowledge/runbooks/cloudflare-agent-setup.md](../../knowledge/runbooks/cloudflare-agent-setup.md).
+- **CF account check (2026-09-23, Vovanduc1989@gmail.com):** **0 Workers**; zone **`vovanduc.tech` NOT on account yet** — lab DNS/Workers remains bài #2 unblocker.
 - **GitHub Pages (static docs only):**
   - Source = **Deploy from a branch** (không dùng GitHub Actions / `actions/deploy-pages`).
   - Branch = `master`, Folder = **`/docs`**.
@@ -52,6 +54,7 @@ Người đọc hiểu Drop (product + kiến trúc suy luận), chạy được
    - E2E: upload → mở URL → claim sống sau sweep; không claim → 410
 5. README: quickstart ≤5 phút, architecture diagram (mermaid), inspired-by + link Drop + llms.txt.
 6. GitHub Pages companion site dưới `docs/` (cấu hình như mục Quyết định).
+7. Portable agent-setup doc (`docs/agent-setup.md`) — done 2026-09-23.
 
 ### B. Blog (Lớp 1) — sau khi repo xanh
 1. Draft EN theo outline spec §3 → publish DEV.to (canonical tạm).
@@ -79,3 +82,4 @@ Khớp spec §6: repo public + README reproduce + tests xanh · blog hub+spoke+V
 ## Rủi ro
 - Publish blog phụ thuộc tài khoản DEV.to/Viblo của user → repo+draft có thể xong trước.
 - Drop thay đổi UI → teardown ghi ngày quan sát + screenshot khi viết bài.
+- Zone `vovanduc.tech` chưa trên CF account → chặn lab deploy đến khi DNS/zone gắn (bài #2).
