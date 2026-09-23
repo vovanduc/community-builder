@@ -6,6 +6,13 @@
 - **Repo demo:** `vovanduc/stage-drop` (public). Tên = stage (vùng tạm) + drop (kéo-thả). README: *inspired by Cloudflare Drop*, không dùng thương hiệu Cloudflare trong tên package.
 - **Hub blog:** DEV.to làm canonical tạm; bản Việt trên Viblo; spoke Hashnode/AWS Builder Center sau.
 - **Stack:** TypeScript + Hono + Vitest. Core portable + adapter local (FS + SQLite/in-memory). Chưa deploy cloud (#2/#3).
+- **GitHub Pages (static landing only):**
+  - Source = **Deploy from a branch** (không dùng GitHub Actions / `actions/deploy-pages`).
+  - Branch = `master`, Folder = **`/docs`**.
+  - Live: https://vovanduc.github.io/stage-drop/
+  - Nội dung: `docs/index.html` + `docs/styles.css` (+ gallery `docs/shot-*.js`). Thêm `docs/.nojekyll` để Pages serve HTML tĩnh (tránh Jekyll README).
+  - **Không** chạy upload/claim API trên Pages — API chỉ `npm run dev` / sau này Workers (bài #2).
+  - Nếu Source = branch mà vẫn có workflow `deploy-pages` → Actions fail ~9s; xóa workflow (đã làm commit `96de48c`).
 
 ## Mục tiêu
 Người đọc hiểu Drop (product + kiến trúc suy luận), chạy được clone local ≤5 phút, muốn đón bài #2/#3.
@@ -28,6 +35,7 @@ Người đọc hiểu Drop (product + kiến trúc suy luận), chạy được
    - serve đúng content-type
    - E2E: upload → mở URL → claim sống sau sweep; không claim → 410
 5. README: quickstart ≤5 phút, architecture diagram (mermaid), inspired-by + link Drop + llms.txt.
+6. GitHub Pages companion site dưới `docs/` (cấu hình như mục Quyết định).
 
 ### B. Blog (Lớp 1) — sau khi repo xanh
 1. Draft EN theo outline spec §3 → publish DEV.to (canonical tạm).
