@@ -11,6 +11,7 @@
 - **Cloudflare agent setup (2026-09-23):** portable docs on stage-drop (`docs/agent-setup.md`); official prompt + cloudflare/skills + MCP URLs; CF MCPs connected.
 - **Bài #2 Workers lab LIVE (2026-10-01):** Worker `lab` deployed (version `30fad5ed-fd7f-42b6-80b5-e60bbc15533c`). Bindings: KV `META` id `057096fc08454841a23fbef8243a9344` (`stage-drop-kv-namespace`), R2 `stage-drop-blobs`, ASSETS. Verified `https://lab.vovanduc.tech/stage-drop/health` → `{"ok":true}`. UI at `/stage-drop/`. Workflow `deploy-lab.yml` fires on **push to master** (path filters), not on PR open; needs GitHub secrets for CI. KV wired in stage-drop `wrangler.jsonc` (`cf4d24e`).
 - **Blog EN draft (2026-09-23):** [content/drafts/2026-09-23-stage-drop-bai-1-en.md](content/drafts/2026-09-23-stage-drop-bai-1-en.md) — DEV.to-ready, **not published**. Next: user review → publish hub DEV.to → Viblo VI.
+- **Demo v4 Bảng phấn tí hon (verify 2026-09-28):** `demos/bang-lang/v4-ban-goc/` — 0 lỗi console qua http và `file://`; đủ cơ chế 4 nhóm chức năng gốc (số đo: spec mục v4); âm thanh: 19/19 tiếng có tín hiệu khi render offline, nút tắt tiếng chạy, **chưa nghe bằng tai**.
 
 ## Đã xong
 - F001 Lộ trình + tracker + OKF knowledge — done.
@@ -22,6 +23,7 @@
 - Milestone Pages: landing + bilingual + theme + **skin Custom polish** locked; layout/lang fix done.
 - Milestone agent-setup: portable Cloudflare skills/MCP doc on stage-drop + community-builder runbook (2026-09-23).
 - Milestone blog EN draft F004 bài #1 (2026-09-23) — file in `content/drafts/`; unpublished.
+- Demo v4 Bảng phấn tí hon + âm thanh + tri thức OKF (domain, runbook, ADR 0004, gotcha) + hợp đồng build trong `docs/plans/` (làm 2026-09-28, commit 2026-10-01).
 - Milestone lab Workers: R2 + KV + `wrangler deploy` + health verified (2026-10-01).
 
 ## Đang làm
@@ -31,9 +33,12 @@
 ## Recommended Next Step
 Optional: set `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` trên GitHub repo `stage-drop` để CI `deploy-lab.yml` chạy khi push `master` (không khi mở PR). Sau đó user review EN draft → publish hub DEV.to (canonical tạm) → spoke. Agent must **not** auto-publish.
 
+Phụ (demo v4): user nghe thử âm thanh rồi báo tiếng cần chỉnh; quyết F007 (hạn AI Riser 30/08/2026 đã qua, status vẫn `not-started`).
+
 ## Ghi chú
 - **Devin (Windsurf/Cognition) Ambassador (2026-09-14): ĐÃ NỘP ĐƠN** qua devin.ai/community — evidence/devin-ambassador-2026-09-14.md. Canh email next steps từ `sydney@bemyapp.com` (check SPAM). Nếu đậu: NDA khi onboard → backlog F008.
 - **Demo Bảng Làng (F007 prep, 2026-07-27):** 3 bản prototype đàn trâu phấn trắng tại `demos/bang-lang/` (v1 nông trại nhiều hàng — user thích hướng "thực tế"; v2 teamLab-style 1 mặt phẳng + chồng tầng + click mây→mưa→cỏ; v3 Three.js so sánh). Spec + tính năng user yêu cầu + so sánh Pixi/Three: `docs/specs/2026-07-27-demo-bang-lang-trau.md`. Kết luận: PixiJS thắng cho line-art 2D; sim tách renderer đã xác nhận. Chờ user lên ý tưởng tiếp từ v1.
+- **Demo v4 — dựng lại sát bản gốc teamLab (2026-09-28):** `demos/bang-lang/v4-ban-goc/` (mở `index.html`). Đủ 4 nhóm chức năng chính thức (vẽ nét thành địa hình, chạm người/mây/mặt trời, bong bóng → thang/lửa/nấm/bò, sao → hạt → dâu → người ăn) + âm thanh tổng hợp (`sound.js`). Build bằng worker song song + core của điều phối; verify browser — số liệu ở spec mục v4. User: "bản giống thật nhất mà tôi thấy". Tri thức: `knowledge/domain/bang-phan-ti-hon.md` + runbook + ADR 0004 + gotcha `demo-web-agent`. Không đổi status F004/F007.
 - **Cloudflare Ambassador (2026-08-17): ĐÃ NỘP ĐƠN** (refresh chương trình cộng đồng 08/2026; đơn đóng 06/09, kết quả trước 05/10) — evidence/cloudflare-ambassador-2026-08-17.md. Track 2 (Community Engineer, quỹ $2M) CHƯA mở đơn — chuẩn bị bằng contribution OSS vào Hono/workers-sdk từ nguyên liệu F004 (xem roadmap/application-calendar.md mục D).
 - **Cloudflare programs (2026-07-20):** đã nộp Developer Expert (auto-reply "rolling", kỳ vọng thấp), join Innovator + Discord + forum. Track chính: **MVP & Champs** — công nhận theo đóng góp (forum/Discord/blog/meetup), khớp F004 series Drop. Evidence: evidence/cloudflare-programs-2026-07-20.md. Canh: Champions relaunch hè 2026, Birthday Week ~Q3.
 - **Arcade Facilitator 2026 (Google Cloud): đã đăng ký user enrolment 2026-07-20** (evidence/arcade-facilitator-enrolment-2026-07-20.md). Chờ email 24–48h từ `googlecloudedu-noreply@google.com` (chỉ gửi 1 lần → star ngay; check SPAM/Promotions) để lấy free credits pass. KHÔNG cam kết cày milestone — trùng timeline F007 AI Riser, ưu tiên AI Riser. Dài hạn: điền facilitator interest form (closed program) cho cohort sau.

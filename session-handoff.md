@@ -13,6 +13,11 @@
 - Auto-deploy workflow: **push to `master`** (path filters on src/public/wrangler/package), **not** on PR open; also `workflow_dispatch`. Needs secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` or CI stays idle.
 - EN blog draft: [content/drafts/2026-09-23-stage-drop-bai-1-en.md](content/drafts/2026-09-23-stage-drop-bai-1-en.md) — **not published**
 
+**Done 2026-09-28 (ngoài F004 — demo v4 theo yêu cầu user, commit 2026-10-01):**
+- `demos/bang-lang/v4-ban-goc/` — dựng lại sát bản gốc teamLab (cơ chế 4 nhóm chức năng) + âm thanh Web Audio; user: "bản giống thật nhất mà tôi thấy".
+- Tri thức: `knowledge/domain/bang-phan-ti-hon.md` (mọi cơ chế + mẹo chơi), `knowledge/runbooks/bang-phan-ti-hon-van-hanh.md`, ADR `0004`, gotcha `knowledge/gotchas/demo-web-agent.md`.
+- Hợp đồng build: `docs/plans/2026-09-28-bang-phan-v4-contract.md` + `docs/plans/2026-09-28-bang-phan-v4-sound-contract.md`.
+
 ## Recommended Next Step
 Optional CI: add GitHub Actions secrets on `vovanduc/stage-drop`, then future `git push origin master` (đụng path trong workflow) sẽ auto `wrangler deploy`. Manual deploy vẫn: `npm run deploy` sau `wrangler login`.
 
@@ -31,10 +36,15 @@ Sau đó user review EN draft → publish DEV.to (canonical tạm) → Viblo VI.
 - `roadmap/roadmap.md` + `roadmap/application-calendar.md`
 - `knowledge/runbooks/content-engine.md` · `content-intake.md` · `distribution.md`
 - `content/intake/` · `evidence/`
+- `demos/bang-lang/v4-ban-goc/` — demo dựng lại sát bản gốc teamLab (2026-09-28; spec `docs/specs/2026-07-27-demo-bang-lang-trau.md` mục v4)
+- `knowledge/domain/bang-phan-ti-hon.md` — danh mục cơ chế + mẹo chơi demo v4 (đọc trước khi sửa demo)
+- `docs/plans/2026-09-28-bang-phan-v4-contract.md` · `…-sound-contract.md` — hợp đồng build v4 (design intent)
 
 ## Blockers / cần user
 - Optional: GitHub secrets for auto-deploy CI (không bắt buộc nếu deploy tay bằng Wrangler).
 - Publish DEV.to (no agent credentials); agent không tự publish.
+- Demo v4: nghe thử âm thanh (agent chỉ đo tín hiệu headless, chưa nghe bằng tai; `chirp`/`clover` đỉnh 0,049 — có thể khó nghe, suy luận).
+- F007 (AI Riser): hạn nộp 30/08/2026 đã qua, status vẫn `not-started`, evidence demo v4 đang gắn vào F007 → đóng F007 hay chuyển demo sang feature mới?
 
 ## Ngữ cảnh cần nhớ
 - Xương sống: "đưa sản phẩm AI lên production trên cloud — build cloud-native, vận hành đáng tin cậy" (AWS-first).
@@ -43,3 +53,4 @@ Sau đó user review EN draft → publish DEV.to (canonical tạm) → Viblo VI.
 - Pages skin: **Custom polish** only; không restyle `docs/index.html` / `styles.css`.
 - CF tooling: official agent-setup + skills/MCP, portable across agents.
 - Không commit token; không tạo DNS record thứ hai cho custom domain `lab`.
+- Demo v4: mở thẳng `demos/bang-lang/v4-ban-goc/index.html` (chạy được qua `file://`) hoặc `python3 -m http.server 8765 -d demos/bang-lang`; link localhost do agent bật mất khi tiến trình omp kết thúc.

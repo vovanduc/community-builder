@@ -68,3 +68,4 @@ Nguồn: https://chatgpt.com/share/6a5c942d-21f4-83ec-bcd3-c921eaf1712b — user
 - Verdict: **remix** — không clone y nguyên; xây sandbox "bảng làng" AI-native lấy cảm hứng từ cơ chế gốc.
 - Hành động: chạy phiên brainstorming chốt spec (scope 1 tháng cho F007 AI Riser: đăng ký → kickoff 01/08 → build tuần 1–2 → user thật tuần 3–4 → nộp form trước 30/08). Idea vào ../index.md: [ ] — chờ chốt spec sau brainstorming.
 - Chờ bổ sung: bản tổng hợp ChatGPT của user (link /c/ riêng tư bị 403 — cần link /share/).
+- 2026-09-28: theo yêu cầu user "giống bản gốc nhất", dựng v4 tái tạo **cơ chế** (hình/tiếng tự làm, không dùng tên) — vượt verdict remix có ý thức; xem [ADR 0004](../../knowledge/decisions/0004-bang-phan-v4-tai-tao-co-che.md) và [danh mục cơ chế](../../knowledge/domain/bang-phan-ti-hon.md).

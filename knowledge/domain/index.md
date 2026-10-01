@@ -8,3 +8,4 @@ Chương trình cộng đồng & khái niệm nền.
 - [microsoft-programs.md](microsoft-programs.md)
 - [extended-badges.md](extended-badges.md)
 - [glossary.md](glossary.md)
+- [bang-phan-ti-hon.md](bang-phan-ti-hon.md) — demo Bảng phấn tí hon v4: mọi cơ chế, số liệu, chuỗi nhân quả
