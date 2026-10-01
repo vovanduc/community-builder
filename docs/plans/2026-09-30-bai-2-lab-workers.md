@@ -1,10 +1,10 @@
 # Plan — Bài #2: Lab Workers cho stage-drop
 
-**Ngày:** 2026-09-30 · **Feature:** F004 · **Tiếp nối:** [Bài #1 — stage-drop](2026-09-23-bai-1-stage-drop.md)
+**Ngày:** 2026-09-30 · **Cập nhật:** 2026-10-01 · **Feature:** F004 · **Tiếp nối:** [Bài #1 — stage-drop](2026-09-23-bai-1-stage-drop.md)
 
 ## Mục tiêu
 
-Đưa clone `stage-drop` từ local-first Hono lên một lab live dưới `lab.vovanduc.tech`, giữ Pages làm landing/docs tĩnh và dùng Workers cho upload/serve/claim. Bài #2 ghi lại kiến trúc, binding cloud và runbook deploy; không tự deploy thay user.
+Đưa clone `stage-drop` từ local-first Hono lên một lab live dưới `lab.vovanduc.tech`, giữ Pages làm landing/docs tĩnh và dùng Workers cho upload/serve/claim. Bài #2 ghi lại kiến trúc, binding cloud và runbook deploy.
 
 ## Kiến trúc đã chốt
 
@@ -18,36 +18,39 @@
 
 - `wrangler.jsonc` đặt `name: "lab"`, entrypoint `src/worker.ts`, assets từ `public/` qua binding `ASSETS`, và rewrite/route dưới `/stage-drop/`.
 - R2 binding **`BLOBS`** trỏ bucket `stage-drop-blobs`, lưu blob/site upload.
-- KV binding **`META`** lưu metadata, TTL/claim state và hash claim token. `kv_namespaces[0].id` hiện còn placeholder `REPLACE_WITH_KV_NAMESPACE_ID` cho đến khi tạo namespace thật.
-- Cron `*/5 * * * *` sweep các site hết hạn chưa claim; TTL hiện là 60 phút, claim token one-shot (chỉ lưu hash). Rate limit theo isolate là mức phù hợp cho lab demo.
-- GitHub Actions `.github/workflows/deploy-lab.yml` là pipeline tùy chọn; chỉ chạy khi thay `src/`, `public/` hoặc `wrangler.jsonc`, không phải khi chỉ sửa `docs/`.
+- KV binding **`META`** = namespace `stage-drop-kv-namespace`, id **`057096fc08454841a23fbef8243a9344`** (đã wire trong `wrangler.jsonc`, commit `cf4d24e`).
+- Cron `*/5 * * * *` sweep các site hết hạn chưa claim; TTL hiện là 60 phút, claim token one-shot (chỉ lưu hash).
+- GitHub Actions `.github/workflows/deploy-lab.yml`: **`on.push` → branch `master`** + path filters (`src/**`, `public/**`, `wrangler.jsonc`, …) và `workflow_dispatch`. **Không** trigger khi chỉ mở/merge PR trừ khi PR được merge vào `master` (push). Chỉ sửa `docs/` thì **không** deploy Worker.
 
-## Deploy một lần (do user thực hiện)
+## Deploy (đã làm 2026-10-01)
 
-Điều kiện: Cloudflare account có zone/domain `vovanduc.tech`, quyền Workers/R2/KV và Wrangler auth (`npx wrangler login` hoặc API token). Từ repo `stage-drop`:
+User đã: tạo R2 `stage-drop-blobs`, dùng KV có sẵn, `wrangler login`, `npm run deploy`.
 
-```bash
-npm install
-npx wrangler r2 bucket create stage-drop-blobs
-npx wrangler kv namespace create META
-# copy id vừa tạo vào wrangler.jsonc -> kv_namespaces[0].id
-npx wrangler deploy
-```
+- Version: `30fad5ed-fd7f-42b6-80b5-e60bbc15533c`
+- Also on: `https://lab.vovanduc.workers.dev`
+- Verified: `https://lab.vovanduc.tech/stage-drop/health` → `{"ok":true}`
 
-`wrangler deploy` dùng Worker đã có tên `lab` và custom domain hiện hữu, thay Hello World stub bằng app. Không commit API token/account id. Nếu bật CI, đặt `CLOUDFLARE_API_TOKEN` (Workers Scripts Edit, Account R2 Edit, Workers KV Storage Edit) và `CLOUDFLARE_ACCOUNT_ID` trong GitHub Actions secrets.
+### Auto-deploy (optional CI)
 
-## Verify sau deploy
+Để mỗi lần **commit + push lên `master`** (đụng path trong workflow) tự deploy:
+
+1. Repo Settings → Secrets → `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (`51ff171abd700b8103bbbf41ed840a2b`)
+2. Token cần Workers Scripts Edit, Account R2 Edit, Workers KV Storage Edit
+3. Không cần mở PR — merge/push `master` là đủ; `workflow_dispatch` để chạy tay trên Actions tab
+
+Không set secrets thì workflow tồn tại nhưng job Deploy fail/không chạy auth; deploy tay bằng `npm run deploy` vẫn OK.
+
+## Verify
 
 - `https://lab.vovanduc.tech/stage-drop/`
 - `https://lab.vovanduc.tech/stage-drop/health` → `{"ok":true}`
 - `https://lab.vovanduc.tech/` → lab hub JSON trỏ tới `/stage-drop/`
 
-## Trạng thái (2026-09-30)
+## Trạng thái (2026-10-01)
 
-- **Code đã push:** `vovanduc/stage-drop` master HEAD `d8e02f2` có Workers lab scaffold (`lab`, `/stage-drop`, R2/KV adapters, `wrangler.jsonc`, `LAB.md`, workflow deploy).
-- **Custom Domain:** `lab.vovanduc.tech` đã live nhưng vẫn có thể trả Hello World cho đến khi deploy Worker.
-- **Đang chờ user:** enable/tạo R2 bucket `stage-drop-blobs`, tạo KV namespace và điền ID vào `wrangler.jsonc`, sau đó chạy `wrangler deploy` (hoặc cấu hình CI). Bài #2 chưa coi là live-demo verified trước các bước này.
-- **Community-builder:** plan này là knowledge record; `progress.md`, `session-handoff.md` và `feature_list.json` được cập nhật cùng commit.
+- **LIVE:** lab app + health verified.
+- **Optional:** bật GitHub secrets cho CI auto-deploy.
+- **Next content:** review/publish EN draft DEV.to (bài #1) — không auto-publish.
 
 ## Ranh giới bài #2
 

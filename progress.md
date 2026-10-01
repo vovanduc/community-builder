@@ -1,15 +1,15 @@
 # Progress
 
-**Last Updated:** 2026-09-30
+**Last Updated:** 2026-10-01
 
-## Current Verified State (2026-09-30)
+## Current Verified State (2026-10-01)
 - Repo khởi tạo: roadmap, tracker (5 sheet), content engine + intake, evidence, knowledge/ (OKF).
 - Harness hoàn chỉnh theo dcnet-workflow: **validate-harness.mjs 100/100** (25/25 checks PASS).
 - Verify: `./init.sh` BASELINE OK (cấu trúc + JSON + 0 broken md links) — fail-fast (`set -euo pipefail`).
 - **stage-drop** scaffolded: https://github.com/vovanduc/stage-drop (local-first Hono core + Vitest green).
 - **Pages landing live:** https://vovanduc.github.io/stage-drop/ — bilingual VI default + EN, light theme default, Mermaid+expand; **skin locked Custom polish** (2026-09-23); layout/lang fix shipped (~`9fa3953` / `3a7d3c2`).
-- **Cloudflare agent setup (2026-09-23):** portable docs on stage-drop (`docs/agent-setup.md`); official prompt + cloudflare/skills + MCP URLs; CF MCPs connected. Account check then: **0 Workers**, zone **vovanduc.tech** not on account.
-- **Bài #2 Workers scaffold (2026-09-30):** stage-drop master HEAD `d8e02f2` has Worker `lab`, base path `/stage-drop`, R2/KV adapters, `wrangler.jsonc`, `LAB.md`, and `.github/workflows/deploy-lab.yml`. Custom Domain `lab.vovanduc.tech` is live; awaiting user R2/KV setup and deploy, so live app/health is not yet verified.
+- **Cloudflare agent setup (2026-09-23):** portable docs on stage-drop (`docs/agent-setup.md`); official prompt + cloudflare/skills + MCP URLs; CF MCPs connected.
+- **Bài #2 Workers lab LIVE (2026-10-01):** Worker `lab` deployed (version `30fad5ed-fd7f-42b6-80b5-e60bbc15533c`). Bindings: KV `META` id `057096fc08454841a23fbef8243a9344` (`stage-drop-kv-namespace`), R2 `stage-drop-blobs`, ASSETS. Verified `https://lab.vovanduc.tech/stage-drop/health` → `{"ok":true}`. UI at `/stage-drop/`. Workflow `deploy-lab.yml` fires on **push to master** (path filters), not on PR open; needs GitHub secrets for CI. KV wired in stage-drop `wrangler.jsonc` (`cf4d24e`).
 - **Blog EN draft (2026-09-23):** [content/drafts/2026-09-23-stage-drop-bai-1-en.md](content/drafts/2026-09-23-stage-drop-bai-1-en.md) — DEV.to-ready, **not published**. Next: user review → publish hub DEV.to → Viblo VI.
 
 ## Đã xong
@@ -22,13 +22,14 @@
 - Milestone Pages: landing + bilingual + theme + **skin Custom polish** locked; layout/lang fix done.
 - Milestone agent-setup: portable Cloudflare skills/MCP doc on stage-drop + community-builder runbook (2026-09-23).
 - Milestone blog EN draft F004 bài #1 (2026-09-23) — file in `content/drafts/`; unpublished.
+- Milestone lab Workers: R2 + KV + `wrangler deploy` + health verified (2026-10-01).
 
 ## Đang làm
-- **F004 (in-progress) — Bài #2:** Workers lab scaffold đã được push trên `stage-drop` (`lab`, `/stage-drop`, R2/KV, deploy workflow). User còn phải tạo R2/KV, điền KV ID và deploy; sau đó verify URL + `/health`.
-- **F004 (in-progress) — Bài #1:** repo + Pages + agent-setup + EN draft xong; sau khi lab unblock, next vẫn là user review & publish DEV.to (+ Viblo VI sau).
+- **F004 (in-progress) — Bài #2:** lab live; optional GitHub Actions secrets for auto-deploy on push `master`. Smoke upload zip trên UI nếu muốn.
+- **F004 (in-progress) — Bài #1:** repo + Pages + agent-setup + EN draft xong; next: user review & publish DEV.to (+ Viblo VI sau).
 
 ## Recommended Next Step
-User thực hiện one-time R2/KV setup và `npx wrangler deploy` theo [plan bài #2](docs/plans/2026-09-30-bai-2-lab-workers.md), rồi verify `https://lab.vovanduc.tech/stage-drop/` và `/health`. Sau đó user review EN draft → publish hub DEV.to (canonical tạm) → spoke. Agent must **not** auto-publish.
+Optional: set `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` trên GitHub repo `stage-drop` để CI `deploy-lab.yml` chạy khi push `master` (không khi mở PR). Sau đó user review EN draft → publish hub DEV.to (canonical tạm) → spoke. Agent must **not** auto-publish.
 
 ## Ghi chú
 - **Devin (Windsurf/Cognition) Ambassador (2026-09-14): ĐÃ NỘP ĐƠN** qua devin.ai/community — evidence/devin-ambassador-2026-09-14.md. Canh email next steps từ `sydney@bemyapp.com` (check SPAM). Nếu đậu: NDA khi onboard → backlog F008.
