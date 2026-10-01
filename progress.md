@@ -8,6 +8,7 @@
 - Verify: `./init.sh` BASELINE OK (cấu trúc + JSON + 0 broken md links) — fail-fast (`set -euo pipefail`).
 - **stage-drop** scaffolded: https://github.com/vovanduc/stage-drop (local-first Hono core + Vitest green).
 - **Pages landing live:** https://vovanduc.github.io/stage-drop/ — bilingual VI default + EN, light theme default, Mermaid+expand; **skin locked Custom polish** (2026-09-23); layout/lang fix shipped (~`9fa3953` / `3a7d3c2`).
+- **Pages arch refresh (2026-10-01):** docs landing now documents lab truth — R2 `sites/{id}/` + KV `meta:`/`claim:`/`exp:`, mermaid **request flow + state machine + claim one-shot**, CTAs to repo + lab + health. Commits: `9198f4d` README, `ee8d116` styles, `6c0de38` index, `6548993` landing.js. Tip blog có đủ trio: **source repo + intro Pages + live lab demo**.
 - **Cloudflare agent setup (2026-09-23):** portable docs on stage-drop (`docs/agent-setup.md`); official prompt + cloudflare/skills + MCP URLs; CF MCPs connected.
 - **Bài #2 Workers lab LIVE (2026-10-01):** Worker `lab` deployed (version `30fad5ed-fd7f-42b6-80b5-e60bbc15533c`). Bindings: KV `META` id `057096fc08454841a23fbef8243a9344` (`stage-drop-kv-namespace`), R2 `stage-drop-blobs`, ASSETS. Verified `https://lab.vovanduc.tech/stage-drop/health` → `{"ok":true}`. UI at `/stage-drop/`. Workflow `deploy-lab.yml` fires on **push to master** (path filters), not on PR open; needs GitHub secrets for CI. KV wired in stage-drop `wrangler.jsonc` (`cf4d24e`).
 - **Blog EN draft (2026-09-23):** [content/drafts/2026-09-23-stage-drop-bai-1-en.md](content/drafts/2026-09-23-stage-drop-bai-1-en.md) — DEV.to-ready, **not published**. Next: user review → publish hub DEV.to → Viblo VI.
@@ -25,13 +26,14 @@
 - Milestone blog EN draft F004 bài #1 (2026-09-23) — file in `content/drafts/`; unpublished.
 - Demo v4 Bảng phấn tí hon + âm thanh + tri thức OKF (domain, runbook, ADR 0004, gotcha) + hợp đồng build trong `docs/plans/` (làm 2026-09-28, commit 2026-10-01).
 - Milestone lab Workers: R2 + KV + `wrangler deploy` + health verified (2026-10-01).
+- Milestone Pages arch diagrams + lab links for bài writeup (2026-10-01).
 
 ## Đang làm
 - **F004 (in-progress) — Bài #2:** lab live; optional GitHub Actions secrets for auto-deploy on push `master`. Smoke upload zip trên UI nếu muốn.
-- **F004 (in-progress) — Bài #1:** repo + Pages + agent-setup + EN draft xong; next: user review & publish DEV.to (+ Viblo VI sau).
+- **F004 (in-progress) — Bài #1:** repo + Pages + agent-setup + EN draft + **arch docs** xong; next: user review & publish DEV.to (+ Viblo VI sau).
 
 ## Recommended Next Step
-Optional: set `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` trên GitHub repo `stage-drop` để CI `deploy-lab.yml` chạy khi push `master` (không khi mở PR). Sau đó user review EN draft → publish hub DEV.to (canonical tạm) → spoke. Agent must **not** auto-publish.
+User review EN draft → publish hub DEV.to (canonical tạm) → spoke. Blog có thể link trio: repo + Pages + lab. Agent must **not** auto-publish. Optional: set `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` trên GitHub repo `stage-drop` cho CI `deploy-lab.yml`.
 
 Phụ (demo v4): user nghe thử âm thanh rồi báo tiếng cần chỉnh; quyết F007 (hạn AI Riser 30/08/2026 đã qua, status vẫn `not-started`).
 
