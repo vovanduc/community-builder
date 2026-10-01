@@ -8,10 +8,10 @@
 - Verify: `./init.sh` BASELINE OK (cấu trúc + JSON + 0 broken md links) — fail-fast (`set -euo pipefail`).
 - **stage-drop** scaffolded: https://github.com/vovanduc/stage-drop (local-first Hono core + Vitest green).
 - **Pages → repo redirect (2026-10-01):** https://vovanduc.github.io/stage-drop/ is now a minimal meta-refresh + JS redirect to https://github.com/vovanduc/stage-drop (`master` / `docs/`, keep `.nojekyll`; **no** Actions deploy-pages). Intro landing retired (`e085845` + asset cleanup → tip `2a42d33`). README mermaid remains canonical for architecture.
-- **Blog tip trio (updated):** **source repo + Pages→repo redirect + live lab demo** (intro Pages landing retired).
+- **Blog tip (locked):** tip section = **Pages→repo redirect + live lab demo** only (intro Pages landing retired; source repo still linked in body).
 - **Cloudflare agent setup (2026-09-23):** portable docs on stage-drop (`docs/agent-setup.md`); official prompt + cloudflare/skills + MCP URLs; CF MCPs connected.
 - **Bài #2 Workers lab LIVE (2026-10-01):** Worker `lab` deployed (version `30fad5ed-fd7f-42b6-80b5-e60bbc15533c`). Bindings: KV `META` id `057096fc08454841a23fbef8243a9344` (`stage-drop-kv-namespace`), R2 `stage-drop-blobs`, ASSETS. Verified `https://lab.vovanduc.tech/stage-drop/health` → `{"ok":true}`. UI at `/stage-drop/`. Workflow `deploy-lab.yml` fires on **push to master** (path filters), not on PR open; needs GitHub secrets for CI. KV wired in stage-drop `wrangler.jsonc` (`cf4d24e`).
-- **Blog EN draft (2026-09-23):** [content/drafts/2026-09-23-stage-drop-bai-1-en.md](content/drafts/2026-09-23-stage-drop-bai-1-en.md) — DEV.to-ready, **not published**. Next: user review → publish hub DEV.to → Viblo VI.
+- **Blog EN draft (updated 2026-10-01):** [content/drafts/2026-09-23-stage-drop-bai-1-en.md](content/drafts/2026-09-23-stage-drop-bai-1-en.md) — mermaid architecture (request flow + state machine) + tip = Pages→repo + lab demo; lab facts R2/KV `meta`/`claim`/`exp`, TTL 60min, cron `*/5`. Publish checklist: [docs/plans/publish-checklist.md](docs/plans/publish-checklist.md). **DEV.to publish blocked:** no `DEV_TO_API_KEY` on box; executor has no computerUse; no DEV.to Chrome session. API payload ready: box `/workspace/cb-publish/devto-api-payload.json`.
 - **Demo v4 Bảng phấn tí hon (verify 2026-09-28):** `demos/bang-lang/v4-ban-goc/` — 0 lỗi console qua http và `file://`; đủ cơ chế 4 nhóm chức năng gốc (số đo: spec mục v4); âm thanh: 19/19 tiếng có tín hiệu khi render offline, nút tắt tiếng chạy, **chưa nghe bằng tai**.
 
 ## Đã xong
@@ -27,13 +27,14 @@
 - Demo v4 Bảng phấn tí hon + âm thanh + tri thức OKF (domain, runbook, ADR 0004, gotcha) + hợp đồng build trong `docs/plans/` (làm 2026-09-28, commit 2026-10-01).
 - Milestone lab Workers: R2 + KV + `wrangler deploy` + health verified (2026-10-01).
 - Milestone Pages arch diagrams + lab links for bài writeup (2026-10-01) — then redirect cutover.
+- Milestone publish-checklist + EN draft mermaid/tip lock (2026-10-01).
 
 ## Đang làm
 - **F004 (in-progress) — Bài #2:** lab live; optional GitHub Actions secrets for auto-deploy on push `master`. Smoke upload zip trên UI nếu muốn.
-- **F004 (in-progress) — Bài #1:** repo + Pages→repo redirect + agent-setup + EN draft + README mermaid xong; next: user review & publish DEV.to (+ Viblo VI sau).
+- **F004 (in-progress) — Bài #1:** repo + Pages→repo redirect + agent-setup + EN draft (mermaid+tip locked) + publish-checklist xong; **blocked on DEV.to auth** for live publish (+ Viblo VI sau).
 
 ## Recommended Next Step
-User review EN draft → publish hub DEV.to (canonical tạm) → spoke. Blog tip: **repo + Pages redirect + lab** (intro landing retired). Agent must **not** auto-publish. Optional: set `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` trên GitHub repo `stage-drop` cho CI `deploy-lab.yml`.
+Unblock DEV.to publish (user asked đăng **now**): (1) set `DEV_TO_API_KEY` on box and POST `/workspace/cb-publish/devto-api-payload.json` to `https://dev.to/api/articles`, or (2) parent launches computerUse → sign in as `vovanduc` → paste draft → Publish. Then record live URL in draft frontmatter + content/index.md. Tip locked: Pages→repo + lab only. Rules: `docs/plans/publish-checklist.md`. Optional: `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` on stage-drop for CI.
 
 Phụ (demo v4): user nghe thử âm thanh rồi báo tiếng cần chỉnh; quyết F007 (hạn AI Riser 30/08/2026 đã qua, status vẫn `not-started`).
 
