@@ -14,7 +14,7 @@ Nơi soạn & lưu bài viết. Mỗi nội dung đi qua 3 lớp: **blog → rep
 
 | Ngày | Tiêu đề | Chủ đề | Trạng thái | Link |
 |---|---|---|---|---|
-| 2026-09-23 | **Bài #1** — Teardown Cloudflare Drop + dựng clone open-source (lõi portable, chạy local) | Serverless × Product teardown | draft | [content/drafts/2026-09-23-stage-drop-bai-1-en.md](drafts/2026-09-23-stage-drop-bai-1-en.md) (EN · DEV.to-ready · chưa publish) |
+| 2026-09-23 | **Bài #1** — Teardown Cloudflare Drop + dựng clone open-source (lõi portable, chạy local) | Serverless × Product teardown | draft | [content/drafts/2026-09-23-stage-drop-bai-1-en.md](drafts/2026-09-23-stage-drop-bai-1-en.md) (EN · mermaid+tip locked 2026-10-01 · DEV.to publish pending) |
 | 2026-08 | **Bài #2** — Deploy clone lên Cloudflare (Workers + R2 + KV) | Serverless × Cloudflare | idea | — |
 | 2026-08 | **Bài #3** — Deploy clone lên AWS serverless (S3+CloudFront+Lambda+DynamoDB TTL) + so sánh chi phí/độ trễ/DX với Cloudflare | Serverless × AWS | idea | — |
 | 2026-09 | **Bài #4** — Agent-first by design: llms.txt + API + MCP server để AI agent tự deploy site lên clone | AI Engineering × AX | idea | — |
@@ -23,4 +23,5 @@ Nơi soạn & lưu bài viết. Mỗi nội dung đi qua 3 lớp: **blog → rep
 | **backlog (user chốt theo 2026-08-04)** | Agent sandbox: isolate-first (`@cloudflare/computer`) vs container-per-agent — benchmark + so sánh CF vs AWS Bedrock AgentCore vs E2B, đâm giới hạn just-bash — nguồn: [intake](intake/2026-08-04-cloudflare-computer.md) | AI Engineering × Serverless × Cloudflare | idea | — |
 | | | | | |
 
-> Tạo bài mới: copy `_template.md` thành `YYYY-MM-DD-tieu-de.md`. Drafts EN dài: `content/drafts/`.
+> Tạo bài mới: copy `_template.md` thành `YYYY-MM-DD-tieu-de.md`. Drafts EN dài: `content/drafts/`.  
+> Publish rules: [docs/plans/publish-checklist.md](../docs/plans/publish-checklist.md).
