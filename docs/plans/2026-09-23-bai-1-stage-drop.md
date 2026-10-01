@@ -16,17 +16,24 @@
 ## Mục tiêu
 Người đọc hiểu Drop + chạy clone / thử lab; muốn đón bài #2/#3.
 
-## Blog tip (updated 2026-10-01)
-1. Source: https://github.com/vovanduc/stage-drop
-2. Pages → repo redirect: https://vovanduc.github.io/stage-drop/
-3. Live lab: https://lab.vovanduc.tech/stage-drop/
+## Blog tip (locked 2026-10-01) — tip section = **two links only**
+1. Pages → repo: https://vovanduc.github.io/stage-drop/
+2. Live lab: https://lab.vovanduc.tech/stage-drop/
+Optional health: https://lab.vovanduc.tech/stage-drop/health  
+Do **not** promote a separate Pages landing essay.
 
-(Intro landing retired — tip = redirect + lab demo.)
+## Publish rules (durable)
+See **[docs/plans/publish-checklist.md](./publish-checklist.md)**:
+- Always include mermaid architecture diagrams in the post body
+- Tip = Pages→repo + lab demo
+- Body from `.md` in community-builder
+- DEV.to EN then Viblo VI later
+- Don’t skip diagrams on later posts (bài #2/#3/…)
 
 ## Workstreams
 ### A. Repo — done (Pages redirect `e085845` / tip `2a42d33`)
-### B. Blog — EN draft ready; publish needs user DEV.to
-### C. Harness — progress updated 2026-10-01 (redirect note)
+### B. Blog — EN draft updated with mermaid + tip (2026-10-01); publish DEV.to when auth available
+### C. Harness — progress + publish-checklist (2026-10-01)
 
 ## Recommended next
-User review EN draft → publish DEV.to. Do **not** auto-publish.
+Publish DEV.to with `published: true` (user asked đăng). Record live URL. Viblo VI after.
