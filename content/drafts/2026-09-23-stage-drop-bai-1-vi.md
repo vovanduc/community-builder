@@ -1,7 +1,7 @@
 ---
 title: "Staging web tĩnh tức thì, không cần tài khoản: mổ xẻ Cloudflare Drop và tự dựng stage-drop"
 date: 2026-10-06
-status: unlisted
+status: published
 url: https://viblo.asia/p/staging-web-tinh-tuc-thi-khong-can-tai-khoan-mo-xe-cloudflare-drop-va-tu-dung-stage-drop-OXLA0xmwJGr
 lang: vi
 platform: Viblo

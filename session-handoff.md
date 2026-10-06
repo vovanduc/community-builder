@@ -3,7 +3,7 @@
 **Last Updated:** 2026-10-06
 
 ## Current Objective
-**F004 (in-progress) — Bài #1 đã PUBLISHED trên DEV.to (2026-10-06); tiếp theo bản VI Viblo rồi bài #2.** Lab Workers bài #2 đã live tại `lab.vovanduc.tech/stage-drop/`. Hub blog: DEV.to. Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.
+**F004 (in-progress) — Bài #1 đã đăng cả DEV.to (EN) và Viblo (VI, công khai) ngày 2026-10-06; tiếp theo bài #2.** Lab Workers bài #2 đã live tại `lab.vovanduc.tech/stage-drop/`. Hub blog: DEV.to. Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.
 
 ## Done / verified context
 - Portable CF agent-setup on stage-drop: [docs/agent-setup.md](https://github.com/vovanduc/stage-drop/blob/master/docs/agent-setup.md)
@@ -12,6 +12,7 @@
 - GitHub Pages vẫn tách riêng: branch `master`, folder `/docs`, không deploy API lên Pages
 - Auto-deploy workflow: **push to `master`** (path filters on src/public/wrangler/package), **not** on PR open; also `workflow_dispatch`. Needs secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` or CI stays idle.
 - Bài #1 EN: https://dev.to/vovanduc/instant-static-staging-without-an-account-tearing-down-cloudflare-drop-and-building-stage-drop-46ep — **published 2026-10-06** (nguồn: [content/drafts/2026-09-23-stage-drop-bai-1-en.md](content/drafts/2026-09-23-stage-drop-bai-1-en.md))
+- Bài #1 VI: https://viblo.asia/p/staging-web-tinh-tuc-thi-khong-can-tai-khoan-mo-xe-cloudflare-drop-va-tu-dung-stage-drop-OXLA0xmwJGr — **public 2026-10-06**; Viblo không render mermaid (đã kiểm) nên 2 sơ đồ là PNG từ `content/drafts/assets/`.
 
 **Done 2026-09-28 (ngoài F004 — demo v4 theo yêu cầu user, commit 2026-10-01):**
 - `demos/bang-lang/v4-ban-goc/` — dựng lại sát bản gốc teamLab (cơ chế 4 nhóm chức năng) + âm thanh Web Audio; user: "bản giống thật nhất mà tôi thấy".
@@ -19,7 +20,7 @@
 - Hợp đồng build: `docs/plans/2026-09-28-bang-phan-v4-contract.md` + `docs/plans/2026-09-28-bang-phan-v4-sound-contract.md`.
 
 ## Recommended Next Step
-Bài #1 VI: bản Viblo đã sẵn ở `content/drafts/2026-09-23-stage-drop-bai-1-vi.md`; user đăng tay (bỏ frontmatter). Viblo nhiều khả năng không render mermaid (suy luận: bài hướng dẫn Mermaid trên Viblo dùng ảnh PNG) → nếu preview hiện code, thay bằng 2 PNG trong `content/drafts/assets/`. **Không auto-publish.** Sau đó viết bài #2 (Workers lab) theo `docs/plans/publish-checklist.md`.
+Viết bài #2 (Workers lab) theo `docs/plans/publish-checklist.md`: draft EN → DEV.to (nháp → preview → publish) → bản VI Viblo với sơ đồ PNG. **Không auto-publish.**
 
 **Theo dõi số liệu bài (user yêu cầu 2026-10-06), mỗi tuần:** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → nối dòng vào `evidence/blog/devto-stats.csv`; cập nhật cột Tác động ở `evidence/index.md`. Key nằm trong Keychain service `devto` (đã cất 2026-10-06, đã gọi API thử thành công), không bao giờ ghi vào repo.
 
