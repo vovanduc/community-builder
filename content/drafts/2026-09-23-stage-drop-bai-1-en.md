@@ -1,9 +1,11 @@
 ---
 title: "Instant static staging without an account: tearing down Cloudflare Drop and building stage-drop"
 date: 2026-09-23
-updated: 2026-10-01
+updated: 2026-10-06
 topic: serverless × product teardown — portable core for cloud-native staging
-status: draft
+status: published
+published: 2026-10-06
+url: https://dev.to/vovanduc/instant-static-staging-without-an-account-tearing-down-cloudflare-drop-and-building-stage-drop-46ep
 serves: [aws-cb, cloudflare-champs]
 canonical_hub: DEV.to
 series: F004 bài #1
@@ -18,13 +20,9 @@ Drop a folder. Get a live URL. Claim it in sixty minutes or watch it vanish.
 
 That is the pitch of [Cloudflare Drop](https://www.cloudflare.com/drop/): instant static-site staging on the edge, no account required to start. For builders shipping previews, and for AI agents that need a deploy target with almost no ceremony, the product hits a nerve.
 
-This is **bài #1** of a four-part series. Today: product teardown + a portable open-source clone you can run locally in about five minutes. Next posts take the same codebase to Cloudflare Workers, then AWS, then an agent-first surface (llms.txt + MCP).
+This is **Part 1** of a four-part series. Today: product teardown + a portable open-source clone you can run locally in about five minutes. Next posts take the same codebase to Cloudflare Workers, then AWS, then an agent-first surface (llms.txt + MCP).
 
 **Clone:** [github.com/vovanduc/stage-drop](https://github.com/vovanduc/stage-drop)
-
-**Try it:**
-1. [Pages → repo](https://vovanduc.github.io/stage-drop/) (redirects to GitHub)
-2. [Live lab demo](https://lab.vovanduc.tech/stage-drop/) on Cloudflare Workers
 
 ---
 
@@ -47,7 +45,7 @@ That loop is the whole product. Everything interesting — abuse resistance, met
 
 ## Product lens: why ship a free tool with no login?
 
-From a lead-product seat, Drop looks less like a side toy and more like a **funnel + positioning** play:
+From a product lead's perspective, Drop looks less like a side toy and more like a **funnel + positioning** play:
 
 - **Zero friction into Workers.** The first deploy does not ask for OAuth. The second action (claim) creates ownership. That is classic "try before you commit," tuned for static assets on Workers.
 - **Agent Experience (AX) as a first-class user.** Shipping an [`llms.txt`](https://www.cloudflare.com/drop/llms.txt) that tells agents how to upload, what to return, and how to prefer Wrangler over browser automation is a signal: AI agents are not an afterthought; they are a primary audience.
@@ -94,7 +92,7 @@ The technical thesis of the series is simple:
 
 **Why Hono?** It runs on Node for local demos and on Workers / Lambda-style runtimes later without rewriting the HTTP surface.
 
-**Why interfaces?** Bai #2 and #3 should be adapter work, not a rewrite. That is how you get an honest Cloudflare-vs-AWS comparison on the same product semantics.
+**Why interfaces?** Parts 2 and 3 should be adapter work, not a rewrite. That is how you get an honest Cloudflare-vs-AWS comparison on the same product semantics.
 
 ### Three hard decisions (local demo)
 
@@ -200,7 +198,7 @@ Those questions are the spine of the series. Local FS + in-memory meta answer th
 
 ---
 
-## What's next — bài #2
+## What's next — Part 2
 
 Same core. Cloudflare adapters: **Workers + R2 + KV**, Wrangler in-repo, and a live lab at:
 
@@ -208,7 +206,7 @@ Same core. Cloudflare adapters: **Workers + R2 + KV**, Wrangler in-repo, and a l
 
 GitHub Pages at [vovanduc.github.io/stage-drop/](https://vovanduc.github.io/stage-drop/) is only a **redirect to the repo** — not the upload API. The Worker owns upload/claim/serve.
 
-Bài #3 mirrors the stack on AWS (S3 + CloudFront + Lambda + DynamoDB TTL) and compares cost / latency / DX. Bài #4 makes the clone agent-first: llms.txt, HTTP API, MCP.
+Part 3 mirrors the stack on AWS (S3 + CloudFront + Lambda + DynamoDB TTL) and compares cost / latency / DX. Part 4 makes the clone agent-first: llms.txt, HTTP API, MCP.
 
 ---
 
@@ -232,9 +230,3 @@ Bài #3 mirrors the stack on AWS (S3 + CloudFront + Lambda + DynamoDB TTL) and c
 | Live lab | https://lab.vovanduc.tech/stage-drop/ |
 | Agent setup (portable) | https://github.com/vovanduc/stage-drop/blob/master/docs/agent-setup.md |
 | Official CF agent prompt | https://developers.cloudflare.com/agent-setup/prompt.md |
-
----
-
-*EN hub on DEV.to (temporary canonical). Vietnamese version planned on Viblo after this ships.*
-
-**Tags:** `cloudflare` `workers` `typescript` `opensource`

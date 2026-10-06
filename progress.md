@@ -1,8 +1,8 @@
 # Progress
 
-**Last Updated:** 2026-10-01
+**Last Updated:** 2026-10-06
 
-## Current Verified State (2026-10-01)
+## Current Verified State (2026-10-06)
 - Repo khởi tạo: roadmap, tracker (5 sheet), content engine + intake, evidence, knowledge/ (OKF).
 - Harness hoàn chỉnh theo dcnet-workflow: **validate-harness.mjs 100/100** (25/25 checks PASS).
 - Verify: `./init.sh` BASELINE OK (cấu trúc + JSON + 0 broken md links) — fail-fast (`set -euo pipefail`).
@@ -11,7 +11,7 @@
 - **Blog tip (locked):** tip section = **Pages→repo redirect + live lab demo** only (intro Pages landing retired; source repo still linked in body).
 - **Cloudflare agent setup (2026-09-23):** portable docs on stage-drop (`docs/agent-setup.md`); official prompt + cloudflare/skills + MCP URLs; CF MCPs connected.
 - **Bài #2 Workers lab LIVE (2026-10-01):** Worker `lab` deployed (version `30fad5ed-fd7f-42b6-80b5-e60bbc15533c`). Bindings: KV `META` id `057096fc08454841a23fbef8243a9344` (`stage-drop-kv-namespace`), R2 `stage-drop-blobs`, ASSETS. Verified `https://lab.vovanduc.tech/stage-drop/health` → `{"ok":true}`. UI at `/stage-drop/`. Workflow `deploy-lab.yml` fires on **push to master** (path filters), not on PR open; needs GitHub secrets for CI. KV wired in stage-drop `wrangler.jsonc` (`cf4d24e`).
-- **Blog EN draft (updated 2026-10-01):** [content/drafts/2026-09-23-stage-drop-bai-1-en.md](content/drafts/2026-09-23-stage-drop-bai-1-en.md) — mermaid architecture (request flow + state machine) + tip = Pages→repo + lab demo; lab facts R2/KV `meta`/`claim`/`exp`, TTL 60min, cron `*/5`. Publish checklist: [docs/plans/publish-checklist.md](docs/plans/publish-checklist.md). **DEV.to publish blocked:** no `DEV_TO_API_KEY` on box; executor has no computerUse; no DEV.to Chrome session. API payload ready: box `/workspace/cb-publish/devto-api-payload.json`.
+- **Bài #1 PUBLISHED trên DEV.to (2026-10-06):** https://dev.to/vovanduc/instant-static-staging-without-an-account-tearing-down-cloudflare-drop-and-building-stage-drop-46ep (id `4805499`). Đăng qua Articles API: tạo `published:false` → user duyệt preview → `PUT published:true`. Đã kiểm: URL công khai HTTP 200, HTML có 2 khối `<pre data-lang="mermaid">`. Nguồn: [content/drafts/2026-09-23-stage-drop-bai-1-en.md](content/drafts/2026-09-23-stage-drop-bai-1-en.md) (`status: published`). Bằng chứng: [evidence/blog/2026-10-06-stage-drop-part-1-devto.md](evidence/blog/2026-10-06-stage-drop-part-1-devto.md).
 - **Demo v4 Bảng phấn tí hon (verify 2026-09-28):** `demos/bang-lang/v4-ban-goc/` — 0 lỗi console qua http và `file://`; đủ cơ chế 4 nhóm chức năng gốc (số đo: spec mục v4); âm thanh: 19/19 tiếng có tín hiệu khi render offline, nút tắt tiếng chạy, **chưa nghe bằng tai**.
 
 ## Đã xong
@@ -23,7 +23,7 @@
 - Chốt chủ đề F004: series 4 bài "Cloudflare Drop teardown + clone" (intake + content/index.md); spec bài #1 **approved 2026-09-23** (repo `stage-drop`, hub DEV.to).
 - Milestone Pages: landing + bilingual + theme + **skin Custom polish** locked; layout/lang fix done — **later superseded by redirect** (2026-10-01).
 - Milestone agent-setup: portable Cloudflare skills/MCP doc on stage-drop + community-builder runbook (2026-09-23).
-- Milestone blog EN draft F004 bài #1 (2026-09-23) — file in `content/drafts/`; unpublished.
+- Milestone blog EN F004 bài #1 — **published DEV.to 2026-10-06** (draft từ 2026-09-23).
 - Demo v4 Bảng phấn tí hon + âm thanh + tri thức OKF (domain, runbook, ADR 0004, gotcha) + hợp đồng build trong `docs/plans/` (làm 2026-09-28, commit 2026-10-01).
 - Milestone lab Workers: R2 + KV + `wrangler deploy` + health verified (2026-10-01).
 - Milestone Pages arch diagrams + lab links for bài writeup (2026-10-01) — then redirect cutover.
@@ -31,10 +31,10 @@
 
 ## Đang làm
 - **F004 (in-progress) — Bài #2:** lab live; optional GitHub Actions secrets for auto-deploy on push `master`. Smoke upload zip trên UI nếu muốn.
-- **F004 (in-progress) — Bài #1:** repo + Pages→repo redirect + agent-setup + EN draft (mermaid+tip locked) + publish-checklist xong; **blocked on DEV.to auth** for live publish (+ Viblo VI sau).
+- **F004 (in-progress) — Bài #1:** published DEV.to 2026-10-06; còn bản VI trên Viblo (đăng tay, link về bài DEV.to).
 
 ## Recommended Next Step
-Unblock DEV.to publish (user asked đăng **now**): (1) set `DEV_TO_API_KEY` on box and POST `/workspace/cb-publish/devto-api-payload.json` to `https://dev.to/api/articles`, or (2) parent launches computerUse → sign in as `vovanduc` → paste draft → Publish. Then record live URL in draft frontmatter + content/index.md. Tip locked: Pages→repo + lab only. Rules: `docs/plans/publish-checklist.md`. Optional: `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` on stage-drop for CI.
+Bài #1: dịch VI và đăng Viblo (đăng tay, link về bài DEV.to). Sau đó viết bài #2 (Workers lab, lab đã live) theo [docs/plans/publish-checklist.md](docs/plans/publish-checklist.md). **Theo dõi số liệu hằng tuần (user yêu cầu 2026-10-06):** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → ghi views/reactions/comments vào `evidence/blog/devto-stats.csv` (snapshot đầu 2026-10-06: 0/0/0), rồi cập nhật cột Tác động trong `evidence/index.md`. User: thu hồi DEV.to API key đã dán vào chat, tạo key mới và cất vào Keychain (`security add-generic-password -s devto -a vovanduc -w <key>`). Optional: `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` on stage-drop for CI.
 
 Phụ (demo v4): user nghe thử âm thanh rồi báo tiếng cần chỉnh; quyết F007 (hạn AI Riser 30/08/2026 đã qua, status vẫn `not-started`).
 

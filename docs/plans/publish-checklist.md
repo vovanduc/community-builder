@@ -15,10 +15,13 @@
 5. **Hub then spoke** — Publish **DEV.to EN first** (temporary canonical), then **Viblo VI**. Do not reverse that order without an explicit PO decision.
 6. **Tags** — DEV.to max 4. Prefer: `cloudflare`, `workers`, `typescript`, `opensource` (adjust per bài).
 7. **No Worker/code drive-by** — Blog publish must not change Worker runtime unless the post’s milestone explicitly includes a deploy.
+8. **No internal notes or promises in the body** — no "canonical"/"coming soon"/"Vietnamese version planned" footers; they need revisiting later. The spoke (Viblo VI) links back to the hub instead.
 
 ## Publish mechanics
 
-- Prefer `DEV_TO_API_KEY` → `POST https://dev.to/api/articles` with `{ article: { title, published: true, body_markdown, tags } }`.
+- Prefer `DEV_TO_API_KEY` → `POST https://dev.to/api/articles` with `{ article: { title, published: false, body_markdown, tags } }`. Strip the internal frontmatter and the H1 (DEV.to renders the title).
+- The POST/PUT response carries `body_html`: check for `<pre data-lang="mermaid">` there. `GET /api/articles/{id}` returns 404 while the post is unpublished; `GET /api/articles/me/unpublished` returns its `body_markdown`.
+- User reviews the preview URL → `PUT https://dev.to/api/articles/{id}` with `{ article: { published: true } }`. Never paste the API key into a tracked file.
 - Else box browser: sign in (user), paste markdown from the draft file, publish live.
 - Record live URL back into draft frontmatter + `progress.md` + `content/index.md`.
 
@@ -26,4 +29,5 @@
 
 - Update draft `status: published` + `url: …`
 - Mark content/index.md row with live link
+- Track stats weekly: `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` appends views/reactions/comments to `evidence/blog/devto-stats.csv`; copy the latest numbers into the "Tác động" column of `evidence/index.md`.
 - Viblo VI is a **later** task — do not auto-publish VI in the same turn unless user asks

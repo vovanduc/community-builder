@@ -1,9 +1,9 @@
 # Session Handoff
 
-**Last Updated:** 2026-10-01
+**Last Updated:** 2026-10-06
 
 ## Current Objective
-**F004 (in-progress) — Bài #2 lab Workers đã LIVE; optional CI secrets.** Bài #1 đã có repo + Pages landing; bài #2 đã deploy Worker `lab` tại `lab.vovanduc.tech/stage-drop/`. Hub blog: DEV.to. Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.
+**F004 (in-progress) — Bài #1 đã PUBLISHED trên DEV.to (2026-10-06); tiếp theo bản VI Viblo rồi bài #2.** Lab Workers bài #2 đã live tại `lab.vovanduc.tech/stage-drop/`. Hub blog: DEV.to. Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.
 
 ## Done / verified context
 - Portable CF agent-setup on stage-drop: [docs/agent-setup.md](https://github.com/vovanduc/stage-drop/blob/master/docs/agent-setup.md)
@@ -11,7 +11,7 @@
 - Deploy version `30fad5ed-fd7f-42b6-80b5-e60bbc15533c`; health verified `{"ok":true}` at `/stage-drop/health`
 - GitHub Pages vẫn tách riêng: branch `master`, folder `/docs`, không deploy API lên Pages
 - Auto-deploy workflow: **push to `master`** (path filters on src/public/wrangler/package), **not** on PR open; also `workflow_dispatch`. Needs secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` or CI stays idle.
-- EN blog draft: [content/drafts/2026-09-23-stage-drop-bai-1-en.md](content/drafts/2026-09-23-stage-drop-bai-1-en.md) — **not published**
+- Bài #1 EN: https://dev.to/vovanduc/instant-static-staging-without-an-account-tearing-down-cloudflare-drop-and-building-stage-drop-46ep — **published 2026-10-06** (nguồn: [content/drafts/2026-09-23-stage-drop-bai-1-en.md](content/drafts/2026-09-23-stage-drop-bai-1-en.md))
 
 **Done 2026-09-28 (ngoài F004 — demo v4 theo yêu cầu user, commit 2026-10-01):**
 - `demos/bang-lang/v4-ban-goc/` — dựng lại sát bản gốc teamLab (cơ chế 4 nhóm chức năng) + âm thanh Web Audio; user: "bản giống thật nhất mà tôi thấy".
@@ -19,9 +19,11 @@
 - Hợp đồng build: `docs/plans/2026-09-28-bang-phan-v4-contract.md` + `docs/plans/2026-09-28-bang-phan-v4-sound-contract.md`.
 
 ## Recommended Next Step
-Optional CI: add GitHub Actions secrets on `vovanduc/stage-drop`, then future `git push origin master` (đụng path trong workflow) sẽ auto `wrangler deploy`. Manual deploy vẫn: `npm run deploy` sau `wrangler login`.
+Bài #1 VI: dịch từ draft EN, đăng tay lên Viblo, link về bài DEV.to. **Không auto-publish.** Sau đó viết bài #2 (Workers lab) theo `docs/plans/publish-checklist.md`.
 
-Sau đó user review EN draft → publish DEV.to (canonical tạm) → Viblo VI. **Không auto-publish.**
+**Theo dõi số liệu bài (user yêu cầu 2026-10-06), mỗi tuần:** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → nối dòng vào `evidence/blog/devto-stats.csv`; cập nhật cột Tác động ở `evidence/index.md`. Key lấy từ Keychain service `devto`, không bao giờ ghi vào repo.
+
+Optional CI: add GitHub Actions secrets on `vovanduc/stage-drop`, then future `git push origin master` (đụng path trong workflow) sẽ auto `wrangler deploy`. Manual deploy vẫn: `npm run deploy` sau `wrangler login`.
 
 ## Files
 - `docs/plans/2026-09-30-bai-2-lab-workers.md` — plan/knowledge bài #2
