@@ -72,7 +72,7 @@
       "name": "Grok bot trên X — hướng mới",
       "description": "Hướng hoàn toàn mới, tách khỏi content engine và việc đăng bài (user, 2026-10-06): dùng Grok Bot (sản phẩm agent của xAI) để tham gia hệ sinh thái X. Mục tiêu, tài khoản, bot làm gì, gói nào và quan hệ với trục 'AI lên production' chưa chốt — cần brainstorm + spec trước khi làm.",
       "status": "not-started",
-      "evidence": "Tra 2026-10-06 (nguồn chính thức): Grok Bot là sản phẩm xAI chạy trên cloud computer của Cursor, đăng nhập bằng tài khoản Cursor (docs.x.ai/grok-bot). Quyền dùng: Cursor Pro $20/Pro+ $60/Ultra $200, hoặc link SuperGrok $30 / X Premium+ $40 (VN 1.020.600đ); không cộng dồn, dùng theo tuần, có trial dạng credit 7 ngày (cursor.com/help/grok-bot/plans). X Premium $8 KHÔNG có Grok Bot. X API: $0.015/post, $0.20/post có URL (docs.x.com pricing). Chưa chọn gói.",
+      "evidence": "Tra 2026-10-06 (nguồn chính thức): Grok Bot là sản phẩm xAI chạy trên cloud computer của Cursor, đăng nhập bằng tài khoản Cursor (docs.x.ai/grok-bot). Quyền dùng: Cursor Pro $20/Pro+ $60/Ultra $200, hoặc link SuperGrok $30 / X Premium+ $40 (VN 1.020.600đ); không cộng dồn, dùng theo tuần, có trial dạng credit 7 ngày (cursor.com/help/grok-bot/plans). X Premium $8 KHÔNG có Grok Bot; SuperGrok không kèm quyền lợi X Premium. X API: $0.015/post, $0.20/post có URL (docs.x.com pricing). User quyết 2026-10-06: tạm chưa mua gói nào.",
       "dependencies": []
     }
   ]
