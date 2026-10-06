@@ -19,9 +19,9 @@
 - Hợp đồng build: `docs/plans/2026-09-28-bang-phan-v4-contract.md` + `docs/plans/2026-09-28-bang-phan-v4-sound-contract.md`.
 
 ## Recommended Next Step
-Bài #1 VI: dịch từ draft EN, đăng tay lên Viblo, link về bài DEV.to. **Không auto-publish.** Sau đó viết bài #2 (Workers lab) theo `docs/plans/publish-checklist.md`.
+Bài #1 VI: bản Viblo đã sẵn ở `content/drafts/2026-09-23-stage-drop-bai-1-vi.md`; user đăng tay (bỏ frontmatter). Viblo nhiều khả năng không render mermaid (suy luận: bài hướng dẫn Mermaid trên Viblo dùng ảnh PNG) → nếu preview hiện code, thay bằng 2 PNG trong `content/drafts/assets/`. **Không auto-publish.** Sau đó viết bài #2 (Workers lab) theo `docs/plans/publish-checklist.md`.
 
-**Theo dõi số liệu bài (user yêu cầu 2026-10-06), mỗi tuần:** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → nối dòng vào `evidence/blog/devto-stats.csv`; cập nhật cột Tác động ở `evidence/index.md`. Key lấy từ Keychain service `devto`, không bao giờ ghi vào repo.
+**Theo dõi số liệu bài (user yêu cầu 2026-10-06), mỗi tuần:** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → nối dòng vào `evidence/blog/devto-stats.csv`; cập nhật cột Tác động ở `evidence/index.md`. Key nằm trong Keychain service `devto` (đã cất 2026-10-06, đã gọi API thử thành công), không bao giờ ghi vào repo.
 
 Optional CI: add GitHub Actions secrets on `vovanduc/stage-drop`, then future `git push origin master` (đụng path trong workflow) sẽ auto `wrangler deploy`. Manual deploy vẫn: `npm run deploy` sau `wrangler login`.
 

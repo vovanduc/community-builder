@@ -31,10 +31,10 @@
 
 ## Đang làm
 - **F004 (in-progress) — Bài #2:** lab live; optional GitHub Actions secrets for auto-deploy on push `master`. Smoke upload zip trên UI nếu muốn.
-- **F004 (in-progress) — Bài #1:** published DEV.to 2026-10-06; còn bản VI trên Viblo (đăng tay, link về bài DEV.to).
+- **F004 (in-progress) — Bài #1:** published DEV.to 2026-10-06; bản VI cho Viblo đã viết xong ([content/drafts/2026-09-23-stage-drop-bai-1-vi.md](content/drafts/2026-09-23-stage-drop-bai-1-vi.md)) + 2 PNG sơ đồ trong `content/drafts/assets/`; chờ user đăng tay.
 
 ## Recommended Next Step
-Bài #1: dịch VI và đăng Viblo (đăng tay, link về bài DEV.to). Sau đó viết bài #2 (Workers lab, lab đã live) theo [docs/plans/publish-checklist.md](docs/plans/publish-checklist.md). **Theo dõi số liệu hằng tuần (user yêu cầu 2026-10-06):** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → ghi views/reactions/comments vào `evidence/blog/devto-stats.csv` (snapshot đầu 2026-10-06: 0/0/0), rồi cập nhật cột Tác động trong `evidence/index.md`. User: thu hồi DEV.to API key đã dán vào chat, tạo key mới và cất vào Keychain (`security add-generic-password -s devto -a vovanduc -w <key>`). Optional: `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` on stage-drop for CI.
+Bài #1 VI: user đăng tay lên Viblo từ [content/drafts/2026-09-23-stage-drop-bai-1-vi.md](content/drafts/2026-09-23-stage-drop-bai-1-vi.md) (bỏ frontmatter). Nếu preview Viblo hiện 2 khối mermaid dạng code, thay mỗi khối bằng PNG tương ứng trong `content/drafts/assets/` (kéo thả vào editor). Đăng xong ghi URL Viblo vào frontmatter VI + `content/index.md` + evidence. Sau đó viết bài #2 (Workers lab, lab đã live) theo [docs/plans/publish-checklist.md](docs/plans/publish-checklist.md). **Theo dõi số liệu hằng tuần (user yêu cầu 2026-10-06):** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → ghi views/reactions/comments vào `evidence/blog/devto-stats.csv` (snapshot đầu 2026-10-06: 0/0/0), rồi cập nhật cột Tác động trong `evidence/index.md`. Key DEV.to đã cất trong Keychain service `devto` (user quyết giữ key hiện tại, không tạo key mới). Optional: `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` on stage-drop for CI.
 
 Phụ (demo v4): user nghe thử âm thanh rồi báo tiếng cần chỉnh; quyết F007 (hạn AI Riser 30/08/2026 đã qua, status vẫn `not-started`).
 
