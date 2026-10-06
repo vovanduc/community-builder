@@ -69,8 +69,8 @@
     },
     {
       "id": "F011",
-      "name": "Hệ sinh thái X — kênh đăng + Grok bot",
-      "description": "Đưa X thành kênh chính để đăng/amplify series (thread mỗi bài, link về DEV.to/Viblo). Tương lai: Grok bot (xAI API) tham gia hệ sinh thái X. Phạm vi, tài khoản và cách bot hoạt động chưa chốt — cần spec trước khi làm.",
+      "name": "Grok bot trên X — hướng mới",
+      "description": "Hướng hoàn toàn mới, tách khỏi content engine và việc đăng bài (user, 2026-10-06): một Grok bot (xAI API) tham gia hệ sinh thái X. Mục tiêu, tài khoản, bot làm gì và quan hệ với trục 'AI lên production' chưa chốt — cần brainstorm + spec trước khi làm.",
       "status": "not-started",
       "evidence": "",
       "dependencies": ["F002"]
