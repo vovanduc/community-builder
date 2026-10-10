@@ -14,6 +14,7 @@ Thư mục: `demos/bang-lang/v4-ban-goc/`. Cơ chế chi tiết: [knowledge/doma
 - Hoặc tự chạy server: `python3 -m http.server 8765 -d demos/bang-lang` → mở `http://127.0.0.1:8765/v4-ban-goc/index.html`.
 - Cần mạng lần đầu: PixiJS 8.6.6 tải từ CDN jsdelivr.
 - ⚠️ Link localhost do **agent** bật sẽ chết khi agent tắt server/thoát — đưa user kèm cả hai cách trên (xem [gotcha](../gotchas/demo-web-agent.md)).
+- **Bản công khai:** https://vovanduc.github.io/bang-phan-ti-hon/ (repo public riêng `vovanduc/bang-phan-ti-hon`, Pages từ `main` /). Lý do tách repo: `community-builder` là repo private, mà Pages cho repo private cần gói GitHub trả phí (gói hiện tại chưa xác minh: `gh api user --jq .plan.name` trả rỗng); Cloudflare cần chạy `wrangler login` bằng tay. Cập nhật bản công khai: copy `v4-ban-goc/*` vào clone của repo đó → commit → push; Pages tự build (~30 s, kiểm bằng `gh api repos/vovanduc/bang-phan-ti-hon/pages --jq .status` = `built`).
 
 ## 2. Kiến trúc
 Classic `<script>` chung global scope, KHÔNG module. Thứ tự nạp trong index.html:
