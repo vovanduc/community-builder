@@ -1,6 +1,6 @@
 # Progress
 
-**Last Updated:** 2026-10-13
+**Last Updated:** 2026-10-24
 
 ## Current Verified State (2026-10-06)
 - Repo khởi tạo: roadmap, tracker (5 sheet), content engine + intake, evidence, knowledge/ (OKF).
@@ -15,6 +15,7 @@
 - **Game Bảng phấn tí hon đã chuyển sang repo [`bang-phan-ti-hon`](https://github.com/vovanduc/bang-phan-ti-hon) (2026-10-13):** repo public đó giờ chứa toàn bộ source v1–v4, spec, plan, knowledge; Pages https://vovanduc.github.io/bang-phan-ti-hon/ đổi gì cũng không đổi link. Đã kiểm 2026-10-13: Pages `built`, `/`, `core.js`, `sound.js`, `archive/v2-teamlab-pixi.html` HTTP 200; trang live chạy `__bb.step(120)` → 23 người, 0 lỗi console. Repo này không còn file game.
 
 ## Đã xong
+- **2026-10-24 — X là kênh chính (ADR 0005) + bài #1 đã lên X:** Article (ghim), Post A video, reply, quote VI, reply Viblo, bình luận Facebook. Tri thức: knowledge/domain/x-premium-grok.md, runbooks/x-playbook.md, x-publish.md, grok-bot-handoff.md.
 - F001 Lộ trình + tracker + OKF knowledge — done.
 - F002 Content intake + distribution — done.
 - F003 Harness + CLAUDE.md (dcnet-workflow) — done (evidence: audit 100/100, 2026-07-16).
@@ -32,9 +33,10 @@
 ## Đang làm
 - **F004 (in-progress) — Bài #2:** lab live; optional GitHub Actions secrets for auto-deploy on push `master`. Smoke upload zip trên UI nếu muốn.
 - **F004 (in-progress) — Bài #1: XONG cả 2 kênh (2026-10-06).** DEV.to EN + Viblo VI công khai (https://viblo.asia/p/staging-web-tinh-tuc-thi-khong-can-tai-khoan-mo-xe-cloudflare-drop-va-tu-dung-stage-drop-OXLA0xmwJGr). Đã kiểm qua `api.viblo.asia/posts/OXLA0xmwJGr`: `status: public`, 0 khối mermaid, 2 ảnh `images.viblo.asia` đúng mục, cả 2 ảnh HTTP 200. Viblo **không render mermaid** → dùng PNG trong `content/drafts/assets/`.
+- **F004 — Bài #1 lên X (2026-10-24): X Article ĐÃ ĐĂNG** https://x.com/leebin89/article/2113839004202520780 (evidence/blog/2026-10-24-stage-drop-part-1-x-article.md; fxtwitter 200 + HTTP 200). Các post còn lại theo posts.md (Post A video ghim + reply link, post VI, video dọc ngày 2, thread ngày 4). Gói nội dung: `content/x/2026-10-24-stage-drop-part-1/`: Article EN (`article.md` + `article.html` để copy rich text), `posts.md` (teaser, post video ghim, post VI, video dọc, thread C), `video-16x9.mp4` 43s và `video-9x16.mp4` 41s (H.264/AAC, phụ đề in sẵn, quay bằng Playwright từ lab thật: upload → live → curl → claim → claim lần 2 bị từ chối), `cover.png` 1500×600, 2 ảnh code, 2 sơ đồ.
 
 ## Recommended Next Step
-Amplify bài #1 lên X (thread ngắn, link DEV.to + Viblo, không đăng lại nguyên bài) — thuộc bước 5 runbook distribution của F004. Grok bot = hướng mới riêng, backlog **F011** (cần brainstorm + spec). Sau đó viết bài #2 (Workers lab, lab đã live) theo [docs/plans/publish-checklist.md](docs/plans/publish-checklist.md). **Theo dõi số liệu hằng tuần (user yêu cầu 2026-10-06):** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → ghi views/reactions/comments vào `evidence/blog/devto-stats.csv` (snapshot đầu 2026-10-06: 0/0/0), rồi cập nhật cột Tác động trong `evidence/index.md`; Viblo xem tay (views/clip/comment trên trang bài). Key DEV.to đã cất trong Keychain service `devto` (user quyết giữ key hiện tại). Optional: `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` on stage-drop for CI.
+**Đăng bài #1 lên X (kênh chính từ 2026-10-24, [ADR 0005](knowledge/decisions/0005-x-first-distribution.md)).** Gói nội dung đã sẵn ở [content/x/2026-10-24-stage-drop-part-1/](content/x/2026-10-24-stage-drop-part-1/posts.md): Article, video 16:9 và 9:16 quay từ lab thật, ảnh bìa, ảnh code, lịch đăng. Video đã có nhạc nền + whoosh (HeyGen catalog, điều khoản chưa xác nhận). Cách đăng: user tự bấm, hoặc omp lái trình duyệt sau khi user đăng nhập (X API tính phí riêng nên không dùng, [x-playbook §8](knowledge/runbooks/x-playbook.md)); sau đó ghi URL vào evidence. Chuyển việc hằng ngày sang Grok Bot: [grok-bot-handoff](knowledge/runbooks/grok-bot-handoff.md) (cần push repo trước). Thói quen hằng ngày: [x-playbook](knowledge/runbooks/x-playbook.md). Sau đó viết bài #2 (Workers lab, lab đã live) theo [docs/plans/publish-checklist.md](docs/plans/publish-checklist.md). **Theo dõi số liệu hằng tuần (user yêu cầu 2026-10-06):** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → ghi views/reactions/comments vào `evidence/blog/devto-stats.csv` (snapshot đầu 2026-10-06: 0/0/0), rồi cập nhật cột Tác động trong `evidence/index.md`; Viblo xem tay (views/clip/comment trên trang bài); X xem Analytics sau 48h. Key DEV.to đã cất trong Keychain service `devto` (user quyết giữ key hiện tại). Optional: `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` on stage-drop for CI.
 
 Phụ (demo v4): user nghe thử âm thanh rồi báo tiếng cần chỉnh; quyết F007 (hạn AI Riser 30/08/2026 đã qua, status vẫn `not-started`).
 

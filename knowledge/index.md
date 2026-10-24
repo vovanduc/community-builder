@@ -12,12 +12,14 @@
 - [Microsoft — Q&A / MVP / Regional Director](domain/microsoft-programs.md)
 - [Cloudflare — Ambassador / Community Engineer / MVP / Champs](domain/cloudflare-programs.md)
 - [Danh hiệu mở rộng — GitHub Stars, Docker, CNCF, HashiCorp…](domain/extended-badges.md)
+- [X Premium + Grok — gói, Grok Bot, đổi handle, kiếm tiền](domain/x-premium-grok.md)
 - [Glossary](domain/glossary.md)
 
 ### decisions/ — ADR
 - [0001 — Bắt đầu bằng AWS Community Builders](decisions/0001-aws-first.md)
 - [0002 — Một xương sống kỹ thuật duy nhất](decisions/0002-single-technical-spine.md)
 - [0003 — Dùng OKF làm lớp tri thức](decisions/0003-okf-knowledge-layer.md)
+- [0005 — X là kênh xuất bản chính](decisions/0005-x-first-distribution.md)
 
 ### runbooks/ — quy trình
 - [Vận hành content engine](runbooks/content-engine.md)
@@ -25,6 +27,9 @@
 - [Kênh xuất bản & phân phối (hub-and-spoke)](runbooks/distribution.md)
 - [Quy trình nộp đơn & chuẩn bị hồ sơ](runbooks/how-to-apply.md)
 - [OSS contribution — sẵn sàng tạo PR (hệ Cloudflare)](runbooks/oss-contribution.md)
+- [X playbook — tận dụng toàn bộ gói Premium](runbooks/x-playbook.md)
+- [Đăng một bài lên X — quy trình đã chạy thật, dùng cho mọi agent](runbooks/x-publish.md)
+- [Chuyển việc sang Grok Bot — tin nhắn dán sẵn](runbooks/grok-bot-handoff.md)
 
 ### gotchas/ — cạm bẫy
 - [Lỡ cửa mở đơn](gotchas/application-windows.md)

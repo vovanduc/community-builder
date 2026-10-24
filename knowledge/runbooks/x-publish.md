@@ -1,0 +1,92 @@
+---
+type: runbook
+title: Đăng một bài lên X — quy trình đã chạy thật, dùng được cho mọi agent (Claude Code, Grok Bot, omp…)
+description: Từng bước dựng gói nội dung (video có phụ đề + nhạc, Article HTML) rồi điều khiển trình duyệt đăng lên @leebin89, có điểm dừng cho user duyệt. Không gắn với công cụ nào: chỉ cần một agent điều khiển được trình duyệt có cửa sổ (Playwright/Puppeteer, Playwright MCP, Chrome DevTools MCP, hoặc computer-use của Grok Bot). Rút từ lần đăng bài #1 stage-drop ngày 2026-10-24 (lần đó chạy bằng omp).
+tags: [runbook, x, publish, playwright, video, ffmpeg, articles, browser-automation]
+timestamp: 2026-10-24T00:00:00Z
+verified: 2026-10-24 (đăng thật: Article 2113839004202520780, Post A 2113842021572153719, Reply 2113843853728125188, quote VI 2113844104023212296, reply Viblo 2113844289386262731; kiểm bằng api.fxtwitter.com + HTTP 200)
+---
+# Tóm tắt
+1. Dựng gói `content/x/<yyyy-mm-dd>-<slug>/`: `article.md`, `posts.md`, `facebook.md`, `cover.png` (5:2), `video-16x9.mp4`, `video-9x16.mp4`, ảnh sơ đồ.
+2. Agent mở **trình duyệt thật, có cửa sổ** (không headless), user tự đăng nhập X.
+3. Agent soạn Article → **dừng ở Preview** → user nói "đăng" → Publish.
+4. Post video + reply chứa link → **ghim Article** → post tiếng Việt quote lại + reply link Viblo. Mỗi post đều dừng trước nút Post để user duyệt (hoặc user đã nói "cứ làm theo đề xuất").
+5. Kiểm bằng `api.fxtwitter.com`, ghi URL vào `evidence/blog/`, cập nhật `posts.md`, `content/index.md`, `progress.md`.
+
+Không dùng X API: API tính phí theo lượt ($0.015/post, $0.20 nếu có URL), không nằm trong gói Premium. User đã quyết không dùng ([x-playbook §8](x-playbook.md)).
+
+# 1. Dựng gói nội dung
+## Article
+- Viết `article.md` từ bản DEV.to: đoạn ngắn, mỗi mục có một câu in đậm, sơ đồ dùng ảnh PNG, code dùng fenced block (đưa vào X bằng Insert → Code), vị trí media đánh dấu `[VIDEO: file]` / `[IMAGE: file]`.
+- Ảnh bìa **5:2**. Trình soạn ghi "We recommend an image with a 5:2 aspect ratio"; dùng 1500×600, render bằng Playwright `page.screenshot`.
+- Tạo `article.html` cho trường hợp user tự dán: `awk '/^---$/{c++;next} c>=2' article.md | pandoc -f markdown-smart --syntax-highlighting=none -s --metadata title=… -o article.html`. **Bắt buộc `-smart`**, nếu không `--temporary` sẽ thành `–temporary`.
+
+## Video demo (quay từ sản phẩm live)
+- `npm i playwright` trong một thư mục `/tmp`, rồi `chromium.launch()` + `newContext({ viewport, recordVideo: { dir, size } })`. Quay 2 lần: **1920×1080** và **1080×1920**. Quay riêng từng khung, không cắt từ bản ngang.
+- ffmpeg Homebrew trên máy này **không có drawtext/subtitles**, nên phụ đề là một **lớp DOM gắn vào trang** ngay lúc quay: một khung phụ đề `position:fixed; bottom:48px; font:600 40px` và một "thanh địa chỉ" giả ở trên cùng. Thêm bằng `page.evaluate` sau mỗi lần chuyển trang và gắn vào `document.documentElement`.
+- Không zoom cả `body` vì nội dung tràn khỏi khung. Zoom riêng khung chính (`main.style.zoom = 1.6`); bản dọc thêm `paddingTop` để khung nằm giữa màn hình.
+- Lấy kết quả (URL…) từ DOM. Đừng `waitForResponse().json()`: body bị xóa khỏi bộ nhớ sau khi trang chuyển.
+- Mạch kể đã dùng (khoảng 43s): thẻ tiêu đề → thao tác chính → kết quả → trang chạy thật → cùng thao tác bằng terminal/agent → kiểm bảo mật (claim lần 2 bị từ chối) → thẻ kết (repo).
+- Encode: `ffmpeg -i raw.webm -f lavfi -i anullsrc=r=48000:cl=stereo -shortest -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -r 30 -c:a aac -movflags +faststart out.mp4`.
+- **Nhạc + tiếng chuyển cảnh:**
+  - Lấy nhạc: `npx hyperframes media-use resolve --type bgm --intent "upbeat energetic modern tech electronic, no vocals" --project /tmp/x`. Tiếng whoosh: `--type sfx --intent "soft whoosh transition"`. Cần heygen CLI đã đăng nhập, máy này đã có.
+  - Tìm điểm chuyển cảnh: lấy khung hình xám 10fps, đánh dấu nơi độ chênh trung bình giữa hai khung > 4. `select=gt(scene,…)` bỏ sót chuyển cảnh giữa hai nền tối.
+  - Trộn: nối 2 bản nhạc bằng `acrossfade=d=2` → `atrim` theo độ dài video → `volume=0.5` + fade in 0.6s/out 2.5s. Mỗi whoosh dùng `adelay` lùi 0.15s trước điểm chuyển, `volume=0.55`. Gộp bằng `amix normalize=0` + `alimiter=limit=0.9`. Copy video, không encode lại.
+  - Kết quả lần đầu: mean -19.3 dB, max -2.7 dB; user nghe và duyệt. Bản quyền nhạc HeyGen khi dùng ngoài nền tảng **chưa xác nhận**.
+
+# 2. Mở trình duyệt để user đăng nhập
+Mọi selector và đoạn JS bên dưới là **DOM thuần**: chạy được trong `page.evaluate` của Playwright/Puppeteer, trong công cụ evaluate của Playwright MCP / Chrome DevTools MCP, hoặc dán vào DevTools console. Agent chỉ thấy màn hình (computer-use) thì dùng tên nút trong ngoặc (Write, Apply, Add Media → Media/Code, Preview, Publish, Maybe Later, Pin to your profile) làm mốc để bấm.
+
+| Công cụ | Cách mở trình duyệt có cửa sổ |
+|---|---|
+| **Claude Code** | Playwright MCP (`npx @playwright/mcp@latest`; mặc định có cửa sổ, profile được giữ lại) hoặc Chrome DevTools MCP. Không có MCP thì chạy script Playwright với `chromium.launch({ headless: false })` + `launchPersistentContext(<profile-dir>)` để giữ phiên đăng nhập. |
+| **Grok Bot** | Dùng browser trên cloud computer của Bot. User đăng nhập X qua nút **Take Over** (Bot không nhận mật khẩu). File đăng (mp4/png) phải nằm trong `/workspace`: clone repo, hoặc bật "Execution on this computer". Phần đăng thì Bot dừng ở approval card. Xem [grok-bot-handoff](grok-bot-handoff.md). |
+| **omp** (đã dùng 2026-10-24) | đoạn code dưới đây |
+
+```js
+// omp eval (JS)
+const tab = await browser.open({ name: "xpost", url: "https://x.com/login", persist: true, timeout: 90, headed: true,
+  app: { path: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", relay: false, tern: false } });
+```
+- Riêng omp: không truyền `app.path` thì nó mở tab **headless**, không có cửa sổ cho user đăng nhập. Relay vào Chrome của user thì timeout. Đây là lỗi đã gặp.
+- Trình duyệt của agent thường dùng profile riêng. User đăng nhập một lần; lần sau có thể vẫn còn phiên. Kiểm bằng `goto("https://x.com/compose/articles")`: nếu URL nhảy về `/i/jf/onboarding` nghĩa là chưa đăng nhập.
+- Agent không bao giờ gõ mật khẩu; user tự đăng nhập.
+
+# 3. Article (x.com/compose/articles)
+Ký hiệu selector: `text/Write`, `role/button[name="Apply"]` là cú pháp Puppeteer. Bên Playwright tương ứng là `page.getByText("Write")`, `page.getByRole("button", { name: "Apply" })`. CSS selector (`[data-testid=…]`, `input[type=file]…`) dùng được ở mọi công cụ. `uploadFile(sel, path)` = Playwright `setInputFiles`.
+
+1. Bấm `text/Write` → URL thành `/compose/articles/edit/<id>`. Lưu URL này.
+2. **Ảnh bìa:** `uploadFile('input[data-testid=fileInput]', cover.png)` → hộp "Edit media" → bấm `role/button[name="Apply"]`.
+3. **Tiêu đề:** `type('textarea[placeholder="Add a title"]', …)`.
+4. **Nội dung:** tách `article.md` theo các mốc `[VIDEO|IMAGE: file]`. Mỗi đoạn chữ chuyển bằng `pandoc -f markdown-smart -t html --wrap=none`. Làm lần lượt theo thứ tự:
+   - Đưa con trỏ về cuối: focus `[data-testid=composer]`, đặt selection ở cuối block `[data-block=true]` cuối cùng, rồi `Meta+ArrowDown`.
+   - **Dán chữ:** dispatch `new ClipboardEvent('paste', {clipboardData: dt})` với `dt.setData('text/html', html)` + `text/plain`. Heading, list, chữ đậm, link được giữ nguyên.
+   - **Media:** `role/button[name="Add Media"]` → menuitem `Media` → `uploadFile('input[type=file][accept*="video/mp4"]', file)` → chờ tới khi trang hết chữ "Processing media" (poll).
+5. **Code:** chèn `<pre>` bằng cách dán thì ra chữ thường, và `@site` bị biến thành mention. Chèn bằng: Add Media → menuitem `Code` → ô "Search programming language" gõ `bash` → bấm nút `Bash` → `fill` ô "Add code here" → `role/button[name="Insert"]`. Nếu lỡ dán dạng chữ: chọn đúng block đó bằng DOM Range rồi `Backspace`, sau đó chèn lại.
+6. **Không dùng `Meta+z`**: lệnh undo của DraftJS xóa luôn các block media phía trên.
+7. **Kiểm trước khi Preview:** không còn `**` trong `innerText`, không có `<a>` nào bắt đầu bằng `@`, danh sách `a[href]` khớp link mong muốn; đếm `video`/`img`.
+8. Bấm `role/link[name="Preview"]` → **dừng, user xem trong cửa sổ Chrome**.
+9. User nói "đăng" → mở lại URL edit → bấm `Publish` → hộp "Publish Article" (Audience Everyone, caption để trống) → bấm nút `Publish` trong hộp. Sau đó xuất hiện popup **Boost** (quảng cáo trả phí) → bấm `text/Maybe Later`.
+10. Kiểm: `curl https://api.fxtwitter.com/leebin89/status/<id>` → code 200 + `article.title`. Link công khai có dạng `x.com/leebin89/article/<id>`.
+
+# 4. Post, reply, quote, ghim
+- **Post có video:** mở `x.com/compose/post` → dán text vào `[data-testid="tweetTextarea_0"]` (paste event text/plain) → `uploadFile('input[data-testid="fileInput"]', mp4)` → chờ nút `[data-testid="tweetButton"]` bật lại và trang hết chữ Uploading/Processing → **dừng cho user duyệt** → bấm.
+- **Reply:** mở trang status → `tweetTextarea_0` → `[data-testid="tweetButtonInline"]`.
+- **Quote:** `article [data-testid="retweet"]` → menuitem `Quote` → textarea trong `[role=dialog]` → `[role=dialog] [data-testid="tweetButton"]`.
+- **Ghim:** `article [data-testid="caret"]` → menuitem "Pin to your profile" → `[data-testid="confirmationSheetConfirm"]` ("Pin"). **Ghim chính Article**, theo help.x.com: "Pin new Articles to your profile… first 24-72 hours". Ghim bài mới sẽ thay bài đang ghim.
+- **Trang cá nhân hiện bài mới chậm khoảng 10s.** Muốn xác nhận thì reload sau 5–10s. **Không đăng lại** chỉ vì chưa thấy bài (tránh trùng).
+- Lấy ID: lọc `article a[href]` theo `/leebin89\/status\/\d+$/`.
+
+# 5. Facebook (đăng tay)
+- Facebook cá nhân **không có API đăng bài** (Meta bỏ `publish_actions` từ 2018).
+- Dùng link **`x.com/<user>/article/<id>`**: Facebook đọc được `og:title` = tiêu đề Article và `og:image` = ảnh bìa (1200×630). Link `/status/` chỉ ra tiêu đề chung "Duc Vo (@leebin89) on X".
+- Có đính kèm video thì Facebook thường bỏ khung xem trước của link (inference) → thêm một câu tiếng Việt phía trên link.
+- Cách đã làm 2026-10-24: bình luận vào **bài Facebook cũ cùng chủ đề** (Cloudflare Drop), gồm 4 link; khung xem trước lấy theo link đầu tiên (Viblo). agent không đọc được bình luận Facebook khi chưa đăng nhập, nên kiểm bằng ảnh chụp user gửi.
+
+# 6. Sau khi đăng
+- Ghi mọi URL vào `evidence/blog/<date>-<slug>-x-article.md`; cập nhật `status` trong `posts.md`, `content/index.md`, `progress.md`.
+- Sau 48h: X Analytics (impressions, profile visits, link clicks).
+- Lịch các bài tiếp theo trong `posts.md`: video dọc ngày 2, thread ngày 4.
+
+# Thời gian thực tế (bài #1)
+Dựng gói + video khoảng 1 giờ (phần lớn là sửa bố cục video). Đăng Article khoảng 20 phút, trong đó có lần mất công vì undo và dán code. Post/reply/quote/ghim khoảng 10 phút. Làm theo runbook này lần sau ước tính dưới 30 phút cho phần đăng (inference).

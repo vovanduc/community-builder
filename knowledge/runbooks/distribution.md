@@ -41,10 +41,11 @@ verified: 2026-07-16 (web research — canonical support DEV/Hashnode/Medium, Vi
 - **AWS Community Day Vietnam** (awscommunitydayvn.com) — nộp CFP nói talk = bằng chứng lớp 3 (presentation).
 - **devops.vn** — cộng đồng DevOps VN, đăng event/bài.
 - **Facebook groups / Discord** dev VN, **GDG/AWS UG/Azure UG** địa phương.
+- **Facebook cá nhân**: không có API đăng (Meta bỏ `publish_actions` từ 2018) → đăng tay. Mẫu: video upload trực tiếp + nội dung tiếng Việt, link để ở bình luận đầu, Reel từ video 9:16 (ví dụ `content/x/2026-10-24-stage-drop-part-1/facebook.md`).
 
 ## 5. Video & social (amplify)
 - **YouTube** — clip demo/talk (lớp 3 của content engine).
-- **LinkedIn** (chính, cho hồ sơ chuyên môn) · **X** (hệ sinh thái user chọn 2026-10-06: mỗi bài 1 thread ngắn kéo về DEV.to/Viblo, không đăng lại nguyên bài) · **Reddit** (r/aws, r/devops, r/MachineLearning) — kéo về hub.
+- **LinkedIn** (chính, cho hồ sơ chuyên môn) · **X**: **kênh xuất bản chính từ 2026-10-24** ([ADR 0005](../decisions/0005-x-first-distribution.md), [x-playbook](../runbooks/x-playbook.md)). Mỗi bài có X Article + video native + thread; DEV.to/Viblo giữ bản đầy đủ để làm bằng chứng · **Reddit** (r/aws, r/devops, r/MachineLearning) kéo về hub.
 
 # Tool quản lý tập trung (chọn 2026-07-16)
 - **Postiz** (github.com/gitroomhq/postiz-app) — open-source AGPL-3.0, self-host không giới hạn tính năng, ~32k sao. Post/schedule tập trung: **DEV.to, Hashnode, WordPress + LinkedIn/X/Reddit/Discord/YouTube** (33 nền tảng). Stack: NestJS + Next.js + Postgres + Redis (docker-compose).
@@ -56,7 +57,7 @@ verified: 2026-07-16 (web research — canonical support DEV/Hashnode/Medium, Vi
 2. Sau 2–3 ngày, đăng spoke (DEV/Hashnode/Medium) với `rel=canonical` → hub.
 3. Đăng kênh chính chủ hãng phù hợp trục bài (AWS/MS/GCP).
 4. Đăng Viblo cho cộng đồng VN nếu hợp.
-5. Amplify LinkedIn/X + 1–2 subreddit/Discord.
+5. **Xuất bản chính trên X** theo [x-playbook](x-playbook.md) (Article + video + thread); amplify LinkedIn + 1–2 subreddit/Discord.
 6. Ghi tất cả link vào `evidence/` + `content/index.md`.
 
 # Liên quan

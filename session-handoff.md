@@ -1,9 +1,11 @@
 # Session Handoff
 
-**Last Updated:** 2026-10-06
+**Last Updated:** 2026-10-24
 
 ## Current Objective
-**F004 (in-progress) — Bài #1 đã đăng cả DEV.to (EN) và Viblo (VI, công khai) ngày 2026-10-06; tiếp theo bài #2.** Lab Workers bài #2 đã live tại `lab.vovanduc.tech/stage-drop/`. Hub blog: DEV.to. Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.
+**F004 (in-progress). X là kênh xuất bản chính từ 2026-10-24 ([ADR 0005](knowledge/decisions/0005-x-first-distribution.md)).** Bài #1 đã có trên DEV.to, Viblo và X (Article ghim https://x.com/leebin89/article/2113839004202520780, cùng post video, reply, quote tiếng Việt, bình luận Facebook). Tiếp theo: Post B video dọc (26/10), Thread C (28/10), rồi viết bài #2. Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.
+
+**Đầu phiên tới (agent bất kỳ: Claude Code, Grok Bot, omp):** đọc [knowledge/runbooks/x-publish.md](knowledge/runbooks/x-publish.md) trước khi đăng X; lịch + nội dung từng post ở `content/x/2026-10-24-stage-drop-part-1/posts.md`. User đã có gói The X Subscription – Premium (22/10); không dùng X API (tính phí riêng). Grok Bot: user sẽ hỏi lại khi chuyển sang app; tin nhắn dán sẵn ở [grok-bot-handoff](knowledge/runbooks/grok-bot-handoff.md).
 
 ## Done / verified context
 - Portable CF agent-setup on stage-drop: [docs/agent-setup.md](https://github.com/vovanduc/stage-drop/blob/master/docs/agent-setup.md)

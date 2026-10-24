@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>X Article — copy into x.com/compose/articles</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">X Article — copy into x.com/compose/articles</h1>
+</header>
+<h1
+id="i-rebuilt-cloudflare-drop-in-a-weekend.-heres-what-no-account-really-costs.">I
+rebuilt Cloudflare Drop in a weekend. Here's what "no account" really
+costs.</h1>
+<p>[VIDEO: video-16x9.mp4]</p>
+<p>Drop a zip. Get a live URL. Claim it within 60 minutes, or it
+vanishes.</p>
+<p>That's <a href="https://www.cloudflare.com/drop/">Cloudflare
+Drop</a>: instant static staging with <strong>no sign-up</strong>. I
+wanted to know what it takes to ship that loop for real, so I tore it
+down and rebuilt it as an open-source clone:
+<strong>stage-drop</strong>.</p>
+<p>You can try it right now: <a
+href="https://lab.vovanduc.tech/stage-drop/">lab.vovanduc.tech/stage-drop</a></p>
+<p>This is Part 1 of 4. Next: the same code on Workers in depth, then
+AWS, then agent-first (llms.txt + MCP).</p>
+<h2 id="the-whole-product-is-one-loop">The whole product is one
+loop</h2>
+<ol type="1">
+<li>You upload a .zip with an index.html.</li>
+<li>You get two URLs back: a <strong>live URL</strong> (share it) and a
+<strong>claim URL</strong> (treat it like a password).</li>
+<li>Open the claim URL within 60 minutes → the site stays. Skip it → the
+site is gone.</li>
+</ol>
+<p>That's it. <strong>Everything hard hangs off that loop:</strong>
+abuse, expiry, token theft, and docs that AI agents can follow.</p>
+<h2 id="why-would-cloudflare-give-this-away">Why would Cloudflare give
+this away?</h2>
+<p>Looking at it as a product lead, Drop isn't a toy. It's a funnel:</p>
+<ul>
+<li><strong>Zero friction into Workers.</strong> The first deploy asks
+for nothing. Ownership comes second, at claim time.</li>
+<li><strong>AI agents are a first-class user.</strong> Drop ships an <a
+href="https://www.cloudflare.com/drop/llms.txt">llms.txt</a> telling
+agents how to upload and what to return. Agents aren't an afterthought
+anymore.</li>
+<li><strong>Same model in UI and CLI.</strong> wrangler deploy
+--temporary does the same thing as the drop zone.</li>
+</ul>
+<p>The trade-off is brutal: <strong>zero-auth upload vs. phishing,
+abuse, and stolen claim links.</strong> A weekend clone should name that
+gap, not pretend to be a CDN.</p>
+<h2 id="my-design-one-core-swappable-storage">My design: one core,
+swappable storage</h2>
+<blockquote>
+<p>One TypeScript core. Swap the storage adapters. Same upload / claim /
+serve / expire behavior on a laptop, on Cloudflare, and on AWS.</p>
+</blockquote>
+<ul>
+<li><strong>HTTP:</strong> Hono, because it runs on Node, Workers, and
+Lambda without rewriting routes.</li>
+<li><strong>Files:</strong> a BlobStore interface → local disk today, R2
+on Cloudflare, S3 on AWS.</li>
+<li><strong>Metadata:</strong> a MetaStore interface → memory today, KV
+on Cloudflare, DynamoDB TTL on AWS.</li>
+</ul>
+<p>So Parts 2 and 3 are adapter work, not rewrites. <strong>That's what
+makes a fair Cloudflare-vs-AWS comparison possible.</strong></p>
+<p>[IMAGE: stage-drop-part-1-request-flow.png]</p>
+<h2 id="three-decisions-that-matter">Three decisions that matter</h2>
+<p><strong>1. Claim tokens are one-shot, and only a hash is
+stored.</strong> The token is 128+ random bits and lives only in the
+URL. The server keeps its SHA-256. After one use the hash rotates, so
+the link can't be replayed. (The video shows it: the second click gets
+"Claim failed".)</p>
+<p><strong>2. Expiry is a lifecycle, not a timer.</strong> Unclaimed
+sites return <strong>410 Gone</strong> after 60 minutes. A cron every 5
+minutes deletes their files and metadata. Claiming clears the
+expiry.</p>
+<p>[IMAGE: stage-drop-part-1-state-machine.png]</p>
+<p><strong>3. There's a floor for abuse, and I say where it
+stops.</strong> Max 10 MB, 500 files, zip-slip blocked, content types by
+allowlist, rate limit per IP. <strong>Not included:</strong> malware
+scanning, phishing detection, CAPTCHA. Those belong in a real edge
+product, and I'm saying so up front.</p>
+<h2 id="what-runs-in-the-live-lab">What runs in the live lab</h2>
+<p>The lab at lab.vovanduc.tech/stage-drop is a Cloudflare Worker using
+the same core:</p>
+<ul>
+<li><strong>R2</strong> holds the unzipped files (sites/{id}/…)</li>
+<li><strong>KV</strong> holds the site record, the claim hash, and an
+expiry index</li>
+<li>**Cron */5** sweeps expired unclaimed sites</li>
+<li>Health check: <a
+href="https://lab.vovanduc.tech/stage-drop/health">/stage-drop/health</a></li>
+</ul>
+<h2 id="run-it-yourself-in-5-minutes">Run it yourself in 5 minutes</h2>
+<pre class="bash"><code>git clone https://github.com/vovanduc/stage-drop.git
+cd stage-drop
+npm install
+npm test        # green: claim one-shot, TTL → 410, zip-slip, limits
+npm run dev     # http://localhost:8787</code></pre>
+<p>Or upload from a terminal, which is also how an AI agent would do
+it:</p>
+<pre class="bash"><code>zip -r site.zip index.html style.css
+curl -sS -X POST http://localhost:8787/api/upload \
+  -H &#39;content-type: application/zip&#39; \
+  --data-binary @site.zip | jq</code></pre>
+<p>You get back JSON with liveUrl and claimUrl. Tests cover one-shot
+claim, TTL → 410, zip-slip, size limits, and content types.</p>
+<h2 id="what-building-it-teaches-you">What building it teaches you</h2>
+<p>A screenshot of Drop won't make you answer these. Building it
+will:</p>
+<ul>
+<li>Where does expiry live: a sweep, a cron, or the datastore's
+TTL?</li>
+<li>How do you serve sites under /s/:id/ without breaking relative asset
+paths?</li>
+<li>What's the minimum abuse bar before you're embarrassed in
+public?</li>
+<li>How do you write docs for humans <strong>and</strong> agents without
+keeping two truths?</li>
+</ul>
+<p><strong>Those questions are the series.</strong> A laptop answers
+them one way. Cloud adapters have to answer them again, with real SLOs
+and real bills.</p>
+<h2 id="next">Next</h2>
+<p>Part 2: Workers + R2 + KV in depth. Part 3: the same thing on AWS (S3
++ CloudFront + Lambda + DynamoDB TTL), compared on cost, latency, and
+DX. Part 4: agent-first with llms.txt + MCP.</p>
+<p>If you'd design the claim flow differently, tell me in the replies. I
+read every one.</p>
+<ul>
+<li>Code (MIT): <a
+href="https://github.com/vovanduc/stage-drop">github.com/vovanduc/stage-drop</a></li>
+<li>Live lab: <a
+href="https://lab.vovanduc.tech/stage-drop/">lab.vovanduc.tech/stage-drop</a></li>
+<li>Full write-up with all the details: <a
+href="https://dev.to/vovanduc/instant-static-staging-without-an-account-tearing-down-cloudflare-drop-and-building-stage-drop-46ep">DEV.to</a>
+· Vietnamese: <a
+href="https://viblo.asia/p/staging-web-tinh-tuc-thi-khong-can-tai-khoan-mo-xe-cloudflare-drop-va-tu-dung-stage-drop-OXLA0xmwJGr">Viblo</a></li>
+</ul>
+<p><em>Inspired by Cloudflare Drop. An independent teardown from public
+behavior. No reverse-engineering, no copied UI.</em></p>
+</body>
+</html>
