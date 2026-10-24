@@ -55,3 +55,14 @@ Không set secrets thì workflow tồn tại nhưng job Deploy fail/không chạ
 ## Ranh giới bài #2
 
 Không đổi Pages `docs/`, không chạy API upload/claim trên Pages, không tự gửi/publish blog và không commit secrets. Bài #3 mới mở rộng hướng AWS; bài #4 ghi agent-first/MCP.
+
+## Đối chiếu code (2026-10-24)
+
+Đối chiếu `stage-drop` commit `2a42d331075aaef84b193355b212b15c87836590` (master). Draft bài #2 bám cây này, không bám lại câu tóm tắt cũ nếu hai bên lệch.
+
+- Workflow `.github/workflows/deploy-lab.yml` lọc đúng các path: `src/**`, `public/**`, `wrangler.jsonc`, `package.json`, `package-lock.json`, `.github/workflows/deploy-lab.yml`. Không có `pull_request`. `docs/**` không nằm trong bộ lọc. Repo chưa commit `package-lock.json` (comment trong workflow). Job: Node 22, `npm install`, `npm test`, `cloudflare/wrangler-action@v3` `command: deploy`.
+- `wrangler.jsonc` không khai báo route hay custom domain. `html_handling` là `"none"`, `run_worker_first` là `true`. `fetchAssetFollowingRedirects` theo tối đa 3 redirect trên binding ASSETS rồi mới viết lại `Location` dưới `/stage-drop`.
+- `publicBaseUrl` ghim `https://lab.vovanduc.tech/stage-drop`. `lab.vovanduc.workers.dev` trả cùng hub JSON; URL live/claim vẫn trỏ custom domain.
+- Rate limit: config Worker là 30 upload / 60 giây, nhưng `fetch` gọi `createStageApp` mỗi request và không truyền `rateLimiter` dùng chung. Map của `InMemoryRateLimiter` không sống qua request. Câu trong `LAB.md` ("in-memory per isolate") mô tả rộng hơn call site. Local `src/server.ts` tạo `createApp` một lần nên limit có hiệu lực trong process.
+- Kiểm tra sống 2026-10-24, không upload zip: `GET /stage-drop/health` → `{"ok":true}`; `GET /` → hub JSON; `GET /stage-drop` → 302 tới `/stage-drop/`. Vitest tại cây đó: 17/17.
+- Không ghi account id, API token, hay email vào draft.

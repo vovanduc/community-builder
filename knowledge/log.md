@@ -2,6 +2,8 @@
 
 Nhật ký thay đổi tri thức (mới nhất trên cùng).
 
+- 2026-10-24 — F004 bài #2: draft EN/VI (chưa publish) bám `stage-drop` `2a42d33`. Tri thức mới ghi vào [plan bài #2](../docs/plans/2026-09-30-bai-2-lab-workers.md) mục "Đối chiếu code": (1) `html_handling: "none"` vì ASSETS có thể 308 `Location: /` và kéo trình duyệt ra khỏi mount `/stage-drop`; (2) rate limit 30/60s trên Worker không cộng dồn — `fetch` tạo `createStageApp` mỗi request, khác câu "per isolate" trong LAB.md; local `server.ts` tạo app một lần nên limit có hiệu lực. Không thêm file knowledge mới.
+
 - 2026-10-13 — Tách game Bảng phấn tí hon sang repo riêng https://github.com/vovanduc/bang-phan-ti-hon (repo public đang chạy Pages, nay là repo chính): v4 ở root, v1–v3 → `archive/`, spec/plans/intake → `docs/`, domain + ADR 0004 + runbook + gotcha demo-web-agent → `knowledge/`. Ở đây đã `git rm`; các entry log cũ bên dưới giữ nguyên chữ nhưng bỏ link (file không còn). Lý do: game phát triển tiếp cho con trai 3 tuổi của user, ngoài trục community-builder.
 
 - 2026-10-01 — Close-out phiên demo v4: lưu 2 hợp đồng build vào docs/plans/2026-09-28-bang-phan-v4-contract.md + sound (design intent; code là nguồn sự thật); domain thêm link 3 video gốc; gotcha `demo-web-agent`: service omp mode `persist` vẫn mất khi tiến trình omp khởi động lại (quan sát) → luôn đưa đường dẫn file + lệnh tự chạy server.

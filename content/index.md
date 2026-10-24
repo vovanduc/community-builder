@@ -15,7 +15,7 @@ Nơi soạn & lưu bài viết. Mỗi nội dung đi qua 3 lớp: **blog → rep
 | Ngày | Tiêu đề | Chủ đề | Trạng thái | Link |
 |---|---|---|---|---|
 | 2026-10-06 | **Bài #1** — Teardown Cloudflare Drop + dựng clone open-source (lõi portable, chạy local) | Serverless × Product teardown | published | [DEV.to](https://dev.to/vovanduc/instant-static-staging-without-an-account-tearing-down-cloudflare-drop-and-building-stage-drop-46ep) · VI [Viblo](https://viblo.asia/p/staging-web-tinh-tuc-thi-khong-can-tai-khoan-mo-xe-cloudflare-drop-va-tu-dung-stage-drop-OXLA0xmwJGr) · nguồn [EN](drafts/2026-09-23-stage-drop-bai-1-en.md) / [VI](drafts/2026-09-23-stage-drop-bai-1-vi.md) · **X** [Article](https://x.com/leebin89/article/2113839004202520780) ([gói](x/2026-10-24-stage-drop-part-1/posts.md)) |
-| 2026-08 | **Bài #2** — Deploy clone lên Cloudflare (Workers + R2 + KV) | Serverless × Cloudflare | idea | — |
+| 2026-10-24 | **Bài #2** — Lab Workers: cùng vòng staging trên R2 + KV, mount `/stage-drop` | Serverless × Cloudflare | draft | nguồn [EN](drafts/2026-10-24-stage-drop-bai-2-en.md) / [VI](drafts/2026-10-24-stage-drop-bai-2-vi.md) — chưa publish |
 | 2026-08 | **Bài #3** — Deploy clone lên AWS serverless (S3+CloudFront+Lambda+DynamoDB TTL) + so sánh chi phí/độ trễ/DX với Cloudflare | Serverless × AWS | idea | — |
 | 2026-09 | **Bài #4** — Agent-first by design: llms.txt + API + MCP server để AI agent tự deploy site lên clone | AI Engineering × AX | idea | — |
 | backlog | AI Event Triage — pipeline event → Bedrock phân loại → cảnh báo (structured output, DLQ, cost/latency) | AI Engineering × Serverless | idea | — |

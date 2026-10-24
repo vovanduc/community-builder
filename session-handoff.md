@@ -3,7 +3,7 @@
 **Last Updated:** 2026-10-24
 
 ## Current Objective
-**F004 (in-progress). X là kênh xuất bản chính từ 2026-10-24 ([ADR 0005](knowledge/decisions/0005-x-first-distribution.md)).** Bài #1 đã có trên DEV.to, Viblo và X (Article ghim https://x.com/leebin89/article/2113839004202520780, cùng post video, reply, quote tiếng Việt, bình luận Facebook). Tiếp theo: Post B video dọc (26/10), Thread C (28/10), rồi viết bài #2. Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.
+**F004 (in-progress). X là kênh xuất bản chính từ 2026-10-24 ([ADR 0005](knowledge/decisions/0005-x-first-distribution.md)).** Bài #1 đã có trên DEV.to, Viblo và X (Article ghim https://x.com/leebin89/article/2113839004202520780, cùng post video, reply, quote tiếng Việt, bình luận Facebook). Bài #2 đã có draft EN + VI trong `content/drafts/` (chưa publish). Tiếp theo phía X: Post B video dọc (26/10), Thread C (28/10). Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.
 
 **Đầu phiên tới (agent bất kỳ: Claude Code, Grok Bot, omp):** đọc [knowledge/runbooks/x-publish.md](knowledge/runbooks/x-publish.md) trước khi đăng X; lịch + nội dung từng post ở `content/x/2026-10-24-stage-drop-part-1/posts.md`. User đã có gói The X Subscription – Premium (22/10); không dùng X API (tính phí riêng). Grok Bot: user sẽ hỏi lại khi chuyển sang app; tin nhắn dán sẵn ở [grok-bot-handoff](knowledge/runbooks/grok-bot-handoff.md).
 
@@ -20,7 +20,12 @@
 - Demo v4 + tri thức + hợp đồng build: đã chuyển sang repo [`bang-phan-ti-hon`](https://github.com/vovanduc/bang-phan-ti-hon) (2026-10-13).
 
 ## Recommended Next Step
-Viết bài #2 (Workers lab) theo `docs/plans/publish-checklist.md`: draft EN → DEV.to (nháp → preview → publish) → bản VI Viblo với sơ đồ PNG. **Không auto-publish.**
+Draft bài #2 đã nằm trong repo (2026-10-24), **chưa publish**:
+- EN (hub DEV.to): [content/drafts/2026-10-24-stage-drop-bai-2-en.md](content/drafts/2026-10-24-stage-drop-bai-2-en.md)
+- VI (spoke Viblo): [content/drafts/2026-10-24-stage-drop-bai-2-vi.md](content/drafts/2026-10-24-stage-drop-bai-2-vi.md)
+- PNG cho Viblo (mermaid không render): `content/drafts/assets/stage-drop-part-2-planes.png`, `stage-drop-part-2-request-flow.png`, `stage-drop-part-2-state-machine.png`
+
+Duc duyệt chữ, publish DEV.to trước (nháp → preview → publish), rồi mới Viblo. Trước khi dán VI: điền URL DEV.to vào `source_en` và thêm câu link hub; thay từng fence mermaid bằng PNG. **Không auto-publish.** Bám code `stage-drop` `2a42d33`. Việc lệch so với câu tóm tắt cũ (path filter CI, ASSETS `html_handling`, rate limit mỗi request) ghi ở [plan bài #2](docs/plans/2026-09-30-bai-2-lab-workers.md) mục "Đối chiếu code".
 
 **Theo dõi số liệu bài (user yêu cầu 2026-10-06), mỗi tuần:** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → nối dòng vào `evidence/blog/devto-stats.csv`; cập nhật cột Tác động ở `evidence/index.md`. Key nằm trong Keychain service `devto` (đã cất 2026-10-06, đã gọi API thử thành công), không bao giờ ghi vào repo.
 
