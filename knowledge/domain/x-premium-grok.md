@@ -43,6 +43,11 @@ verified: 2026-10-24 (đọc help.x.com/en/using-x/x-premium, x-handle-marketpla
 - Chỉ impression từ người dùng Premium mới tính. Bài đăng lại từ nền tảng khác chỉ bị loại khi người đăng **không phải tác giả gốc**, nên tự đăng lại bài của mình vẫn được.
 - Bị loại: bài chủ yếu bàn chuyện kiếm tiền trên X, kêu gọi like/repost/follow, bài đăng tự động, bài dính Community Note "helpful".
 
+# Đơn hệ sinh thái Grok / SpaceXSI (chờ phản hồi, 2026-10-31)
+- SpaceXSI Ambassador: Duc Vo (vovanduc) đã nộp ~2026-10-29 — [evidence](../../evidence/spacexsi-ambassador-2026-10-29.md). Chưa có kết quả.
+- Grok for Builders: đã nộp 2026-10-31, vai trò Builder or creator, link GitHub `vovanduc` và repo `community-builder` — [evidence](../../evidence/grok-for-builders-2026-10-31.md). Chưa có kết quả.
+- Không đổi status F011 (`not-started`). Không ghi chấp thuận.
+
 # Liên quan
 - [Kênh xuất bản & phân phối](../runbooks/distribution.md)
 - Backlog F011 trong `feature_list.json`

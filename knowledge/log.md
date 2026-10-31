@@ -2,6 +2,8 @@
 
 Nhật ký thay đổi tri thức (mới nhất trên cùng).
 
+- 2026-10-31 — Duc Vo (vovanduc) nộp đơn SpaceXSI Ambassador (~2026-10-29, form Typeform) và Grok for Builders (2026-10-31, grok.com/builders, vai trò Builder or creator). No new durable knowledge về cơ chế xét — trang Grok for Builders không trả bản mô tả khi đọc; trang SpaceXSI chỉ xác nhận đây là đơn ambassador (limited space, "get back to you soon"), không có slot/deadline/kết quả. Cả hai đang chờ phản hồi, không có chấp thuận. Chi tiết: evidence/spacexsi-ambassador-2026-10-29.md, evidence/grok-for-builders-2026-10-31.md. F004 vẫn là feature in-progress duy nhất; F011 vẫn not-started.
+
 - 2026-10-13 — Tách game Bảng phấn tí hon sang repo riêng https://github.com/vovanduc/bang-phan-ti-hon (repo public đang chạy Pages, nay là repo chính): v4 ở root, v1–v3 → `archive/`, spec/plans/intake → `docs/`, domain + ADR 0004 + runbook + gotcha demo-web-agent → `knowledge/`. Ở đây đã `git rm`; các entry log cũ bên dưới giữ nguyên chữ nhưng bỏ link (file không còn). Lý do: game phát triển tiếp cho con trai 3 tuổi của user, ngoài trục community-builder.
 
 - 2026-10-01 — Close-out phiên demo v4: lưu 2 hợp đồng build vào docs/plans/2026-09-28-bang-phan-v4-contract.md + sound (design intent; code là nguồn sự thật); domain thêm link 3 video gốc; gotcha `demo-web-agent`: service omp mode `persist` vẫn mất khi tiến trình omp khởi động lại (quan sát) → luôn đưa đường dẫn file + lệnh tự chạy server.
