@@ -1,6 +1,6 @@
 # Lịch mở đơn & cơ chế xét — theo dõi
 
-> Cập nhật: 2026-07-20. **Luôn kiểm tra lại trên trang chính thức** — lịch các hãng thay đổi theo năm. Cột "Xác minh" cho biết mức tin cậy hiện tại.
+> Cập nhật: 2026-10-31. **Luôn kiểm tra lại trên trang chính thức** — lịch các hãng thay đổi theo năm. Cột "Xác minh" cho biết mức tin cậy hiện tại.
 
 ## A. Chương trình CÓ NỘP ĐƠN (chủ động ứng tuyển)
 
@@ -14,6 +14,8 @@
 | **Cloudflare Developer Expert** | Nộp form (rolling) | Nhận liên tục — nhưng blog announce duy nhất 12/2021, không thấy cohort mới → kỳ vọng thấp | **ĐÃ NỘP 2026-07-20**, nhận auto-reply "rolling basis" ([bằng chứng](../evidence/cloudflare-programs-2026-07-20.md)) | https://www.cloudflare.com/developer-expert-program | ✅ Form live + auto-reply nhận 2026-07-20 |
 | **Cloudflare Ambassador** (mới, refresh 08/2026) | Nộp đơn, cohort 1 năm (reapply năm 2) | Đợt này: đơn đến **06/09/2026**, kết quả trước **05/10/2026** | **ĐÃ NỘP 2026-08-17** ([bằng chứng](../evidence/cloudflare-ambassador-2026-08-17.md)) — chờ kết quả | https://www.cloudflare.com/community/ · blog: https://blog.cloudflare.com/community-program-refresh/ | ✅ Đã đọc blog + trang community (2026-08-17) |
 | **Devin (Windsurf/Cognition) Ambassador** | Nộp Google Form (rolling, không thấy deadline) | Nhận liên tục (chưa công bố nhịp cohort) | **ĐÃ NỘP 2026-09-14** ([bằng chứng](../evidence/devin-ambassador-2026-09-14.md)) — canh email next steps từ `sydney@bemyapp.com` (check SPAM). Nếu đậu: ký NDA khi onboard | https://devin.ai/community | ✅ Đã đọc trang + form (2026-09-14) |
+| **SpaceXSI Ambassador** | Nộp form Typeform | Nhịp / số slot / deadline **chưa** ghi ngoài chữ "limited space" trên form | **ĐÃ NỘP ~2026-10-29** (Asia/Saigon), gồm mục "how would you get started" ([bằng chứng](../evidence/spacexsi-ambassador-2026-10-29.md)) — **chờ phản hồi**. Chưa có chấp thuận | https://anysphere.typeform.com/spacexsi-amb · lịch: https://luma.com/spacexsi-community | ✅ Đã đọc trang form (2026-10-31) + user xác nhận đã nộp. Không có thư kết quả |
+| **Grok for Builders** | Nộp đơn trên grok.com/builders | Nhịp chưa có trong repo (trang là app, lần đọc 2026-10-31 không ra bản mô tả) | **ĐÃ NỘP 2026-10-31** — vai trò Builder or creator; link GitHub `vovanduc` + repo `community-builder` ([bằng chứng](../evidence/grok-for-builders-2026-10-31.md)) — **chờ phản hồi**. Chưa có chấp thuận | https://grok.com/builders | User xác nhận đã nộp 2026-10-31. Không có thư kết quả |
 | **Cloudflare Community Engineer** (mới, refresh 08/2026) | Nộp đơn (dự kiến) — cho contributor/maintainer OSS hệ Cloudflare (Hono, Astro, Agents SDK…), quỹ grant $2M | **CHƯA mở đơn** — ngày chưa công bố, canh blog/Discord | Chuẩn bị: tích lũy contribution OSS thật (mục D) | https://blog.cloudflare.com/community-program-refresh/ | ✅ Đã đọc blog (2026-08-17) |
 
 ## B. Chương trình CHỈ ĐƯỢC MỜI / ĐỀ CỬ (không nộp — là "hệ quả")

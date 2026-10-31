@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated:** 2026-10-24
+**Last Updated:** 2026-10-31
 
 ## Current Objective
 **F004 (in-progress). X là kênh xuất bản chính từ 2026-10-24 ([ADR 0005](knowledge/decisions/0005-x-first-distribution.md)).** Bài #1 đã có trên DEV.to, Viblo và X (Article ghim https://x.com/leebin89/article/2113839004202520780, cùng post video, reply, quote tiếng Việt, bình luận Facebook). Tiếp theo: Post B video dọc (26/10), Thread C (28/10), rồi viết bài #2. Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.
@@ -46,6 +46,13 @@ Optional CI: add GitHub Actions secrets on `vovanduc/stage-drop`, then future `g
 - Publish DEV.to (no agent credentials); agent không tự publish.
 - Demo v4 (nay thuộc repo bang-phan-ti-hon): nghe thử âm thanh (agent chỉ đo tín hiệu headless, chưa nghe bằng tai; `chirp`/`clover` đỉnh 0,049 — có thể khó nghe, suy luận).
 - F007 (AI Riser): hạn nộp 30/08/2026 đã qua, status vẫn `not-started`, evidence demo v4 đang gắn vào F007 → demo đã tách sang repo `bang-phan-ti-hon` (2026-10-13); còn lại: đóng F007?
+
+## Đơn đang chờ (không đổi WIP)
+Ghi 2026-10-31. Cả hai **chờ phản hồi** — chưa có chấp thuận, không auto-publish, không có secret trong repo:
+- SpaceXSI Ambassador, nộp ~2026-10-29 (Asia/Saigon) — [evidence/spacexsi-ambassador-2026-10-29.md](evidence/spacexsi-ambassador-2026-10-29.md)
+- Grok for Builders, nộp 2026-10-31, vai trò Builder or creator — [evidence/grok-for-builders-2026-10-31.md](evidence/grok-for-builders-2026-10-31.md)
+
+**F004** vẫn là feature in-progress duy nhất. **F011** vẫn `not-started` (chỉ gắn bằng chứng vào evidence của feature đó).
 
 ## Ngữ cảnh cần nhớ
 - Xương sống: "đưa sản phẩm AI lên production trên cloud — build cloud-native, vận hành đáng tin cậy" (AWS-first).
