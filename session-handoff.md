@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated:** 2026-10-31
+**Last Updated:** 2026-11-11
 
 ## Current Objective
 **F004 (in-progress). X là kênh xuất bản chính từ 2026-10-24 ([ADR 0005](knowledge/decisions/0005-x-first-distribution.md)).** Bài #1 đã có trên DEV.to, Viblo và X (Article ghim https://x.com/leebin89/article/2113839004202520780, cùng post video, reply, quote tiếng Việt, bình luận Facebook). Tiếp theo: Post B video dọc (26/10), Thread C (28/10), rồi viết bài #2. Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.

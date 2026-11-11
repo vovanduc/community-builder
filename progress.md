@@ -1,6 +1,6 @@
 # Progress
 
-**Last Updated:** 2026-10-31
+**Last Updated:** 2026-11-11
 
 ## Current Verified State (2026-10-06)
 - Repo khởi tạo: roadmap, tracker (5 sheet), content engine + intake, evidence, knowledge/ (OKF).
@@ -41,6 +41,7 @@
 Phụ (demo v4): user nghe thử âm thanh rồi báo tiếng cần chỉnh; quyết F007 (hạn AI Riser 30/08/2026 đã qua, status vẫn `not-started`).
 
 ## Ghi chú
+- **Số liệu 2026-11-11:** DEV.to bài #1 vẫn 44 views · 0 reactions · 0 comments, không đổi từ 27/10 (`evidence/blog/devto-stats.csv`). Viblo chưa kiểm lại từ 08/10 (20 views, 0 comment); X chưa ghi số liệu Analytics. Post B (lịch 26/10) và Thread C (lịch 28/10) trên X vẫn chưa đăng; bài #2 chưa có draft.
 - **SpaceXSI Ambassador + Grok for Builders (2026-10-31): ĐÃ NỘP, ĐANG CHỜ** — không phải chấp thuận. SpaceXSI Ambassador (~2026-10-29, Asia/Saigon, form https://anysphere.typeform.com/spacexsi-amb, mục "how would you get started"): evidence/spacexsi-ambassador-2026-10-29.md. Grok for Builders (2026-10-31, https://grok.com/builders, vai trò Builder or creator, link https://github.com/vovanduc và https://github.com/vovanduc/community-builder): evidence/grok-for-builders-2026-10-31.md. F011 vẫn `not-started`. F004 vẫn là feature in-progress duy nhất.
 - **Devin (Windsurf/Cognition) Ambassador (2026-09-14): ĐÃ NỘP ĐƠN** qua devin.ai/community — evidence/devin-ambassador-2026-09-14.md. Canh email next steps từ `sydney@bemyapp.com` (check SPAM). Nếu đậu: NDA khi onboard → backlog F008.
 - **Demo Bảng Làng (F007 prep, 2026-07-27):** 3 bản prototype đàn trâu phấn trắng (nay ở `archive/` của repo bang-phan-ti-hon) (v1 nông trại nhiều hàng — user thích hướng "thực tế"; v2 teamLab-style 1 mặt phẳng + chồng tầng + click mây→mưa→cỏ; v3 Three.js so sánh). Spec + tính năng user yêu cầu + so sánh Pixi/Three: `docs/specs/2026-07-27-demo-bang-lang-trau.md`. Kết luận: PixiJS thắng cho line-art 2D; sim tách renderer đã xác nhận. Chờ user lên ý tưởng tiếp từ v1.
