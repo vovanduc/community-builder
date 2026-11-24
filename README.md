@@ -114,9 +114,10 @@ community-builder/
 │   └── x/                     # per-post X package (article, video, posts)
 ├── evidence/                  # dated proof: posts, stats, applications
 ├── knowledge/                 # OKF: domain, decisions, runbooks, gotchas
-└── docs/
-    ├── specs/                 # design intent
-    └── plans/                 # publish plans and checklists
+├── docs/
+│   ├── specs/                 # design intent
+│   └── plans/                 # publish plans and checklists
+└── agents/community-guide/    # Agent SDK — coded Content Ops (does not publish)
 ```
 
 ## License
@@ -241,9 +242,10 @@ community-builder/
 │   └── x/                     # gói X từng bài (article, video, posts)
 ├── evidence/                  # bằng chứng có ngày: bài, số liệu, đơn
 ├── knowledge/                 # OKF: domain, decisions, runbooks, gotchas
-└── docs/
-    ├── specs/                 # ý thiết kế
-    └── plans/                 # kế hoạch đăng và checklist
+├── docs/
+│   ├── specs/                 # ý thiết kế
+│   └── plans/                 # kế hoạch đăng và checklist
+└── agents/community-guide/    # Agent SDK — bản code của Content Ops (không đăng bài)
 ```
 
 ## Giấy phép

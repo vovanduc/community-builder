@@ -8,6 +8,7 @@
 **Đầu phiên tới (agent bất kỳ: Claude Code, Grok Bot, omp):** đọc [knowledge/runbooks/x-publish.md](knowledge/runbooks/x-publish.md) trước khi đăng X; lịch + nội dung từng post ở `content/x/2026-10-24-stage-drop-part-1/posts.md`. User đã có gói The X Subscription – Premium (22/10); không dùng X API (tính phí riêng). Grok Bot: user sẽ hỏi lại khi chuyển sang app; tin nhắn dán sẵn ở [grok-bot-handoff](knowledge/runbooks/grok-bot-handoff.md).
 
 ## Done / verified context
+- **2026-11-24 — F012 done:** Agent SDK project `agents/community-guide` (Community Guide). Đọc journey, không đăng bài. `validate` và tool call xanh; `run` fail chỉ vì chưa có `CURSOR_API_KEY` / `agent-sdk login`. Runbook: knowledge/runbooks/agent-sdk-community-guide.md. F004 vẫn là việc nội dung đang dở.
 - Portable CF agent-setup on stage-drop: [docs/agent-setup.md](https://github.com/vovanduc/stage-drop/blob/master/docs/agent-setup.md)
 - `stage-drop` Workers lab scaffold + deploy (2026-10-01): Worker `lab`, path `/stage-drop`, R2 `stage-drop-blobs`, KV META (id trong `wrangler.jsonc`, `cf4d24e`), `LAB.md`, `.github/workflows/deploy-lab.yml`
 - Deploy version `30fad5ed-fd7f-42b6-80b5-e60bbc15533c`; health verified `{"ok":true}` at `/stage-drop/health`
