@@ -87,6 +87,9 @@ Create a routine: every Monday at 09:00 Asia/Ho_Chi_Minh run the skill "weekly-m
 ```
 Approval của routine hết hạn sau khoảng 10 phút. Việc chỉ đọc thì cho phép ở **Settings → General → Auto-review**; việc đăng bài, gửi mail hay mở PR thì **không** tự cho phép.
 
+# Bản code trong repo này
+App Grok Bot vẫn dùng các tin nhắn phía trên. Bản version trong git là [Community Guide](agent-sdk-community-guide.md) tại `agents/community-guide` (ADR 0006): cùng việc đọc journey và soạn kế hoạch X, nhưng không đăng bài và không thay app desktop.
+
 # Ranh giới: Bot làm gì, omp làm gì
 | Việc | Ai |
 |---|---|
