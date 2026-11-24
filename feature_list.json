@@ -74,6 +74,14 @@
       "status": "not-started",
       "evidence": "Tra 2026-10-06 (nguồn chính thức): Grok Bot là sản phẩm xAI chạy trên cloud computer của Cursor, đăng nhập bằng tài khoản Cursor (docs.x.ai/grok-bot). Quyền dùng: Cursor Pro $20/Pro+ $60/Ultra $200, hoặc link SuperGrok $30 / X Premium+ $40 (VN 1.020.600đ); không cộng dồn, dùng theo tuần, có trial dạng credit 7 ngày (cursor.com/help/grok-bot/plans). X Premium $8 KHÔNG có Grok Bot; SuperGrok không kèm quyền lợi X Premium. X API: $0.015/post, $0.20/post có URL (docs.x.com pricing). User quyết 2026-10-06: tạm chưa mua gói nào. Cập nhật 2026-10-24: user ĐÃ mua X Premium và đang dùng Grok Bot; bài viết sẽ đăng lên X @leebin89 (đã có tích xanh). Tính năng gói, Grok Bot trên X, luật đổi handle, Original Content Rewards: knowledge/domain/x-premium-grok.md. @vovanduc do tài khoản khác giữ (2014, 0 bài) → muốn lấy phải qua Handle Marketplace, trừ khi tài khoản đó là của user. Cập nhật 2026-10-31: Duc Vo (vovanduc) đã nộp hai đơn và đang chờ phản hồi (chưa có chấp thuận): SpaceXSI Ambassador khoảng 2026-10-29 (evidence/spacexsi-ambassador-2026-10-29.md); Grok for Builders ngày 2026-10-31, vai trò Builder or creator, link GitHub https://github.com/vovanduc và https://github.com/vovanduc/community-builder (evidence/grok-for-builders-2026-10-31.md). F011 vẫn not-started.",
       "dependencies": []
+    },
+    {
+      "id": "F012",
+      "name": "Agent SDK — Community Guide",
+      "description": "Bản code của Grok Bot Content Ops bằng @grok/agent-sdk: đọc journey, ghi chú học, và giải thích từng bề mặt SDK. Không đăng bài, không deploy.",
+      "status": "done",
+      "evidence": "agents/community-guide: validate ok (0 diagnostics), tsc --noEmit ok, tool read_journey trả in-progress F004, path traversal bị chặn, save_note save/recall đúng. Model turn 2026-11-24 fail chỉ vì chưa có Cursor credential (agent-sdk login / CURSOR_API_KEY).",
+      "dependencies": ["F003"]
     }
   ]
 }

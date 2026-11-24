@@ -32,9 +32,10 @@ community-builder-journey/
 ├── evidence/                     # KHO BẰNG CHỨNG (link + mô tả tác động)
 │   ├── index.md                  # catalog tổng
 │   ├── blog/  talks/  demos/  open-source/  community/
-└── knowledge/                    # OKF bundle (Open Knowledge Format)
-    ├── index.md   log.md
-    ├── domain/  decisions/  runbooks/  gotchas/
+├── knowledge/                    # OKF bundle (Open Knowledge Format)
+│   ├── index.md   log.md
+│   ├── domain/  decisions/  runbooks/  gotchas/
+└── agents/community-guide/       # Agent SDK — bản code của Content Ops (không đăng bài)
 ```
 
 ## Bắt đầu từ đâu
