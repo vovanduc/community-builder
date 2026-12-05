@@ -1,14 +1,13 @@
 ---
 type: domain
 title: X Premium + Grok — tính năng, gói, đổi handle, kiếm tiền
-description: Gói X Premium / The X Subscription mở gì, Grok Bot dùng trên X ra sao, luật đổi handle và Handle Marketplace, ngưỡng Original Content Rewards. Dùng khi lên kế hoạch đăng bài trên X.
+description: Gói X Premium / The X Subscription mở gì, Grok Bot dùng trên X ra sao, luật đổi username của chính mình, ngưỡng Original Content Rewards. Dùng khi lên kế hoạch đăng bài trên X.
 tags: [domain, x, twitter, grok, grok-bot, premium, distribution, monetization]
 timestamp: 2026-10-24T00:00:00Z
-verified: 2026-10-24 (đọc help.x.com/en/using-x/x-premium, x-handle-marketplace, original-content-rewards; docs.x.ai/x-subscription/overview + /x-premium; docs.x.ai/grok-bot/overview; tra tài khoản qua api.fxtwitter.com)
+verified: 2026-10-24 (đọc help.x.com/en/using-x/x-premium, original-content-rewards; docs.x.ai/x-subscription/overview + /x-premium; docs.x.ai/grok-bot/overview; tra tài khoản qua api.fxtwitter.com)
 ---
 # Tài khoản của ta (2026-10-24)
 - Tài khoản chính: **@leebin89** ("Duc Vo"): tạo 2011, đã có **tích xanh** (individual), 27 follower, 10 bài, web vovanduc.com.
-- **@vovanduc** thuộc một tài khoản khác: tạo 18/08/2014, 0 bài, ảnh mặc định, 3 follower, chưa có tích. User xác nhận **không phải của mình**, tạm thời không đụng tới (2026-10-24).
 - Gói: **The X Subscription – Premium ($30)**, đăng ký 2026-10-22 (user báo). Gói này có đủ quyền lợi X Premium+ cùng Grok Bot. Cách dùng: [x-playbook](../runbooks/x-playbook.md).
 
 # Bậc gói (help.x.com, cập nhật 12/10/2026)
@@ -32,11 +31,6 @@ verified: 2026-10-24 (đọc help.x.com/en/using-x/x-premium, x-handle-marketpla
 # Đổi handle
 - Đổi thường: Settings → Your account → Account information → Username. Handle phải chưa có ai dùng. Follower, DM và reply giữ nguyên.
 - Đang có tích xanh mà đổi ảnh đại diện, tên hiển thị hoặc handle thì **mất tích cho tới khi review xong**, và **không được đổi gì thêm** trong lúc review. Muốn đổi thì gom mọi thay đổi hồ sơ vào một lần.
-- Handle thuộc tài khoản không hoạt động: X **không** nhả qua support ("cannot release inactive usernames"). Đường duy nhất là **Handle Marketplace** (handles.x.com):
-  - Điều kiện: có Premium+, Premium Business, Premium Organizations hoặc gói Premium/Super/Ultra của The X Subscription. Tài khoản phải trên 3 tháng tuổi, public, và có dấu hiệu **sáng tác thật, đều đặn**.
-  - Handle dạng tên-họ thường được cấp miễn phí theo gói. Handle hiếm thì có phí chuyển nhượng, khoảng 5–7 chữ số USD. Quyết định thường mất ≥7 ngày. Mỗi tài khoản chỉ được chuyển 1 lần mỗi 6 tháng.
-  - Handle chưa có trên Marketplace thì bấm "Register your interest" để nhận thông báo.
-  - Handle chưa trả phí chuyển nhượng thì phải giữ gói (gói hết hạn quá 30 ngày → X thu hồi), đăng nhập ít nhất 1 lần/30 ngày và đăng bài đều. Nếu không, X thu hồi.
 
 # Original Content Rewards (thay Creator Revenue Sharing từ 07/08/2026)
 - Ngưỡng: **500 follower đã xác minh** + **500.000 impression Home Timeline từ tài khoản đã xác minh trong 90 ngày** (impression trên reply không tính). Có Việt Nam trong danh sách nước. Trả 2 tuần/lần, tối thiểu $30, qua Stripe (ngoài Mỹ).

@@ -16,6 +16,6 @@
 - Xác nhận trên form: "will be in touch soon".
 
 ## Theo dõi
-- **Canh email từ `sydney@bemyapp.com`** (BeMyApp — agency vận hành chương trình) với next steps — check cả SPAM/Promotions.
+- **Canh email từ BeMyApp organizer** (agency vận hành chương trình) với next steps — check cả SPAM/Promotions.
 - Nếu đậu: ký NDA khi onboarding; lên kế hoạch đóng góp (content "AI coding agents in production workflow" — khớp trục repo; meetup VN).
 - Liên quan: [cloudflare-ambassador-2026-08-17.md](cloudflare-ambassador-2026-08-17.md) (cùng pattern ambassador program).
