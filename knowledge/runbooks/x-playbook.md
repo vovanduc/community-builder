@@ -19,7 +19,6 @@ verified: 2026-10-24 (help.x.com: x-premium, articles, communities; TechCrunch 2
 - [ ] Website: link trang tổng hợp series (DEV.to profile hoặc repo).
 - [ ] **Pin** post video mới nhất (đổi theo mỗi bài).
 - [ ] ID verification (nhãn "ID verified", chống mạo danh): Settings → Premium → Verification.
-- Handle `@vovanduc`: để sau (người khác đang giữ; user quyết không đụng 2026-10-24).
 
 # 2. Xuất bản (mỗi bài trong series)
 | Quyền lợi | Cách dùng |

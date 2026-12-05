@@ -27,7 +27,7 @@ npx -y skills add cloudflare/skills --skill '*' --yes --global
 Host-specific JSON/CLI snippets: follow the official prompt (do not invent Cursor-only plugins as primary).
 
 ## Account note (2026-09-23)
-Connected account Vovanduc1989@gmail.com: **0 Workers**; zone **vovanduc.tech not on account yet**. Wrangler in-repo + lab `lab.vovanduc.tech/stage-drop/` = bài #2.
+Connected account <cloudflare-account-email>: **0 Workers**; zone **vovanduc.tech not on account yet**. Wrangler in-repo + lab `lab.vovanduc.tech/stage-drop/` = bài #2.
 
 ## Related
 - Plan: [docs/plans/2026-09-23-bai-1-stage-drop.md](../../docs/plans/2026-09-23-bai-1-stage-drop.md)

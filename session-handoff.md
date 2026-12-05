@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated:** 2026-11-11
+**Last Updated:** 2026-12-05
 
 ## Current Objective
 **F004 (in-progress). X là kênh xuất bản chính từ 2026-10-24 ([ADR 0005](knowledge/decisions/0005-x-first-distribution.md)).** Bài #1 đã có trên DEV.to, Viblo và X (Article ghim https://x.com/leebin89/article/2113839004202520780, cùng post video, reply, quote tiếng Việt, bình luận Facebook). Tiếp theo: Post B video dọc (26/10), Thread C (28/10), rồi viết bài #2. Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.
@@ -42,6 +42,7 @@ Optional CI: add GitHub Actions secrets on `vovanduc/stage-drop`, then future `g
 - Game Bảng phấn tí hon: đã chuyển sang repo [`bang-phan-ti-hon`](https://github.com/vovanduc/bang-phan-ti-hon) (2026-10-13) — mọi việc về game làm ở repo đó.
 
 ## Blockers / cần user
+- **Public release (2026-12-05):** HEAD đã được redact trong PR chuẩn bị mở public. Visibility **chưa** đổi. Git history vẫn còn email cá nhân (blob cũ và author email trên 66 commit) — không rewrite, không force-push. Trước khi bật public: merge PR này, rồi đọc PR đang mở #1 #4 #6 #7 #8 #9 (draft/snapshot chưa merge vẫn lộ bản cũ). Không có credential sống cần rotate từ lần scan 2026-12-05.
 - Optional: GitHub secrets for auto-deploy CI (không bắt buộc nếu deploy tay bằng Wrangler).
 - Publish DEV.to (no agent credentials); agent không tự publish.
 - Demo v4 (nay thuộc repo bang-phan-ti-hon): nghe thử âm thanh (agent chỉ đo tín hiệu headless, chưa nghe bằng tai; `chirp`/`clover` đỉnh 0,049 — có thể khó nghe, suy luận).

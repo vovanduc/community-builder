@@ -18,7 +18,7 @@
 
 ## Email Cognition (sau khi Poke route đóng, 2026-11-19)
 
-Poke xác nhận gate promo do Cognition khóa cứng, và tự gợi ý: email team Cognition/Devin kèm link GitHub + bài viết, người thật duyệt thì cấp credit riêng. Gửi tới **support@cognition.ai**; nếu có thread email từ đơn Devin Ambassador (sydney@bemyapp.com) thì reply thêm vào đó.
+Poke xác nhận gate promo do Cognition khóa cứng, và tự gợi ý: email team Cognition/Devin kèm link GitHub + bài viết, người thật duyệt thì cấp credit riêng. Gửi tới **support@cognition.ai**; nếu có thread email từ đơn Devin Ambassador (BeMyApp organizer) thì reply thêm vào đó.
 
 > **Subject:** Devin Bots promo flagged my account ineligible — OSS builder from Vietnam, pitch already accepted by Poke
 >

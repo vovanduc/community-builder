@@ -1,6 +1,6 @@
 # Progress
 
-**Last Updated:** 2026-11-19
+**Last Updated:** 2026-12-05
 
 ## Current Verified State (2026-10-06)
 - Repo khởi tạo: roadmap, tracker (5 sheet), content engine + intake, evidence, knowledge/ (OKF).
@@ -41,10 +41,11 @@
 Phụ (demo v4): user nghe thử âm thanh rồi báo tiếng cần chỉnh; quyết F007 (hạn AI Riser 30/08/2026 đã qua, status vẫn `not-started`).
 
 ## Ghi chú
+- **2026-12-05 — chuẩn bị public (HEAD only):** đã gỡ email tài khoản, email cá nhân bên thứ ba, ghi chú đường vòng, ghi chú handle, và chi tiết gia đình khỏi cây hiện tại; `.DS_Store` không còn được track. Git history không viết lại. Visibility repo không đổi. Việc còn lại (mô tả repo, review PR đang mở, quyết định history) nằm ở PR public-release.
 - **Số liệu 2026-11-11:** DEV.to bài #1 vẫn 44 views · 0 reactions · 0 comments, không đổi từ 27/10 (`evidence/blog/devto-stats.csv`). Viblo chưa kiểm lại từ 08/10 (20 views, 0 comment); X chưa ghi số liệu Analytics. Post B (lịch 26/10) và Thread C (lịch 28/10) trên X vẫn chưa đăng; bài #2 chưa có draft.
 - **SpaceXSI Ambassador + Grok for Builders (2026-10-31): ĐÃ NỘP, ĐANG CHỜ** — không phải chấp thuận. SpaceXSI Ambassador (~2026-10-29, Asia/Saigon, form https://anysphere.typeform.com/spacexsi-amb, mục "how would you get started"): evidence/spacexsi-ambassador-2026-10-29.md. Grok for Builders (2026-10-31, https://grok.com/builders, vai trò Builder or creator, link https://github.com/vovanduc và https://github.com/vovanduc/community-builder): evidence/grok-for-builders-2026-10-31.md. F011 vẫn `not-started`. F004 vẫn là feature in-progress duy nhất.
 - **Poke Devin Bots promo (2026-11-19): pitch được Poke chấp nhận nhưng gate eligibility tự động chặn (Cognition khóa cứng, không đàm phán được). Đã escalate qua email support@cognition.ai → Cognition xác nhận chuyển specialist xem lại, kèm 3 material updates cho hồ sơ Ambassador 14/09 (DEV.to/Viblo part 1, lab Workers live, X Article). Chờ specialist trả lời trên ticket.** Chi tiết: evidence/poke-devin-bots-2026-11-19.md; pitch + email drafts: content/intake/2026-11-19-poke-devin-pitch.md. F004 vẫn là feature in-progress duy nhất.
-- **Devin (Windsurf/Cognition) Ambassador (2026-09-14): ĐÃ NỘP ĐƠN** qua devin.ai/community — evidence/devin-ambassador-2026-09-14.md. Canh email next steps từ `sydney@bemyapp.com` (check SPAM). Nếu đậu: NDA khi onboard → backlog F008.
+- **Devin (Windsurf/Cognition) Ambassador (2026-09-14): ĐÃ NỘP ĐƠN** qua devin.ai/community — evidence/devin-ambassador-2026-09-14.md. Canh email next steps từ BeMyApp organizer (check SPAM). Nếu đậu: NDA khi onboard → backlog F008.
 - **Demo Bảng Làng (F007 prep, 2026-07-27):** 3 bản prototype đàn trâu phấn trắng (nay ở `archive/` của repo bang-phan-ti-hon) (v1 nông trại nhiều hàng — user thích hướng "thực tế"; v2 teamLab-style 1 mặt phẳng + chồng tầng + click mây→mưa→cỏ; v3 Three.js so sánh). Spec + tính năng user yêu cầu + so sánh Pixi/Three: `docs/specs/2026-07-27-demo-bang-lang-trau.md`. Kết luận: PixiJS thắng cho line-art 2D; sim tách renderer đã xác nhận. Chờ user lên ý tưởng tiếp từ v1.
 - **Demo v4 — dựng lại sát bản gốc teamLab (2026-09-28):** nay ở root repo `bang-phan-ti-hon`. Đủ 4 nhóm chức năng chính thức (vẽ nét thành địa hình, chạm người/mây/mặt trời, bong bóng → thang/lửa/nấm/bò, sao → hạt → dâu → người ăn) + âm thanh tổng hợp (`sound.js`). Build bằng worker song song + core của điều phối; verify browser — số liệu ở spec mục v4. User: "bản giống thật nhất mà tôi thấy". Tri thức: `knowledge/domain/bang-phan-ti-hon.md` + runbook + ADR 0004 + gotcha `demo-web-agent`. Không đổi status F004/F007.
 - **Cloudflare Ambassador (2026-08-17): ĐÃ NỘP ĐƠN** (refresh chương trình cộng đồng 08/2026; đơn đóng 06/09, kết quả trước 05/10) — evidence/cloudflare-ambassador-2026-08-17.md. Track 2 (Community Engineer, quỹ $2M) CHƯA mở đơn — chuẩn bị bằng contribution OSS vào Hono/workers-sdk từ nguyên liệu F004 (xem roadmap/application-calendar.md mục D).
