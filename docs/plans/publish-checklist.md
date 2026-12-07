@@ -29,5 +29,5 @@
 
 - Update draft `status: published` + `url: …`
 - Mark content/index.md row with live link
-- Track stats weekly: `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` appends views/reactions/comments to `evidence/blog/devto-stats.csv`; copy the latest numbers into the "Tác động" column of `evidence/index.md`.
+- Track stats weekly: `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` appends a row to `evidence/blog/devto-stats.csv`. Then run `python3 checks/devto_stats_sync.py --write` so README.md, evidence/index.md, and the DEV.to evidence file match the CSV. `./init.sh` fails if they do not.
 - Viblo VI is a **later** task — do not auto-publish VI in the same turn unless user asks. Viblo does **not** render mermaid (verified 2026-10-06 on Part 1: fences stay as code) → render PNGs with `npx -y @mermaid-js/mermaid-cli -i x.mmd -o content/drafts/assets/<slug>.png -s 2 -b white`; user drags them into the Viblo editor in place of each mermaid block. Check the post via `https://api.viblo.asia/posts/<hash>` (`status`, `contents`); the HTML page can serve a stale cache.

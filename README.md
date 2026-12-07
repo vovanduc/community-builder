@@ -60,16 +60,23 @@ Code and lab:
 
 Metrics are copied from the platform into `evidence/`, with the date of the snapshot. This README does not invent later numbers.
 
-DEV.to article `4805499`, from [`evidence/blog/devto-stats.csv`](evidence/blog/devto-stats.csv):
+DEV.to article `4805499`. This table is generated from [`evidence/blog/devto-stats.csv`](evidence/blog/devto-stats.csv). After a new CSV row, run `python3 checks/devto_stats_sync.py --write` (`./init.sh` fails if the table is still the old one):
 
+<!-- devto-stats:begin -->
 | Snapshot | Views | Reactions | Comments |
 |---|---:|---:|---:|
 | 2026-10-06 | 0 | 0 | 0 |
 | 2026-10-08 | 14 | 0 | 0 |
 | 2026-10-27 | 44 | 0 | 0 |
+| 2026-11-09 | 44 | 0 | 0 |
 | 2026-11-11 | 44 | 0 | 0 |
+| 2026-11-16 | 44 | 0 | 0 |
+| 2026-11-23 | 54 | 0 | 0 |
+| 2026-11-30 | 54 | 0 | 0 |
+| 2026-12-07 | 54 | 0 | 0 |
+<!-- devto-stats:end -->
 
-Viblo, counted by hand on 2026-10-08 ([`evidence/index.md`](evidence/index.md)): 20 views, 0 points, 0 clips, 0 comments. Not rechecked after that date in this repo.
+Viblo, counted by hand on 2026-10-08 ([`evidence/blog/2026-10-06-stage-drop-part-1-viblo.md`](evidence/blog/2026-10-06-stage-drop-part-1-viblo.md)): 20 views, 0 points, 0 clips, 0 comments. Not rechecked after that date in this repo.
 
 X Article: published 2026-10-24. This repo records that the URL returned HTTP 200 that day. It does not record a view count.
 
@@ -180,16 +187,23 @@ Code và lab:
 
 Số liệu được chép từ nền tảng vào `evidence/`, kèm ngày snapshot. README này không bịa số mới hơn.
 
-Bài DEV.to `4805499`, từ [`evidence/blog/devto-stats.csv`](evidence/blog/devto-stats.csv):
+Bài DEV.to `4805499`. Bảng này sinh từ [`evidence/blog/devto-stats.csv`](evidence/blog/devto-stats.csv). Sau mỗi dòng CSV mới, chạy `python3 checks/devto_stats_sync.py --write` (`./init.sh` fail nếu bảng còn số cũ):
 
+<!-- devto-stats:begin -->
 | Snapshot | Views | Reactions | Comments |
 |---|---:|---:|---:|
 | 2026-10-06 | 0 | 0 | 0 |
 | 2026-10-08 | 14 | 0 | 0 |
 | 2026-10-27 | 44 | 0 | 0 |
+| 2026-11-09 | 44 | 0 | 0 |
 | 2026-11-11 | 44 | 0 | 0 |
+| 2026-11-16 | 44 | 0 | 0 |
+| 2026-11-23 | 54 | 0 | 0 |
+| 2026-11-30 | 54 | 0 | 0 |
+| 2026-12-07 | 54 | 0 | 0 |
+<!-- devto-stats:end -->
 
-Viblo, đếm tay ngày 2026-10-08 ([`evidence/index.md`](evidence/index.md)): 20 views, 0 points, 0 clips, 0 comments. Repo này không có lần đếm lại sau ngày đó.
+Viblo, đếm tay ngày 2026-10-08 ([`evidence/blog/2026-10-06-stage-drop-part-1-viblo.md`](evidence/blog/2026-10-06-stage-drop-part-1-viblo.md)): 20 views, 0 points, 0 clips, 0 comments. Repo này không có lần đếm lại sau ngày đó.
 
 X Article: đăng 2026-10-24. Repo ghi URL trả HTTP 200 trong ngày. Repo không ghi số view.
 

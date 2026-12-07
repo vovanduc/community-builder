@@ -30,6 +30,7 @@
 - [X playbook — tận dụng toàn bộ gói Premium](runbooks/x-playbook.md)
 - [Đăng một bài lên X — quy trình đã chạy thật, dùng cho mọi agent](runbooks/x-publish.md)
 - [Chuyển việc sang Grok Bot — tin nhắn dán sẵn](runbooks/grok-bot-handoff.md)
+- [Gardening — lỗi lặp thành luật được kiểm](runbooks/gardening.md)
 
 ### gotchas/ — cạm bẫy
 - [Lỡ cửa mở đơn](gotchas/application-windows.md)
