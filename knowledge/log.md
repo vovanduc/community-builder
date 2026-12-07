@@ -2,6 +2,8 @@
 
 Nhật ký thay đổi tri thức (mới nhất trên cùng).
 
+- 2026-12-07 — Số views trong README và `evidence/index.md` phải có trong CSV hoặc trong file evidence có ngày mà dòng đó link tới (`checks/cited_figures.py`). Hàng ví dụ và số dạng `Nk views` bị từ chối. No new durable knowledge về chương trình cộng đồng.
+
 - 2026-12-07 — `./init.sh` từ chối email và số điện thoại ngoài `checks/contact-allowlist.txt` (không cho phép hộp thư freemail). No new durable knowledge về chương trình cộng đồng.
 
 - 2026-12-07 — Số DEV.to trích trong README và evidence phải khớp `evidence/blog/devto-stats.csv` (`checks/devto_stats_sync.py`, gọi từ `./init.sh`). No new durable knowledge về chương trình cộng đồng.
