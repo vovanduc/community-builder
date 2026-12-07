@@ -2,6 +2,8 @@
 
 Nhật ký thay đổi tri thức (mới nhất trên cùng).
 
+- 2026-12-07 — `./init.sh` từ chối email và số điện thoại ngoài `checks/contact-allowlist.txt` (không cho phép hộp thư freemail). No new durable knowledge về chương trình cộng đồng.
+
 - 2026-12-07 — Số DEV.to trích trong README và evidence phải khớp `evidence/blog/devto-stats.csv` (`checks/devto_stats_sync.py`, gọi từ `./init.sh`). No new durable knowledge về chương trình cộng đồng.
 
 - 2026-12-05 — Chuẩn bị mở public: trên HEAD đã thay email tài khoản Cloudflare bằng placeholder, thay email cá nhân của nhân sự BeMyApp bằng vai trò "BeMyApp organizer", rút ghi chú đường vòng Poke/Devin còn một dòng trung tính, gỡ ghi chú handle @vovanduc / Handle Marketplace, gỡ chi tiết gia đình, và bỏ `.DS_Store` đã commit. Không viết lại git history. Không đổi visibility repo. No new durable knowledge về chương trình cộng đồng.

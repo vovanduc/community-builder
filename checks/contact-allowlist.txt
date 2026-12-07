@@ -1,0 +1,5 @@
+# Public organization mailboxes cited as program contacts. One exact address per line.
+# A person's mailbox, including any freemail domain, cannot be listed.
+support@cognition.ai
+googlecloudedu-noreply@google.com
+arcade-facilitator@google.com
