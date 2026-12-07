@@ -5,7 +5,7 @@
 
 ## Mục đích repo
 Tổng hợp **nội dung + lộ trình + bằng chứng** để trở thành Community Builder (AWS-first → mở rộng).
-Xương sống: *đưa sản phẩm AI lên production trên cloud — build cloud-native, vận hành đáng tin cậy*. Định vị: *"người giúp dev Việt Nam đưa sản phẩm AI ra production — không chỉ demo."*
+Xương sống: *đưa sản phẩm lên cloud và kết hợp AI — build cloud-native, vận hành đáng tin cậy*. Định vị: *"người giúp dev Việt Nam đưa sản phẩm lên cloud và kết hợp AI — không chỉ demo."*
 
 ## Startup workflow (đầu phiên)
 1. Đọc `feature_list.json` (feature đang `in-progress`) + `progress.md` + `session-handoff.md`.

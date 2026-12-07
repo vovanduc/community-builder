@@ -1,6 +1,6 @@
 {
   "project": "community-builder-journey",
-  "spine": "Đưa sản phẩm AI lên production trên cloud — build cloud-native, vận hành đáng tin cậy (AWS-first)",
+  "spine": "Đưa sản phẩm lên cloud và kết hợp AI — build cloud-native, vận hành đáng tin cậy (AWS-first)",
   "wip_limit": 1,
   "features": [
     {
@@ -32,7 +32,7 @@
       "name": "Bậc 1 — khởi động content engine",
       "description": "Xuất bản 3–4 bài kỹ thuật có demo thật + repo, log bằng chứng, vào waitlist AWS CB. Chủ đề đã chốt: series 4 bài 'Cloudflare Drop teardown + clone open-source' (bài #1 local + Pages, bài #2 Cloudflare Workers lab với R2/KV dưới /stage-drop → bài #3 AWS → bài #4 agent-first/MCP), xem content/index.md.",
       "status": "in-progress",
-      "evidence": "Waitlist AWS CB: evidence/aws-cb-waitlist-2026-07-16.md. Spec bài #1: docs/specs/2026-07-16-bai-1-drop-teardown-clone-design.md (approved 2026-09-23; repo stage-drop; hub DEV.to). Bài #1 plan: docs/plans/2026-09-23-bai-1-stage-drop.md. Bài #2 plan: docs/plans/2026-09-30-bai-2-lab-workers.md. Lab LIVE 2026-10-01: Worker lab version 30fad5ed…; health https://lab.vovanduc.tech/stage-drop/health ok; KV META; R2 stage-drop-blobs. Pages: https://vovanduc.github.io/stage-drop/. Bài #1 PUBLISHED 2026-10-06: DEV.to https://dev.to/vovanduc/instant-static-staging-without-an-account-tearing-down-cloudflare-drop-and-building-stage-drop-46ep + Viblo VI https://viblo.asia/p/staging-web-tinh-tuc-thi-khong-can-tai-khoan-mo-xe-cloudflare-drop-va-tu-dung-stage-drop-OXLA0xmwJGr (evidence/blog/2026-10-06-stage-drop-part-1-devto.md, evidence/blog/2026-10-06-stage-drop-part-1-viblo.md). X-first từ 2026-10-24 (knowledge/decisions/0005-x-first-distribution.md): bài #1 ĐÃ ĐĂNG trên X 2026-10-24: Article https://x.com/leebin89/article/2113839004202520780 (ghim) + Post A video + reply + quote VI + reply Viblo + bình luận Facebook (evidence/blog/2026-10-24-stage-drop-part-1-x-article.md). Quy trình: knowledge/runbooks/x-publish.md. Open: Post B video dọc (26/10), Thread C (28/10); bài #2 DRAFT 2026-12-07 chưa publish (content/drafts/2026-12-07-stage-drop-bai-2-en.md, content/drafts/2026-12-07-stage-drop-bai-2-vi.md); optional CI secrets.",
+      "evidence": "Waitlist AWS CB: evidence/aws-cb-waitlist-2026-07-16.md. Spec bài #1: docs/specs/2026-07-16-bai-1-drop-teardown-clone-design.md (approved 2026-09-23; repo stage-drop; hub DEV.to). Bài #1 plan: docs/plans/2026-09-23-bai-1-stage-drop.md. Bài #2 plan: docs/plans/2026-09-30-bai-2-lab-workers.md. Lab LIVE 2026-10-01: Worker lab version 30fad5ed…; health https://lab.vovanduc.tech/stage-drop/health ok; KV META; R2 stage-drop-blobs. Pages: https://vovanduc.github.io/stage-drop/. Bài #1 PUBLISHED 2026-10-06: DEV.to https://dev.to/vovanduc/instant-static-staging-without-an-account-tearing-down-cloudflare-drop-and-building-stage-drop-46ep + Viblo VI https://viblo.asia/p/staging-web-tinh-tuc-thi-khong-can-tai-khoan-mo-xe-cloudflare-drop-va-tu-dung-stage-drop-OXLA0xmwJGr (evidence/blog/2026-10-06-stage-drop-part-1-devto.md, evidence/blog/2026-10-06-stage-drop-part-1-viblo.md). X-first từ 2026-10-24 (knowledge/decisions/0005-x-first-distribution.md): bài #1 ĐÃ ĐĂNG trên X 2026-10-24: Article https://x.com/leebin89/article/2113839004202520780 (ghim) + Post A video + reply + quote VI + reply Viblo + bình luận Facebook (evidence/blog/2026-10-24-stage-drop-part-1-x-article.md). Quy trình: knowledge/runbooks/x-publish.md. Open: Post B video dọc (26/10), Thread C (28/10); bài #2 DRAFT 2026-12-07 chưa publish (content/drafts/2026-12-07-stage-drop-bai-2-en.md, content/drafts/2026-12-07-stage-drop-bai-2-vi.md); optional CI secrets. 2026-12-07 — Phần AWS chuyển sang AWS Emulator (anh Đức chốt: thực hành trên emulator khi các thao tác của bài chạy đúng, còn lại mới lên AWS thật). Đã chạy thử emulator v1.0.1111 trong Kiri machine Fedora 42 aarch64: 456/456 dịch vụ boto3 trả lời, 18.073/20.572 thao tác (87,9%) có code xử lý; 21 kịch bản đầu-cuối, 17 đạt trọn vẹn (evidence/aws-emulator/2026-12-07-chay-thu-toan-bo.md, số liệu + script trong evidence/aws-emulator/2026-12-07/). Nghiên cứu host lab + phản biện Fable/Grok/Codex: docs/specs/2026-12-07-aws-emulator-lab-hosting-research.md (đề xuất devcontainer + GitHub Codespaces, chờ duyệt). Slogan đổi sang 'đưa sản phẩm lên cloud và kết hợp AI', vẫn giữ hạng mục AI Engineering (ADR 0002).",
       "dependencies": ["F002", "F003"]
     },
     {
@@ -74,6 +74,14 @@
       "status": "not-started",
       "evidence": "Tra 2026-10-06 (nguồn chính thức): Grok Bot là sản phẩm xAI chạy trên cloud computer của Cursor, đăng nhập bằng tài khoản Cursor (docs.x.ai/grok-bot). Quyền dùng: Cursor Pro $20/Pro+ $60/Ultra $200, hoặc link SuperGrok $30 / X Premium+ $40 (VN 1.020.600đ); không cộng dồn, dùng theo tuần, có trial dạng credit 7 ngày (cursor.com/help/grok-bot/plans). X Premium $8 KHÔNG có Grok Bot; SuperGrok không kèm quyền lợi X Premium. X API: $0.015/post, $0.20/post có URL (docs.x.com pricing). User quyết 2026-10-06: tạm chưa mua gói nào. Cập nhật 2026-10-24: user ĐÃ mua X Premium và đang dùng Grok Bot; bài viết sẽ đăng lên X @leebin89 (đã có tích xanh). Tính năng gói, Grok Bot trên X, luật đổi handle, Original Content Rewards: knowledge/domain/x-premium-grok.md. Cập nhật 2026-10-31: Duc Vo (vovanduc) đã nộp hai đơn và đang chờ phản hồi (chưa có chấp thuận): SpaceXSI Ambassador khoảng 2026-10-29 (evidence/spacexsi-ambassador-2026-10-29.md); Grok for Builders ngày 2026-10-31, vai trò Builder or creator, link GitHub https://github.com/vovanduc và https://github.com/vovanduc/community-builder (evidence/grok-for-builders-2026-10-31.md). F011 vẫn not-started.",
       "dependencies": []
+    },
+    {
+      "id": "F013",
+      "name": "Nền tảng lab AWS Emulator có host (mỗi học viên một sandbox)",
+      "description": "Sau khi nộp AWS CB: nền tảng lab riêng, mỗi học viên một VM/microVM dùng một lần, đăng nhập GitHub, terminal hoặc VS Code trên trình duyệt, emulator bind 127.0.0.1 bên trong, có thời hạn sống và chặn lưu lượng đi ra. Không làm emulator dùng chung public (vi phạm hướng dẫn bảo mật, chạy code tùy ý trên máy chủ). Xem docs/specs/2026-12-07-aws-emulator-lab-hosting-research.md, phương án B.",
+      "status": "not-started",
+      "evidence": "",
+      "dependencies": ["F004"]
     }
   ]
 }

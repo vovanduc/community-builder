@@ -1,0 +1,457 @@
+boto3_service,service_full_name,ops,tested,implemented,not_implemented,untestable_by_probe,ok_with_empty_input,implemented_pct,fidelity_pass,fidelity_total,fidelity_pct
+abuse-signal,AWS Abuse Signal API,3,3,3,0,0,1,100.0,,,
+accessanalyzer,Access Analyzer,39,39,35,4,0,2,89.7,38,45,84.4
+account,AWS Account,18,18,18,0,0,4,100.0,30,30,100.0
+account-access,Account Access,11,11,9,2,0,0,81.8,,,
+account-access-runtime,Account Access Runtime,2,0,0,0,2,0,,,,
+acm,AWS Certificate Manager,55,55,53,2,0,4,96.4,363,375,96.8
+acm-pca,AWS Certificate Manager Private Certificate Authority,29,29,29,0,0,1,100.0,144,146,98.6
+agent-discovery,Agent Discovery,1,1,1,0,0,1,100.0,,,
+agent-registry,Agent Registry,3,3,3,0,0,0,100.0,18,18,100.0
+agent-registry-control,Agent Registry Control,26,26,25,1,0,2,96.2,27,30,90.0
+aiops,AWS AI Ops,11,11,10,1,0,1,90.9,29,29,100.0
+amp,Amazon Prometheus Service,44,44,43,1,0,4,97.7,34,38,89.5
+amplify,AWS Amplify,37,37,35,2,0,1,94.6,51,70,72.9
+amplifybackend,AmplifyBackend,31,31,15,16,0,1,48.4,21,23,91.3
+amplifygen3,AWS Amplify Gen 3,83,83,29,54,0,1,34.9,,,
+amplifyuibuilder,AWS Amplify UI Builder,28,28,27,1,0,9,96.4,28,28,100.0
+apigateway,Amazon API Gateway,124,124,122,2,0,14,98.4,1443,1521,94.9
+apigatewaymanagementapi,AmazonApiGatewayManagementApi,3,3,3,0,0,0,100.0,54,54,100.0
+apigatewayv2,AmazonApiGatewayV2,103,103,100,3,0,7,97.1,494,541,91.3
+apiportal,APIPortal,46,46,32,14,0,1,69.6,,,
+appconfig,Amazon AppConfig,56,56,56,0,0,7,100.0,311,313,99.4
+appconfigcloudextension,AWS AppConfig Cloud Extension,2,2,2,0,0,0,100.0,,,
+appconfigdata,AWS AppConfig Data,2,2,2,0,0,0,100.0,62,62,100.0
+appfabric,AppFabric,26,26,26,0,0,2,100.0,33,34,97.1
+appflow,Amazon Appflow,25,25,20,5,0,3,80.0,28,36,77.8
+appintegrations,Amazon AppIntegrations Service,23,23,21,2,0,4,91.3,32,34,94.1
+application-autoscaling,Application Auto Scaling,14,14,14,0,0,0,100.0,161,164,98.2
+application-insights,Amazon CloudWatch Application Insights,33,33,31,2,0,1,93.9,5,13,38.5
+application-signals,Amazon CloudWatch Application Signals,30,30,30,0,0,4,100.0,36,37,97.3
+applicationcostprofiler,AWS Application Cost Profiler,6,6,6,0,0,1,100.0,,,
+appmesh,AWS App Mesh,38,38,10,28,0,1,26.3,,,
+appmonetization,AWS App Monetization,48,48,19,29,0,0,39.6,,,
+apprunner,AWS App Runner,37,37,32,5,0,1,86.5,,,
+appstream,Amazon AppStream,90,90,86,4,0,11,95.6,54,61,88.5
+appsync,AWS AppSync,74,74,73,1,0,3,98.6,896,951,94.2
+arc-region-switch,ARC - Region switch,22,22,21,1,0,2,95.5,37,39,94.9
+arc-zonal-shift,AWS ARC - Zonal Shift,15,15,14,1,0,3,93.3,35,36,97.2
+artifact,AWS Artifact,17,17,17,0,0,5,100.0,31,34,91.2
+assurance,AWS Assurance,91,90,88,2,1,0,97.8,,,
+athena,Amazon Athena,76,76,75,1,0,9,98.7,518,534,97.0
+auditmanager,AWS Audit Manager,62,62,40,22,0,1,64.5,,,
+autoscaling,Auto Scaling,68,68,67,1,0,15,98.5,562,583,96.4
+autoscaling-plans,AWS Auto Scaling Plans,6,6,6,0,0,1,100.0,16,17,94.1
+b2bi,AWS B2B Data Interchange,30,30,30,0,0,4,100.0,53,56,94.6
+backup,AWS Backup,116,116,86,30,0,19,74.1,194,237,81.9
+backup-external,AWS Backup External,31,31,29,2,0,1,93.5,,,
+backup-gateway,AWS Backup Gateway,25,25,25,0,0,3,100.0,33,33,100.0
+backupsearch,AWS Backup Search,12,12,11,1,0,2,91.7,38,40,95.0
+batch,AWS Batch,48,48,47,1,0,6,97.9,302,323,93.5
+bcm-dashboards,AWS Billing and Cost Management Dashboards,15,15,15,0,0,2,100.0,36,38,94.7
+bcm-data-exports,AWS Billing and Cost Management Data Exports,12,12,12,0,0,2,100.0,43,44,97.7
+bcm-pricing-calculator,AWS Billing and Cost Management Pricing Calculator,37,37,36,1,0,2,97.3,19,21,90.5
+bcm-recommended-actions,AWS Billing and Cost Management Recommended Actions,1,1,1,0,0,1,100.0,53,53,100.0
+bedrock,Amazon Bedrock,133,133,112,21,0,17,84.2,210,248,84.7
+bedrock-agent,Agents for Amazon Bedrock,86,86,85,1,0,5,98.8,141,144,97.9
+bedrock-agent-runtime,Agents for Amazon Bedrock Runtime,35,29,28,1,6,2,96.6,266,275,96.7
+bedrock-agentcore,Amazon Bedrock AgentCore,82,79,73,6,3,2,92.4,223,298,74.8
+bedrock-agentcore-control,Amazon Bedrock AgentCore Control,175,175,167,8,0,16,95.4,188,214,87.9
+bedrock-data-automation,Data Automation for Amazon Bedrock,27,27,27,0,0,3,100.0,61,61,100.0
+bedrock-data-automation-runtime,Runtime for Amazon Bedrock Data Automation,6,6,6,0,0,0,100.0,25,28,89.3
+bedrock-runtime,Amazon Bedrock Runtime,11,8,8,0,3,1,100.0,148,214,69.2
+billing,AWS Billing,34,34,34,0,0,4,100.0,20,20,100.0
+billingconductor,AWSBillingConductor,34,34,33,1,0,0,97.1,25,25,100.0
+braket,Braket,17,17,16,1,0,1,94.1,23,27,85.2
+budgets,AWS Budgets,28,28,28,0,0,0,100.0,42,45,93.3
+ce,AWS Cost Explorer Service,47,47,41,6,0,3,87.2,12,14,85.7
+chatbot,AWS Chatbot,34,34,32,2,0,8,94.1,48,52,92.3
+chime,Amazon Chime,62,62,15,47,0,1,24.2,,,
+chime-sdk-identity,Amazon Chime SDK Identity,30,30,27,3,0,1,90.0,27,28,96.4
+chime-sdk-media-pipelines,Amazon Chime SDK Media Pipelines,31,31,29,2,0,4,93.5,33,35,94.3
+chime-sdk-meetings,Amazon Chime SDK Meetings,16,16,15,1,0,0,93.8,46,46,100.0
+chime-sdk-messaging,Amazon Chime SDK Messaging,51,51,43,8,0,0,84.3,80,83,96.4
+chime-sdk-voice,Amazon Chime SDK Voice,96,96,60,36,0,1,62.5,5,14,35.7
+cleanrooms,AWS Clean Rooms Service,103,103,101,2,0,2,98.1,24,33,72.7
+cleanroomsml,AWS Clean Rooms ML,59,59,54,5,0,2,91.5,16,26,61.5
+cloud9,AWS Cloud9,13,13,12,1,0,1,92.3,,,
+cloudcontrol,AWS Cloud Control API,8,8,8,0,0,1,100.0,183,190,96.3
+clouddirectory,Amazon CloudDirectory,66,66,8,58,0,0,12.1,,,
+cloudextensions,AWS Cloud Extensions,16,16,12,4,0,2,75.0,,,
+cloudformation,AWS CloudFormation,92,92,92,0,0,12,100.0,1814,4994,36.3
+cloudfront,Amazon CloudFront,167,167,161,6,0,23,96.4,839,914,91.8
+cloudfront-keyvaluestore,Amazon CloudFront KeyValueStore,6,0,0,0,6,0,,0,58,0.0
+cloudhsm,Amazon CloudHSM,20,20,16,4,0,1,80.0,,,
+cloudhsmv2,AWS CloudHSM V2,18,18,14,4,0,1,77.8,6,9,66.7
+cloudsearch,Amazon CloudSearch,26,26,26,0,0,2,100.0,,,
+cloudsearchdomain,Amazon CloudSearch Domain,3,3,0,3,0,0,0.0,,,
+cloudtrail,AWS CloudTrail,60,60,60,0,0,8,100.0,205,219,93.6
+cloudtrail-data,AWS CloudTrail Data Service,1,1,0,1,0,0,0.0,26,26,100.0
+cloudwatch,Amazon CloudWatch,59,59,59,0,0,12,100.0,1385,1471,94.2
+cloudwatchomni,CloudWatch Omni,90,90,82,8,0,6,91.1,49,61,80.3
+codeartifact,CodeArtifact,48,48,2,46,0,1,4.2,114,132,86.4
+codebuild,AWS CodeBuild,59,59,57,2,0,9,96.6,217,232,93.5
+codecatalyst,Amazon CodeCatalyst,38,0,0,0,38,0,,,,
+codecommit,AWS CodeCommit,80,80,80,0,0,2,100.0,251,274,91.6
+codeconnections,AWS CodeConnections,27,27,27,0,0,3,100.0,54,57,94.7
+codedeploy,AWS CodeDeploy,47,47,46,1,0,5,97.9,168,171,98.2
+codeguru-reviewer,Amazon CodeGuru Reviewer,14,14,12,2,0,1,85.7,,,
+codeguru-security,Amazon CodeGuru Security,13,13,10,3,0,2,76.9,,,
+codeguruprofiler,Amazon CodeGuru Profiler,23,23,22,1,0,2,95.7,94,98,95.9
+codepipeline,AWS CodePipeline,44,44,43,1,0,3,97.7,264,278,95.0
+codestar-connections,AWS CodeStar connections,27,27,27,0,0,3,100.0,48,60,80.0
+codestar-notifications,AWS CodeStar Notifications,13,13,12,1,0,3,92.3,34,34,100.0
+cognito-identity,Amazon Cognito Identity,23,23,23,0,0,0,100.0,395,410,96.3
+cognito-idp,Amazon Cognito Identity Provider,153,153,153,0,0,0,100.0,1414,1566,90.3
+cognito-sync,Amazon Cognito Sync,17,17,16,1,0,0,94.1,,,
+comprehend,Amazon Comprehend,85,85,76,9,0,7,89.4,97,115,84.3
+comprehendmedical,AWS Comprehend Medical,26,26,26,0,0,5,100.0,36,49,73.5
+compute-optimizer,AWS Compute Optimizer,28,28,28,0,0,1,100.0,37,37,100.0
+compute-optimizer-automation,Compute Optimizer Automation,27,27,27,0,0,1,100.0,22,22,100.0
+config,AWS Config,102,102,97,5,0,21,95.1,221,242,91.3
+connect,Amazon Connect Service,405,405,152,253,0,1,37.5,20,31,64.5
+connect-contact-lens,Amazon Connect Contact Lens,1,1,1,0,0,0,100.0,17,17,100.0
+connectcampaigns,AmazonConnectCampaignService,22,22,21,1,0,1,95.5,68,69,98.6
+connectcampaignsv2,AmazonConnectCampaignServiceV2,37,37,36,1,0,1,97.3,34,34,100.0
+connectcases,Amazon Connect Cases,47,47,43,4,0,1,91.5,32,40,80.0
+connecthealth,Connect Health,23,22,22,0,1,1,100.0,37,48,77.1
+connectparticipant,Amazon Connect Participant Service,11,11,1,10,0,0,9.1,35,36,97.2
+connectscheduling,Amazon Connect Scheduling,6,6,6,0,0,0,100.0,,,
+context,AWS Context,52,51,47,4,1,1,92.2,,,
+continuum,AWS Continuum,52,52,19,33,0,1,36.5,,,
+controlcatalog,AWS Control Catalog,6,6,6,0,0,5,100.0,72,79,91.1
+controltower,AWS Control Tower,28,28,27,1,0,4,96.4,21,23,91.3
+cost-optimization-hub,Cost Optimization Hub,8,8,8,0,0,4,100.0,28,28,100.0
+credentialbroker,AWS IAM CredentialBroker,4,4,4,0,0,0,100.0,,,
+credentialbroker-control,AWS IAM CredentialBroker Control,13,13,12,1,0,0,92.3,,,
+cur,AWS Cost and Usage Report Service,7,7,7,0,0,1,100.0,12,12,100.0
+customer-profiles,Amazon Connect Customer Profiles,124,124,69,55,0,4,55.6,91,100,91.0
+databrew,AWS Glue DataBrew,44,44,35,9,0,2,79.5,22,34,64.7
+dataexchange,AWS Data Exchange,37,37,34,3,0,4,91.9,35,37,94.6
+datapipeline,AWS Data Pipeline,19,19,19,0,0,1,100.0,,,
+datasync,AWS DataSync,53,53,52,1,0,3,98.1,29,38,76.3
+datazone,Amazon DataZone,196,196,194,2,0,1,99.0,55,85,64.7
+dax,Amazon DynamoDB Accelerator (DAX),21,21,21,0,0,5,100.0,27,30,90.0
+deadline,AWSDeadlineCloud,127,127,123,4,0,2,96.9,57,66,86.4
+detective,Amazon Detective,29,29,25,4,0,2,86.2,43,46,93.5
+devicefarm,AWS Device Farm,77,77,66,11,0,1,85.7,8,22,36.4
+devops-agent,AWS DevOps Agent Service,65,64,43,21,1,3,67.2,78,84,92.9
+devops-guru,Amazon DevOps Guru,31,31,31,0,0,10,100.0,,,
+directconnect,AWS Direct Connect,73,73,61,12,0,5,83.6,5,10,50.0
+discovery,AWS Application Discovery Service,28,28,19,9,0,1,67.9,,,
+dlm,Amazon Data Lifecycle Manager,8,8,7,1,0,1,87.5,36,37,97.3
+dms,AWS Database Migration Service,119,119,93,26,0,10,78.2,14,31,45.2
+docdb,Amazon DocumentDB with MongoDB compatibility,56,56,55,1,0,12,98.2,16,29,55.2
+docdb-elastic,Amazon DocumentDB Elastic Clusters,19,19,18,1,0,3,94.7,47,47,100.0
+drs,Elastic Disaster Recovery Service,70,70,66,4,0,7,94.3,31,40,77.5
+ds,AWS Directory Service,80,80,80,0,0,7,100.0,187,204,91.7
+ds-data,AWS Directory Service Data,17,17,17,0,0,0,100.0,22,26,84.6
+dsql,Amazon Aurora DSQL,16,16,15,1,0,2,93.8,49,65,75.4
+dynamodb,Amazon DynamoDB,62,62,62,0,0,9,100.0,3140,3322,94.5
+dynamodbstreams,Amazon DynamoDB Streams,4,4,4,0,0,1,100.0,44,52,84.6
+ebs,Amazon Elastic Block Store,6,6,6,0,0,0,100.0,51,51,100.0
+ec2,Amazon Elastic Compute Cloud,862,862,836,26,0,191,97.0,2172,2725,79.7
+ec2-instance-connect,AWS EC2 Instance Connect,2,2,2,0,0,0,100.0,8,8,100.0
+ecr,Amazon Elastic Container Registry,62,62,62,0,0,9,100.0,447,511,87.5
+ecr-public,Amazon Elastic Container Registry Public,42,42,39,3,0,5,92.9,98,108,90.7
+ecs,Amazon EC2 Container Service,88,88,87,1,0,15,98.9,929,1063,87.4
+efs,Amazon Elastic File System,32,32,31,1,0,5,96.9,47,53,88.7
+eks,Amazon Elastic Kubernetes Service,70,70,69,1,0,5,98.6,374,423,88.4
+eks-auth,Amazon EKS Auth,1,1,1,0,0,0,100.0,26,26,100.0
+elasticache,Amazon ElastiCache,77,77,77,0,0,16,100.0,204,233,87.6
+elasticbeanstalk,AWS Elastic Beanstalk,47,47,47,0,0,10,100.0,164,203,80.8
+elb,Elastic Load Balancing,29,29,27,2,0,2,93.1,22,30,73.3
+elb-proxy,Elastic Load Balancing for Envoy,18,18,18,0,0,1,100.0,,,
+elbv2,Elastic Load Balancing,51,51,51,0,0,5,100.0,715,801,89.3
+elementalinference,AWS Elemental Inference,37,37,36,1,0,4,97.3,36,38,94.7
+emr,Amazon EMR,67,67,67,0,0,9,100.0,307,322,95.3
+emr-containers,Amazon EMR Containers,25,25,24,1,0,5,96.0,27,37,73.0
+emr-serverless,EMR Serverless,22,22,20,2,0,1,90.9,62,68,91.2
+endusermessaging,AWS End User Messaging,27,27,25,2,0,3,92.6,53,62,85.5
+entityresolution,AWS EntityResolution,38,38,35,3,0,4,92.1,30,36,83.3
+es,Amazon Elasticsearch Service,52,52,33,19,0,4,63.5,12,19,63.2
+eventbridgev2,Amazon EventBridgeV2,26,26,26,0,0,3,100.0,65,69,94.2
+events,Amazon EventBridge,57,57,57,0,0,10,100.0,1233,1336,92.3
+evs,Amazon Elastic VMware Service,24,24,24,0,0,3,100.0,30,30,100.0
+firehose,Amazon Kinesis Firehose,12,12,12,0,0,1,100.0,350,366,95.6
+fis,AWS Fault Injection Simulator,26,26,26,0,0,4,100.0,112,115,97.4
+fms,Firewall Management Service,42,42,42,0,0,0,100.0,27,29,93.1
+forecast,Amazon Forecast Service,63,63,52,11,0,2,82.5,,,
+forecastquery,Amazon Forecast Query Service,2,2,2,0,0,0,100.0,,,
+frauddetector,Amazon Fraud Detector,73,73,60,13,0,1,82.2,,,
+freetier,AWS Free Tier,5,5,5,0,0,2,100.0,35,35,100.0
+fsx,Amazon FSx,68,68,61,7,0,9,89.7,11,20,55.0
+gamelift,Amazon GameLift,120,120,107,13,0,8,89.2,51,70,72.9
+gameliftstreams,Amazon GameLift Streams,30,30,27,3,0,4,90.0,67,87,77.0
+geo-maps,Amazon Location Service Maps V2,5,5,5,0,0,1,100.0,18,28,64.3
+geo-places,Amazon Location Service Places V2,7,7,7,0,0,0,100.0,29,30,96.7
+geo-routes,Amazon Location Service Routes V2,5,5,5,0,0,0,100.0,68,79,86.1
+glacier,Amazon Glacier,33,33,10,23,0,1,30.3,,,
+globalaccelerator,AWS Global Accelerator,56,56,52,4,0,1,92.9,14,22,63.6
+glue,AWS Glue,318,318,303,15,0,38,95.3,853,952,89.6
+grafana,Amazon Managed Grafana,25,25,24,1,0,2,96.0,23,24,95.8
+greengrass,AWS Greengrass,92,92,18,74,0,2,19.6,,,
+greengrassv2,AWS IoT Greengrass V2,29,29,29,0,0,9,100.0,81,86,94.2
+groundstation,AWS Ground Station,40,40,39,1,0,5,97.5,30,34,88.2
+guardduty,Amazon GuardDuty,103,103,102,1,0,10,99.0,173,178,97.2
+health,AWS Health APIs and Notifications,27,27,16,11,0,0,59.3,,,
+healthlake,Amazon HealthLake,26,25,25,0,1,2,100.0,45,46,97.8
+iam,AWS Identity and Access Management,210,210,206,4,0,24,98.1,1343,1540,87.2
+iam-toolbox,IAM Toolbox (Preview),2,2,2,0,0,0,100.0,,,
+identitystore,AWS SSO Identity Store,22,22,22,0,0,1,100.0,94,94,100.0
+imagebuilder,EC2 Image Builder,77,77,73,4,0,11,94.8,121,167,72.5
+importexport,AWS Import/Export,6,0,0,0,6,0,,,,
+inspector,Amazon Inspector,37,37,30,7,0,0,81.1,,,
+inspector-scan,Inspector Scan,1,1,1,0,0,0,100.0,30,30,100.0
+inspector2,Inspector2,84,84,68,16,0,10,81.0,23,38,60.5
+interconnect,Interconnect,13,13,13,0,0,2,100.0,24,24,100.0
+internetmonitor,Amazon CloudWatch Internet Monitor,16,16,15,1,0,2,93.8,32,34,94.1
+invoicing,AWS Invoicing,21,21,21,0,0,3,100.0,27,29,93.1
+iot,AWS IoT,272,272,216,56,0,59,79.4,463,558,83.0
+iot-data,AWS IoT Data Plane,11,11,11,0,0,3,100.0,112,118,94.9
+iot-jobs-data,AWS IoT Jobs Data Plane,5,5,5,0,0,2,100.0,49,51,96.1
+iot-managed-integrations,Managed integrations for AWS IoT Device Management,83,83,65,18,0,16,78.3,31,44,70.5
+iotdeviceadvisor,AWS IoT Core Device Advisor,14,14,13,1,0,4,92.9,27,31,87.1
+iotfleetwise,AWS IoT FleetWise,57,57,47,10,0,1,82.5,,,
+iotsecuretunneling,AWS IoT Secure Tunneling,8,8,8,0,0,2,100.0,27,32,84.4
+iotsitewise,AWS IoT SiteWise,149,148,136,12,1,12,91.9,207,211,98.1
+iotthingsgraph,AWS IoT Things Graph,35,35,26,9,0,1,74.3,,,
+iottwinmaker,AWS IoT TwinMaker,40,40,39,1,0,8,97.5,35,38,92.1
+iotwireless,AWS IoT Wireless,112,112,66,46,0,4,58.9,28,35,80.0
+ivs,Amazon Interactive Video Service,46,46,42,4,0,7,91.3,77,100,77.0
+ivs-realtime,Amazon Interactive Video Service RealTime,40,40,39,1,0,8,97.5,84,90,93.3
+ivschat,Amazon Interactive Video Service Chat,17,17,16,1,0,3,94.1,24,35,68.6
+kafka,Managed Streaming for Kafka,73,73,72,1,0,7,98.6,248,290,85.5
+kafkaconnect,Managed Streaming for Kafka Connect,21,21,21,0,0,3,100.0,24,26,92.3
+kendra,AWSKendraFrontendService,66,66,66,0,0,1,100.0,,,
+kendra-ranking,Amazon Kendra Intelligent Ranking,9,9,9,0,0,1,100.0,,,
+keyspaces,Amazon Keyspaces,19,19,19,0,0,1,100.0,25,34,73.5
+keyspacesstreams,Amazon Keyspaces Streams,4,4,4,0,0,1,100.0,24,30,80.0
+kinesis,Amazon Kinesis,57,56,56,0,1,5,100.0,591,647,91.3
+kinesis-video-archived-media,Amazon Kinesis Video Streams Archived Media,6,6,6,0,0,0,100.0,49,50,98.0
+kinesis-video-media,Amazon Kinesis Video Streams Media,1,1,1,0,0,0,100.0,17,17,100.0
+kinesis-video-signaling,Amazon Kinesis Video Signaling Channels,2,2,2,0,0,0,100.0,17,19,89.5
+kinesis-video-webrtc-storage,Amazon Kinesis Video WebRTC Storage,2,2,2,0,0,0,100.0,22,22,100.0
+kinesisanalytics,Amazon Kinesis Analytics,20,20,19,1,0,1,95.0,,,
+kinesisanalyticsv2,Amazon Kinesis Analytics,41,41,41,0,0,2,100.0,42,45,93.3
+kinesisvideo,Amazon Kinesis Video Streams,32,32,32,0,0,2,100.0,42,42,100.0
+kms,AWS Key Management Service,56,56,56,0,0,4,100.0,659,698,94.4
+lakeformation,AWS Lake Formation,72,72,58,14,0,4,80.6,35,48,72.9
+lambda,AWS Lambda,91,90,89,1,1,9,98.9,3478,4078,85.3
+lambda-core,AWS Lambda Core,22,22,22,0,0,2,100.0,38,42,90.5
+lambda-microvms,Lambda MicroVMs,24,24,23,1,0,3,95.8,54,57,94.7
+lambda-web,Lambda Web,20,20,19,1,0,3,95.0,24,24,100.0
+launch-wizard,AWS Launch Wizard,15,15,14,1,0,2,93.3,25,28,89.3
+lex-models,Amazon Lex Model Building Service,42,41,33,8,1,2,80.5,,,
+lex-runtime,Amazon Lex Runtime Service,5,4,3,1,1,1,75.0,,,
+lexv2-models,Amazon Lex Model Building V2,107,107,96,11,0,6,89.7,100,127,78.7
+lexv2-runtime,Amazon Lex Runtime V2,6,5,5,0,1,0,100.0,74,95,77.9
+license-manager,AWS License Manager,62,62,48,14,0,1,77.4,7,9,77.8
+license-manager-linux-subscriptions,AWS License Manager Linux Subscriptions,11,11,11,0,0,4,100.0,27,27,100.0
+license-manager-user-subscriptions,AWS License Manager User Subscriptions,17,17,16,1,0,3,94.1,26,27,96.3
+lightsail,Amazon Lightsail,167,167,167,0,0,37,100.0,71,79,89.9
+location,Amazon Location Service,64,64,52,12,0,3,81.2,97,108,89.8
+logs,Amazon CloudWatch Logs,118,116,116,0,2,20,100.0,1566,1788,87.6
+lookoutequipment,Amazon Lookout for Equipment,49,49,44,5,0,1,89.8,,,
+m2,AWSMainframeModernization,37,37,13,24,0,3,35.1,,,
+machinelearning,Amazon Machine Learning,28,28,25,3,0,1,89.3,,,
+macie2,Amazon Macie 2,81,81,44,37,0,12,54.3,21,24,87.5
+mailmanager,MailManager,60,60,57,3,0,5,95.0,15,22,68.2
+managedblockchain,Amazon Managed Blockchain,27,27,26,1,0,3,96.3,,,
+managedblockchain-query,Amazon Managed Blockchain Query,9,9,9,0,0,1,100.0,,,
+marketplace-agreement,AWS Marketplace Agreement Service,36,36,36,0,0,3,100.0,27,29,93.1
+marketplace-catalog,AWS Marketplace Catalog Service,16,16,11,5,0,0,68.8,41,43,95.3
+marketplace-deployment,AWS Marketplace Deployment Service,8,8,7,1,0,0,87.5,6,7,85.7
+marketplace-discovery,AWS Marketplace Discovery,10,10,10,0,0,3,100.0,80,86,93.0
+marketplace-entitlement,AWS Marketplace Entitlement Service,1,1,1,0,0,0,100.0,1,1,100.0
+marketplace-reporting,AWS Marketplace Reporting Service,8,8,8,0,0,1,100.0,17,17,100.0
+marketplacecommerceanalytics,AWS Marketplace Commerce Analytics,2,2,2,0,0,0,100.0,,,
+mediaconnect,AWS MediaConnect,96,96,95,1,0,12,99.0,29,36,80.6
+mediaconvert,AWS Elemental MediaConvert,34,34,34,0,0,12,100.0,53,57,93.0
+medialive,AWS Elemental MediaLive,123,123,121,2,0,25,98.4,68,90,75.6
+mediapackage,AWS Elemental MediaPackage,19,19,18,1,0,3,94.7,65,67,97.0
+mediapackage-vod,AWS Elemental MediaPackage VOD,17,17,16,1,0,3,94.1,29,33,87.9
+mediapackagev2,AWS Elemental MediaPackage v2,30,30,29,1,0,6,96.7,77,80,96.2
+mediastore,AWS Elemental MediaStore,21,21,21,0,0,1,100.0,,,
+mediastore-data,AWS Elemental MediaStore Data Plane,5,5,5,0,0,3,100.0,,,
+mediatailor,AWS MediaTailor,48,48,14,34,0,4,29.2,10,18,55.6
+medical-imaging,AWS Health Imaging,18,18,17,1,0,2,94.4,45,48,93.8
+memorydb,Amazon MemoryDB,45,45,40,5,0,8,88.9,33,43,76.7
+meteringmarketplace,AWSMarketplace Metering,4,4,4,0,0,0,100.0,18,18,100.0
+mgh,AWS Migration Hub,21,21,19,2,0,1,90.5,,,
+mgn,Application Migration Service,106,106,99,7,0,11,93.4,25,39,64.1
+migration-hub-refactor-spaces,AWS Migration Hub Refactor Spaces,24,24,21,3,0,1,87.5,,,
+migrationhub-config,AWS Migration Hub Config,4,4,4,0,0,2,100.0,,,
+migrationhuborchestrator,AWS Migration Hub Orchestrator,31,31,11,20,0,1,35.5,,,
+migrationhubstrategy,Migration Hub Strategy Recommendations,22,22,22,0,0,8,100.0,,,
+mpa,AWS Multi-party Approval,22,22,22,0,0,3,100.0,31,31,100.0
+mq,AmazonMQ,25,25,21,4,0,4,84.0,35,42,83.3
+mturk,Amazon Mechanical Turk,39,39,35,4,0,2,89.7,,,
+mwaa,AmazonMWAA,12,12,11,1,0,1,91.7,34,35,97.1
+mwaa-serverless,AmazonMWAAServerless,16,16,16,0,0,2,100.0,28,32,87.5
+neptune,Amazon Neptune,71,71,70,1,0,13,98.6,25,40,62.5
+neptune-graph,Amazon Neptune Graph,34,34,33,1,0,4,97.1,48,50,96.0
+neptunedata,Amazon NeptuneData,48,48,33,15,0,7,68.8,25,34,73.5
+network-firewall,AWS Network Firewall,72,72,58,14,0,5,80.6,48,60,80.0
+network-security-manager,AWS Network Security Manager Customer API,48,48,29,19,0,8,60.4,14,19,73.7
+networkflowmonitor,Network Flow Monitor,35,35,33,2,0,4,94.3,50,51,98.0
+networkmanager,AWS Network Manager,132,132,129,3,0,10,97.7,34,38,89.5
+networkmonitor,Amazon CloudWatch Network Monitor,12,12,11,1,0,1,91.7,44,46,95.7
+notifications,AWS User Notifications,40,40,33,7,0,7,82.5,26,28,92.9
+notificationscontacts,AWS User Notifications Contacts,9,9,8,1,0,1,88.9,28,28,100.0
+nova-act,Nova Act Service,16,16,15,1,0,1,93.8,27,30,90.0
+oam,CloudWatch Observability Access Manager,15,15,14,1,0,2,93.3,26,28,92.9
+observabilityadmin,CloudWatch Observability Admin Service,58,58,56,2,0,16,96.6,21,27,77.8
+odb,odb,88,88,72,16,0,1,81.8,,,
+omics,Amazon Omics,107,107,86,21,0,7,80.4,52,73,71.2
+opensearch,Amazon OpenSearch Service,103,103,103,0,0,15,100.0,436,467,93.4
+opensearchmemory,Amazon OpenSearch Memory,20,20,19,1,0,0,95.0,,,
+opensearchserverless,OpenSearch Service Serverless,54,54,54,0,0,6,100.0,138,145,95.2
+organizations,AWS Organizations,63,63,54,9,0,3,85.7,,,
+osis,Amazon OpenSearch Ingestion,22,22,17,5,0,3,77.3,28,32,87.5
+outposts,AWS Outposts,45,45,44,1,0,7,97.8,39,44,88.6
+partnercentral-account,Partner Central Account API,34,34,33,1,0,0,97.1,11,41,26.8
+partnercentral-analytics,Partner Central Analytics API,7,7,7,0,0,0,100.0,,,
+partnercentral-benefits,Partner Central Benefits API,17,17,17,0,0,0,100.0,22,22,100.0
+partnercentral-channel,Partner Central Channel API,21,21,21,0,0,0,100.0,0,21,0.0
+partnercentral-marketing,Partner Central Marketing API,23,23,23,0,0,0,100.0,,,
+partnercentral-revenue-measurement,Partner Central Revenue Measurement API,19,19,19,0,0,0,100.0,0,4,0.0
+partnercentral-selling,Partner Central Selling API,63,63,63,0,0,0,100.0,6,15,40.0
+payment-cryptography,Payment Cryptography Control Plane,32,32,32,0,0,3,100.0,32,34,94.1
+payment-cryptography-data,Payment Cryptography Data Plane,15,15,15,0,0,0,100.0,53,54,98.1
+payments,AWS Payments,6,6,6,0,0,1,100.0,,,
+pca-connector-ad,PcaConnectorAd,25,25,22,3,0,2,88.0,23,24,95.8
+pca-connector-scep,Private CA Connector for SCEP,12,12,10,2,0,1,83.3,24,24,100.0
+pcs,AWS Parallel Computing Service,19,19,19,0,0,1,100.0,17,19,89.5
+personalize,Amazon Personalize,71,71,57,14,0,4,80.3,9,15,60.0
+personalize-events,Amazon Personalize Events,5,5,5,0,0,0,100.0,30,30,100.0
+personalize-runtime,Amazon Personalize Runtime,3,3,3,0,0,0,100.0,25,25,100.0
+pi,AWS Performance Insights,14,14,14,0,0,0,100.0,33,40,82.5
+pinpoint,Amazon Pinpoint,122,122,16,106,0,1,13.1,18,25,72.0
+pinpoint-email,Amazon Pinpoint Email Service,42,42,11,31,0,1,26.2,,,
+pinpoint-sms-voice,Amazon Pinpoint SMS and Voice Service,8,8,8,0,0,1,100.0,20,20,100.0
+pinpoint-sms-voice-v2,Amazon Pinpoint SMS Voice V2,110,110,95,15,0,9,86.4,19,25,76.0
+pipes,Amazon EventBridge Pipes,10,10,9,1,0,1,90.0,199,208,95.7
+polly,Amazon Polly,16,15,14,1,1,3,93.3,72,83,86.7
+pricing,AWS Price List Service,5,5,5,0,0,1,100.0,52,55,94.5
+pricing-plan-manager,PricingPlanManager,9,9,3,6,0,1,33.3,20,20,100.0
+proton,AWS Proton,87,87,77,10,0,1,88.5,,,
+qapps,QApps,35,35,2,33,0,0,5.7,,,
+qbusiness,QBusiness,83,82,77,5,1,1,93.9,,,
+qconnect,Amazon Q Connect,96,96,95,1,0,2,99.0,71,84,84.5
+quicksight,Amazon QuickSight,327,327,320,7,0,0,97.9,29,38,76.3
+ram,AWS Resource Access Manager,36,36,30,6,0,5,83.3,24,29,82.8
+rbin,Amazon Recycle Bin,10,10,9,1,0,0,90.0,29,29,100.0
+rds,Amazon Relational Database Service,193,193,183,10,0,33,94.8,757,864,87.6
+rds-data,AWS RDS DataService,6,6,6,0,0,0,100.0,97,109,89.0
+redshift,Amazon Redshift,146,146,146,0,0,35,100.0,283,316,89.6
+redshift-data,Redshift Data API Service,12,12,12,0,0,2,100.0,104,116,89.7
+redshift-serverless,Redshift Serverless,70,70,58,12,0,4,82.9,25,32,78.1
+rekognition,Amazon Rekognition,75,75,72,3,0,2,96.0,81,101,80.2
+repostspace,AWS re:Post Private,19,19,12,7,0,1,63.2,,,
+resiliencehub,AWS Resilience Hub,63,63,58,5,0,4,92.1,16,24,66.7
+resiliencehubv2,AWS Resilience Hub V2,73,73,48,25,0,4,65.8,51,57,89.5
+resource-explorer-2,AWS Resource Explorer,32,32,24,8,0,9,75.0,32,34,94.1
+resource-groups,AWS Resource Groups,23,23,23,0,0,4,100.0,37,38,97.4
+resourcegroupstaggingapi,AWS Resource Groups Tagging API,9,9,6,3,0,2,66.7,77,82,93.9
+rolesanywhere,IAM Roles Anywhere,30,30,28,2,0,3,93.3,35,38,92.1
+route53,Amazon Route 53,83,83,79,4,0,15,95.2,255,272,93.8
+route53-recovery-cluster,Route53 Recovery Cluster,4,4,4,0,0,1,100.0,18,18,100.0
+route53-recovery-control-config,AWS Route53 Recovery Control Config,25,25,24,1,0,2,96.0,26,26,100.0
+route53-recovery-readiness,AWS Route53 Recovery Readiness,32,32,31,1,0,7,96.9,,,
+route53domains,Amazon Route 53 Domains,36,36,34,2,0,3,94.4,12,18,66.7
+route53globalresolver,Amazon Route 53 Global Resolver,53,53,31,22,0,4,58.5,6,13,46.2
+route53profiles,Route 53 Profiles,17,17,16,1,0,2,94.1,24,24,100.0
+route53resolver,Amazon Route 53 Resolver,73,73,72,1,0,12,98.6,166,173,96.0
+rtbfabric,RTBFabric,43,43,41,2,0,3,95.3,8,11,72.7
+rum,CloudWatch RUM,20,20,20,0,0,1,100.0,129,132,97.7
+s3,Amazon Simple Storage Service,119,118,115,3,1,9,97.5,3393,3808,89.1
+s3control,AWS S3 Control,97,5,4,1,92,0,80.0,24,93,25.8
+s3files,Amazon S3 Files,22,22,20,2,0,2,90.9,28,32,87.5
+s3outposts,Amazon S3 on Outposts,5,5,3,2,0,2,60.0,18,22,81.8
+s3tables,Amazon S3 Tables,64,64,50,14,0,5,78.1,218,221,98.6
+s3vectors,Amazon S3 Vectors,22,22,21,1,0,1,95.5,218,228,95.6
+sagemaker,Amazon SageMaker Service,453,453,403,50,0,28,89.0,537,625,85.9
+sagemaker-a2i-runtime,Amazon Augmented AI Runtime,5,5,4,1,0,0,80.0,,,
+sagemaker-edge,Amazon Sagemaker Edge Manager,3,3,3,0,0,0,100.0,,,
+sagemaker-featurestore-runtime,Amazon SageMaker Feature Store Runtime,7,7,7,0,0,0,100.0,60,60,100.0
+sagemaker-gateway-runtime,Amazon SageMaker Gateway Runtime,2,1,1,0,1,0,100.0,,,
+sagemaker-geospatial,Amazon SageMaker geospatial capabilities,19,19,15,4,0,1,78.9,,,
+sagemaker-inference-router-runtime,Amazon SageMaker Inference Router Runtime,2,2,2,0,0,0,100.0,,,
+sagemaker-metrics,Amazon SageMaker Metrics Service,2,2,2,0,0,0,100.0,22,24,91.7
+sagemaker-runtime,Amazon SageMaker Runtime,3,2,2,0,1,0,100.0,36,41,87.8
+sagemakerjobruntime,Sagemaker Job Runtime Service,4,4,0,4,0,0,0.0,23,23,100.0
+sagemakertrainingsessionruntime,SageMaker Training Session Runtime,6,6,6,0,0,0,100.0,25,26,96.2
+savingsplans,AWS Savings Plans,10,10,10,0,0,3,100.0,26,27,96.3
+scheduler,Amazon EventBridge Scheduler,12,12,12,0,0,5,100.0,335,350,95.7
+schemas,Schemas,31,31,30,1,0,4,96.8,36,43,83.7
+sdb,Amazon SimpleDB,10,10,7,3,0,1,70.0,,,
+secretsmanager,AWS Secrets Manager,26,26,26,0,0,2,100.0,566,593,95.4
+security-ir,Security Incident Response,25,25,23,2,0,1,92.0,1,2,50.0
+securityagent,AWS Security Agent,97,97,91,6,0,4,93.8,36,49,73.5
+securityhub,AWS SecurityHub,126,126,76,50,0,11,60.3,25,32,78.1
+securitylake,Amazon Security Lake,31,31,27,4,0,1,87.1,3,5,60.0
+serverlessrepo,AWSServerlessApplicationRepository,14,14,12,2,0,1,85.7,20,24,83.3
+service-quotas,Service Quotas,26,26,26,0,0,4,100.0,114,289,39.4
+servicecatalog,AWS Service Catalog,90,90,83,7,0,8,92.2,26,41,63.4
+servicecatalog-appregistry,AWS Service Catalog App Registry,24,24,12,12,0,1,50.0,,,
+servicediscovery,AWS Cloud Map,30,30,30,0,0,3,100.0,124,130,95.4
+ses,Amazon Simple Email Service,71,71,71,0,0,13,100.0,174,186,93.5
+sesv2,Amazon Simple Email Service,117,117,105,12,0,18,89.7,298,335,89.0
+shield,AWS Shield,36,36,33,3,0,11,91.7,18,25,72.0
+signer,AWS Signer,19,19,19,0,0,3,100.0,49,54,90.7
+signer-data,AWS Signer Data Plane,1,1,1,0,0,0,100.0,6,6,100.0
+signin,AWS Sign-In Service,16,6,6,0,10,0,100.0,12,23,52.2
+simpledbv2,Amazon SimpleDB v2,3,3,3,0,0,1,100.0,19,19,100.0
+sms-voice,Amazon Pinpoint SMS and Voice Service,8,8,8,0,0,1,100.0,20,20,100.0
+snow-device-management,AWS Snow Device Management,13,13,11,2,0,0,84.6,,,
+snowball,Amazon Import/Export Snowball,27,27,27,0,0,7,100.0,,,
+sns,Amazon Simple Notification Service,42,42,42,0,0,8,100.0,772,821,94.0
+socialmessaging,AWS End User Messaging Social,38,38,22,16,0,1,57.9,31,40,77.5
+sqs,Amazon Simple Queue Service,23,23,23,0,0,1,100.0,1811,1977,91.6
+ssm,Amazon Simple Systems Manager (SSM),154,154,154,0,0,29,100.0,1040,1188,87.5
+ssm-contacts,AWS Systems Manager Incident Manager Contacts,39,39,39,0,0,2,100.0,,,
+ssm-guiconnect,AWS SSM-GUIConnect,3,3,3,0,0,1,100.0,19,19,100.0
+ssm-incidents,AWS Systems Manager Incident Manager,31,31,22,9,0,2,71.0,,,
+ssm-quicksetup,AWS Systems Manager QuickSetup,14,14,14,0,0,5,100.0,28,29,96.6
+ssm-sap,AWS Systems Manager for SAP,27,27,26,1,0,4,96.3,31,31,100.0
+sso,AWS Single Sign-On,4,4,4,0,0,0,100.0,22,23,95.7
+sso-admin,AWS Single Sign-On Admin,79,79,79,0,0,3,100.0,38,40,95.0
+sso-oidc,AWS SSO OIDC,4,4,4,0,0,0,100.0,31,32,96.9
+stepfunctions,AWS Step Functions,37,37,37,0,0,2,100.0,1400,1508,92.8
+storagegateway,AWS Storage Gateway,96,96,90,6,0,3,93.8,1,6,16.7
+sts,AWS Security Token Service,15,15,15,0,0,2,100.0,293,332,88.3
+supplychain,AWS Supply Chain,30,30,29,1,0,2,96.7,35,35,100.0
+support,AWS Support,20,20,20,0,0,0,100.0,,,
+support-app,AWS Support App,10,10,10,0,0,3,100.0,28,28,100.0
+supportauthz,SupportAuthZ,11,11,7,4,0,1,63.6,0,2,0.0
+sustainability,AWS Sustainability,4,4,4,0,0,0,100.0,0,46,0.0
+swf,Amazon Simple Workflow Service,39,39,39,0,0,0,100.0,176,180,97.8
+synthetics,Synthetics,22,22,20,2,0,3,90.9,30,36,83.3
+taxsettings,Tax Settings,16,16,16,0,0,5,100.0,23,24,95.8
+textract,Amazon Textract,38,38,38,0,0,4,100.0,42,55,76.4
+timestream-influxdb,Timestream InfluxDB,24,24,24,0,0,4,100.0,23,26,88.5
+timestream-query,Amazon Timestream Query,15,15,15,0,0,0,100.0,,,
+timestream-write,Amazon Timestream Write,19,19,19,0,0,0,100.0,,,
+transcribe,Amazon Transcribe Service,45,45,45,0,0,9,100.0,36,44,81.8
+transfer,AWS Transfer Family,71,71,71,0,0,8,100.0,184,228,80.7
+translate,Amazon Translate,19,19,17,2,0,2,89.5,25,38,65.8
+trustedadvisor,TrustedAdvisor Public API,12,12,12,0,0,0,100.0,22,22,100.0
+uxc,AWS User Experience Customization,3,3,3,0,0,3,100.0,28,28,100.0
+verifiedpermissions,Amazon Verified Permissions,34,34,34,0,0,2,100.0,50,50,100.0
+voice-id,Amazon Voice ID,29,29,29,0,0,1,100.0,,,
+vpc-lattice,Amazon VPC Lattice,73,73,67,6,0,5,91.8,22,29,75.9
+waf,AWS WAF,77,77,63,14,0,2,81.8,,,
+waf-regional,AWS WAF Regional,81,81,72,9,0,6,88.9,,,
+wafv2,AWS WAFV2,64,64,64,0,0,0,100.0,275,291,94.5
+wellarchitected,AWS Well-Architected Tool,112,112,106,6,0,11,94.6,26,28,92.9
+wickr,AWS Wickr Admin API,52,52,51,1,0,1,98.1,12,13,92.3
+wisdom,Amazon Connect Wisdom Service,41,41,40,1,0,2,97.6,76,87,87.4
+workdocs,Amazon WorkDocs,44,44,8,36,0,0,18.2,,,
+workmail,Amazon WorkMail,92,92,91,1,0,0,98.9,,,
+workmailmessageflow,Amazon WorkMail Message Flow,2,2,2,0,0,0,100.0,,,
+workspaces,Amazon WorkSpaces,128,128,111,17,0,6,86.7,14,23,60.9
+workspaces-instances,Amazon Workspaces Instances,14,14,14,0,0,3,100.0,32,34,94.1
+workspaces-thin-client,Amazon WorkSpaces Thin Client,16,16,13,3,0,1,81.2,,,
+workspaces-web,Amazon WorkSpaces Web,75,75,61,14,0,2,81.3,,,
+xray,AWS X-Ray,38,38,37,1,0,6,97.4,193,211,91.5

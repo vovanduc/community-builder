@@ -24,5 +24,6 @@ Trung tâm gom **mọi bằng chứng cộng đồng** để khi nộp danh hi�
 - `demos/` — link/ảnh chụp repo demo & sản phẩm
 - `open-source/` — PR, issue, repo đóng góp
 - `community/` — Q&A, mentoring, tổ chức sự kiện
+- `aws-emulator/` — chạy thử AWS Emulator: báo cáo, số liệu từng dịch vụ, script chạy lại
 
 > Mẹo: mỗi mục lưu 1 file `.md` ngắn (ngày, link, tác động) hoặc ảnh chụp. Đừng để bằng chứng nằm rải rác ngoài repo.

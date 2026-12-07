@@ -3,7 +3,9 @@
 **Last Updated:** 2026-12-07
 
 ## Current Objective
-**F004 (in-progress). Bài #2 có draft EN + VI (2026-12-07), `status: draft`, chưa publish.** X vẫn là kênh xuất bản chính từ 2026-10-24 ([ADR 0005](knowledge/decisions/0005-x-first-distribution.md)). Bài #1 đã có trên DEV.to, Viblo và X (Article ghim https://x.com/leebin89/article/2113839004202520780). Còn mở trên X: Post B video dọc (26/10), Thread C (28/10). Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.
+**F004 (in-progress). Ưu tiên số 1 tới đợt nộp AWS Community Builders (dự kiến mở đầu tháng 1/2027): viết thật nhiều bài thực hành dịch vụ AWS trong tháng 12.** Anh Đức chốt ngày 2026-12-07: bài nào có các thao tác chạy đúng trên AWS Emulator thì làm trên emulator, còn lại mới lên AWS thật. Slogan mới là "đưa sản phẩm lên cloud và kết hợp AI", vẫn nộp hạng mục AI Engineering ([ADR 0002](knowledge/decisions/0002-single-technical-spine.md)). Emulator đã được chạy thử toàn bộ ([báo cáo](evidence/aws-emulator/2026-12-07-chay-thu-toan-bo.md)). Cách host lab đang chờ anh duyệt ([nghiên cứu](docs/specs/2026-12-07-aws-emulator-lab-hosting-research.md)).
+
+Bài #2 (Cloudflare Workers lab) có draft EN + VI (2026-12-07), `status: draft`, chưa publish. X vẫn là kênh xuất bản chính từ 2026-10-24 ([ADR 0005](knowledge/decisions/0005-x-first-distribution.md)). Bài #1 đã có trên DEV.to, Viblo và X (Article ghim https://x.com/leebin89/article/2113839004202520780). Còn mở trên X: Post B video dọc (26/10), Thread C (28/10).
 
 **Đầu phiên tới (agent bất kỳ: Claude Code, Grok Bot, omp):** đọc [knowledge/runbooks/x-publish.md](knowledge/runbooks/x-publish.md) trước khi đăng X; lịch + nội dung từng post ở `content/x/2026-10-24-stage-drop-part-1/posts.md`. User đã có gói The X Subscription – Premium (22/10); không dùng X API (tính phí riêng). Grok Bot: user sẽ hỏi lại khi chuyển sang app; tin nhắn dán sẵn ở [grok-bot-handoff](knowledge/runbooks/grok-bot-handoff.md).
 
@@ -20,7 +22,11 @@
 - Demo v4 + tri thức + hợp đồng build: đã chuyển sang repo [`bang-phan-ti-hon`](https://github.com/vovanduc/bang-phan-ti-hon) (2026-10-13).
 
 ## Recommended Next Step
-Duyệt draft bài #2 rồi đăng theo `docs/plans/publish-checklist.md`: [EN](content/drafts/2026-12-07-stage-drop-bai-2-en.md) → DEV.to (nháp → preview → publish) → [VI](content/drafts/2026-12-07-stage-drop-bai-2-vi.md) Viblo với sơ đồ PNG trong `content/drafts/assets/`. **Không auto-publish.** Điền `source_en` của bản VI sau khi có URL DEV.to.
+1. **Anh duyệt hướng host lab**, mục «Cần anh quyết» trong [docs/specs/2026-12-07-aws-emulator-lab-hosting-research.md](docs/specs/2026-12-07-aws-emulator-lab-hosting-research.md). Đề xuất: mỗi bài lab kèm devcontainer và nút "Open in GitHub Codespaces". Không dựng emulator dùng chung trên VM public, vì tài liệu AWS cấm mở cổng ra internet và code Lambda chạy với quyền của máy chủ.
+2. Sau khi duyệt: chạy thử một lab mẫu trên Codespaces thật (kiến trúc CPU, thời gian khởi tạo, RAM), rồi lên plan danh sách bài AWS tháng 12 ở `docs/plans/`.
+3. Song song: duyệt draft bài #2 rồi đăng theo `docs/plans/publish-checklist.md`: [EN](content/drafts/2026-12-07-stage-drop-bai-2-en.md) lên DEV.to (nháp, preview, publish), rồi [VI](content/drafts/2026-12-07-stage-drop-bai-2-vi.md) lên Viblo với sơ đồ PNG trong `content/drafts/assets/`. **Không auto-publish.** Điền `source_en` của bản VI sau khi có URL DEV.to.
+
+**Emulator trên máy này:** Kiri machine `awsemu` (Fedora 42) đã cài emulator v1.0.1111, AWS CLI, boto3 và Caddy. Mở bằng `kiri machine shell awsemu`. Emulator nằm trong RAM, nên khởi động lại máy là mất tài nguyên; chạy lại bằng `nohup aws-emulator --telemetry off &`. Xóa bằng `kiri machine delete awsemu` khi không cần (ổ đĩa Mac còn khoảng 28 GB trống).
 
 **Theo dõi số liệu bài (user yêu cầu 2026-10-06), mỗi tuần:** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → nối dòng vào `evidence/blog/devto-stats.csv`, rồi `python3 checks/devto_stats_sync.py --write` để README và evidence khớp CSV. Key nằm trong Keychain service `devto` (đã cất 2026-10-06, đã gọi API thử thành công), không bao giờ ghi vào repo.
 
@@ -30,6 +36,9 @@ Optional CI: add GitHub Actions secrets on `vovanduc/stage-drop`, then future `g
 - `docs/plans/2026-09-30-bai-2-lab-workers.md` — plan/knowledge bài #2
 - `content/drafts/2026-12-07-stage-drop-bai-2-en.md` — F004 bài #2 EN draft (DEV.to)
 - `content/drafts/2026-12-07-stage-drop-bai-2-vi.md` — F004 bài #2 VI draft (Viblo)
+- `evidence/aws-emulator/2026-12-07-chay-thu-toan-bo.md` — báo cáo chạy thử AWS Emulator; số liệu và script trong `evidence/aws-emulator/2026-12-07/`
+- `docs/specs/2026-12-07-aws-emulator-lab-hosting-research.md` — nghiên cứu host lab, chờ duyệt
+- `knowledge/domain/aws-emulator.md` — tri thức lâu bền về emulator
 - `docs/plans/2026-09-23-bai-1-stage-drop.md` — bài #1 decisions
 - `content/drafts/2026-09-23-stage-drop-bai-1-en.md` — F004 bài #1 EN draft
 - `feature_list.json` — F004 in-progress
@@ -44,7 +53,7 @@ Optional CI: add GitHub Actions secrets on `vovanduc/stage-drop`, then future `g
 - Game Bảng phấn tí hon: đã chuyển sang repo [`bang-phan-ti-hon`](https://github.com/vovanduc/bang-phan-ti-hon) (2026-10-13) — mọi việc về game làm ở repo đó.
 
 ## Blockers / cần user
-- **Public release (2026-12-05):** HEAD đã được redact trong PR chuẩn bị mở public. Visibility **chưa** đổi. Git history vẫn còn email cá nhân (blob cũ và author email trên 66 commit) — không rewrite, không force-push. Trước khi bật public: merge PR này, rồi đọc PR đang mở #1 #4 #6 #7 #8 #9 (draft/snapshot chưa merge vẫn lộ bản cũ). Không có credential sống cần rotate từ lần scan 2026-12-05.
+- **Public release:** repo đã **PUBLIC** (kiểm bằng `gh repo view` ngày 2026-12-07). Ngày 2026-12-07 chỉ còn PR #8 mở: *"feat(f012): Community Guide"*, do Cursor agent tạo. PR này thêm F012 vào `feature_list.json`, nên cần anh xem trước khi merge. Git history vẫn còn email cá nhân (blob cũ và author email trên 66 commit); không rewrite, không force-push.
 - Optional: GitHub secrets for auto-deploy CI (không bắt buộc nếu deploy tay bằng Wrangler).
 - Publish DEV.to (no agent credentials); agent không tự publish.
 - Demo v4 (nay thuộc repo bang-phan-ti-hon): nghe thử âm thanh (agent chỉ đo tín hiệu headless, chưa nghe bằng tai; `chirp`/`clover` đỉnh 0,049 — có thể khó nghe, suy luận).
@@ -58,7 +67,7 @@ Ghi 2026-10-31. Cả hai **chờ phản hồi** — chưa có chấp thuận, kh
 **F004** vẫn là feature in-progress duy nhất. **F011** vẫn `not-started` (chỉ gắn bằng chứng vào evidence của feature đó).
 
 ## Ngữ cảnh cần nhớ
-- Xương sống: "đưa sản phẩm AI lên production trên cloud — build cloud-native, vận hành đáng tin cậy" (AWS-first).
+- Xương sống: "đưa sản phẩm lên cloud và kết hợp AI — build cloud-native, vận hành đáng tin cậy" (AWS-first), đổi ngày 2026-12-07.
 - 3 lớp: blog→repo→talk; hub rồi spoke (rel=canonical).
 - Clone: **stage-drop**; hub tạm: **DEV.to**.
 - Pages skin: **Custom polish** only; không restyle `docs/index.html` / `styles.css`.

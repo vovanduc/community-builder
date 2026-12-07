@@ -32,7 +32,7 @@ Ghi nhận người giúp đỡ cộng đồng trên **forum community.cloudflar
 ## Developer Champs
 Nhánh cho dev: đóng góp **Workers ecosystem** — tutorial, code sample, giúp người khác trong Workers community/Discord.
 
-# Độ khớp xương sống ("đưa sản phẩm AI lên production trên cloud")
+# Độ khớp xương sống ("đưa sản phẩm lên cloud và kết hợp AI")
 **Khớp mạnh — ứng viên #2 sau AWS.** Cloudflare có stack agent riêng: **Agents SDK, Workers AI, AI Gateway, Durable Objects, Vectorize** — cùng đề tài bài viết "đưa agent lên production" chỉ đổi runtime. Một bài AWS có thể có bài chị em phiên bản Cloudflare Workers → 1 công nghiên cứu, 2 nguồn bằng chứng cho 2 chương trình.
 
 # Chiến thuật

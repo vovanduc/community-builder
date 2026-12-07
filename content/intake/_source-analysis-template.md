@@ -5,7 +5,7 @@ source_url: <url>
 source_author: <tác giả/kênh>
 source_type: blog | youtube | talk | docs | paper
 date_analyzed: YYYY-MM-DD
-spine_fit: 0-5          # độ hợp với "đưa sản phẩm AI lên production trên cloud"
+spine_fit: 0-5          # độ hợp với "đưa sản phẩm lên cloud và kết hợp AI"
 verdict: learn-rebuild | remix | reference | skip
 tags: []
 ---

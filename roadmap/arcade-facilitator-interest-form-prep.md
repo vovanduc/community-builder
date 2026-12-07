@@ -15,7 +15,7 @@ Facilitator = người dẫn dắt một nhóm học viên Arcade (Google chọn
 
 **Câu "right person":**
 - Lead product AI; lộ trình dev → devops → infra → vừa dạy cloud vừa dạy vận hành production (đúng nội dung labs Arcade).
-- Đang xây content series "đưa sản phẩm AI lên production" cho dev Việt Nam → có audience + động lực duy trì nhóm học đều đặn.
+- Đang xây content series "đưa sản phẩm lên cloud và kết hợp AI" cho dev Việt Nam → có audience + động lực duy trì nhóm học đều đặn.
 - Kinh nghiệm mentor/quản lý team kỹ thuật (điền con số cụ thể: số người, kết quả).
 
 **Câu "led technical programs":**

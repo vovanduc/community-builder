@@ -1,8 +1,8 @@
 # Community Builder Journey
 
-A working system for helping developers in Vietnam take AI products to production on the cloud — build cloud-native, operate them reliably — not stop at a demo.
+A working system for helping developers in Vietnam take their products to the cloud and build AI into them — build cloud-native, operate them reliably — not stop at a demo.
 
-**One line:** *The person who helps Vietnamese developers ship AI products to production, not just demos.*
+**One line:** *The person who helps Vietnamese developers take products to the cloud and build AI into them, not just demos.*
 
 Badges (AWS Community Builders and others) are a consequence of that work, not the goal. The spine is AWS-first, then the same evidence is reused for Google, Microsoft, Cloudflare, and related programs. Author: Duc Vo (Vo Van Duc), Ho Chi Minh City, DCNET. Public handles used in this repo: GitHub [`vovanduc`](https://github.com/vovanduc), X [`@leebin89`](https://x.com/leebin89).
 
@@ -127,9 +127,9 @@ community-builder/
 
 # Hành trình Community Builder
 
-Hệ thống để giúp dev Việt Nam đưa sản phẩm AI lên production trên cloud — build cloud-native, vận hành đáng tin cậy — không dừng ở demo.
+Hệ thống để giúp dev Việt Nam đưa sản phẩm lên cloud và kết hợp AI — build cloud-native, vận hành đáng tin cậy — không dừng ở demo.
 
-**Một câu:** *Người giúp dev Việt Nam đưa sản phẩm AI ra production — không chỉ demo.*
+**Một câu:** *Người giúp dev Việt Nam đưa sản phẩm lên cloud và kết hợp AI — không chỉ demo.*
 
 Danh hiệu (AWS Community Builders và các chương trình khác) là hệ quả, không phải mục tiêu. Xương sống là AWS trước, rồi dùng lại cùng bằng chứng cho Google, Microsoft, Cloudflare và các chương trình liên quan. Tác giả: Duc Vo (Vo Van Duc), Thành phố Hồ Chí Minh, DCNET. Handle công khai trong repo: GitHub [`vovanduc`](https://github.com/vovanduc), X [`@leebin89`](https://x.com/leebin89).
 
