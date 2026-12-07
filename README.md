@@ -71,7 +71,7 @@ DEV.to article `4805499`. This table is generated from [`evidence/blog/devto-sta
 | 2026-11-11 | 44 | 0 | 0 |
 <!-- devto-stats:end -->
 
-Viblo, counted by hand on 2026-10-08 ([`evidence/index.md`](evidence/index.md)): 20 views, 0 points, 0 clips, 0 comments. Not rechecked after that date in this repo.
+Viblo, counted by hand on 2026-10-08 ([`evidence/blog/2026-10-06-stage-drop-part-1-viblo.md`](evidence/blog/2026-10-06-stage-drop-part-1-viblo.md)): 20 views, 0 points, 0 clips, 0 comments. Not rechecked after that date in this repo.
 
 X Article: published 2026-10-24. This repo records that the URL returned HTTP 200 that day. It does not record a view count.
 
@@ -193,7 +193,7 @@ Bài DEV.to `4805499`. Bảng này sinh từ [`evidence/blog/devto-stats.csv`](e
 | 2026-11-11 | 44 | 0 | 0 |
 <!-- devto-stats:end -->
 
-Viblo, đếm tay ngày 2026-10-08 ([`evidence/index.md`](evidence/index.md)): 20 views, 0 points, 0 clips, 0 comments. Repo này không có lần đếm lại sau ngày đó.
+Viblo, đếm tay ngày 2026-10-08 ([`evidence/blog/2026-10-06-stage-drop-part-1-viblo.md`](evidence/blog/2026-10-06-stage-drop-part-1-viblo.md)): 20 views, 0 points, 0 clips, 0 comments. Repo này không có lần đếm lại sau ngày đó.
 
 X Article: đăng 2026-10-24. Repo ghi URL trả HTTP 200 trong ngày. Repo không ghi số view.
 
