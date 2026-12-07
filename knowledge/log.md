@@ -2,6 +2,8 @@
 
 Nhật ký thay đổi tri thức (mới nhất trên cùng).
 
+- 2026-12-07 — F004 bài #2: draft EN/VI (`status: draft`, chưa publish) bám stage-drop `2a42d33` (vẫn HEAD). Đối chiếu lại `src/worker.ts`: `fetch` vẫn gọi `createStageApp` mỗi request và không truyền `rateLimiter`, nên `InMemoryRateLimiter` được tạo mới mỗi request — ngưỡng 30 upload/60s không cộng dồn trên Worker. Local `src/server.ts` tạo `createApp` một lần. `npx vitest run` 17/17. Live cùng ngày, không upload: health `{"ok":true}`, hub JSON, `/stage-drop` 302, `workers.dev` cùng hub, apex `/health` 404. Chi tiết: [plan bài #2](../docs/plans/2026-09-30-bai-2-lab-workers.md) mục Đối chiếu code. Không thêm file knowledge mới.
+
 - 2026-12-07 — Gardening cho agent: lỗi đã lặp thành luật ở mức cao nhất còn chạy được (cấu trúc, rồi schema, rồi check trong `./init.sh` mà lỗi chỉ cách sửa; văn xuôi chỉ cho phán đoán). Trang: [runbooks/gardening.md](runbooks/gardening.md). Ba luật: PR #12 (CSV DEV.to là nguồn, README được sinh), #13 (email và số điện thoại, allowlist hộp thư tổ chức), #14 (số liệu khớp CSV hoặc trích file evidence có ngày).
 
 - 2026-12-07 — Số views trong README và `evidence/index.md` phải có trong CSV hoặc trong file evidence có ngày mà dòng đó link tới (`checks/cited_figures.py`). Hàng ví dụ và số dạng `Nk views` bị từ chối. No new durable knowledge về chương trình cộng đồng.

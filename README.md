@@ -40,7 +40,7 @@ The in-progress content feature (F004) is a four-part teardown of Cloudflare Dro
 | Part | Topic | State in this repo |
 |---|---|---|
 | 1 | Tear down Drop and build a portable clone (local + Pages) | Published |
-| 2 | Cloudflare Workers lab (R2 / KV) | Lab live 2026-10-01; article not published here |
+| 2 | Cloudflare Workers lab (R2 / KV) | Lab live 2026-10-01; [EN](content/drafts/2026-12-07-stage-drop-bai-2-en.md) / [VI](content/drafts/2026-12-07-stage-drop-bai-2-vi.md) drafts, not published |
 | 3 | AWS serverless comparison | Planned |
 | 4 | Agent-first: `llms.txt`, API, MCP | Planned |
 
@@ -54,7 +54,7 @@ Code and lab:
 
 - Repo: https://github.com/vovanduc/stage-drop
 - GitHub Pages (redirect to the repo, cut over 2026-10-01): https://vovanduc.github.io/stage-drop/
-- Live lab, health checked 2026-10-01 (`{"ok":true}`): https://lab.vovanduc.tech/stage-drop/
+- Live lab, health checked 2026-10-01 and again 2026-12-07 (`{"ok":true}`): https://lab.vovanduc.tech/stage-drop/
 
 ## Weekly evidence
 
@@ -167,7 +167,7 @@ Feature nội dung đang làm (F004) là series bốn phần: mổ xẻ Cloudfla
 | Phần | Chủ đề | Trạng thái trong repo này |
 |---|---|---|
 | 1 | Mổ Drop và dựng clone chạy được (local + Pages) | Đã đăng |
-| 2 | Lab Cloudflare Workers (R2 / KV) | Lab sống 2026-10-01; bài chưa đăng trong repo này |
+| 2 | Lab Cloudflare Workers (R2 / KV) | Lab sống 2026-10-01; nháp [EN](content/drafts/2026-12-07-stage-drop-bai-2-en.md) / [VI](content/drafts/2026-12-07-stage-drop-bai-2-vi.md), chưa đăng |
 | 3 | So sánh AWS serverless | Kế hoạch |
 | 4 | Agent-first: `llms.txt`, API, MCP | Kế hoạch |
 
@@ -181,7 +181,7 @@ Code và lab:
 
 - Repo: https://github.com/vovanduc/stage-drop
 - GitHub Pages (redirect về repo, chuyển 2026-10-01): https://vovanduc.github.io/stage-drop/
-- Lab thật, health kiểm 2026-10-01 (`{"ok":true}`): https://lab.vovanduc.tech/stage-drop/
+- Lab thật, health kiểm 2026-10-01 và lại 2026-12-07 (`{"ok":true}`): https://lab.vovanduc.tech/stage-drop/
 
 ## Bằng chứng hằng tuần
 
