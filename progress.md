@@ -16,6 +16,7 @@
 - **Game Bảng phấn tí hon đã chuyển sang repo [`bang-phan-ti-hon`](https://github.com/vovanduc/bang-phan-ti-hon) (2026-10-13):** repo public đó giờ chứa toàn bộ source v1–v4, spec, plan, knowledge; Pages https://vovanduc.github.io/bang-phan-ti-hon/ đổi gì cũng không đổi link. Đã kiểm 2026-10-13: Pages `built`, `/`, `core.js`, `sound.js`, `archive/v2-teamlab-pixi.html` HTTP 200; trang live chạy `__bb.step(120)` → 23 người, 0 lỗi console. Repo này không còn file game.
 
 ## Đã xong
+- **2026-11-24 — F012 Community Guide (Agent SDK):** `agents/community-guide` validate 0 diagnostics, `tsc --noEmit` xanh, `read_journey` trả F004 in-progress, chặn path `..`, `save_note` save/recall đúng. Model turn chưa chạy vì máy này chưa có Cursor credential. Runbook: knowledge/runbooks/agent-sdk-community-guide.md. F004 vẫn là feature in-progress duy nhất.
 - **2026-10-24 — X là kênh chính (ADR 0005) + bài #1 đã lên X:** Article (ghim), Post A video, reply, quote VI, reply Viblo, bình luận Facebook. Tri thức: knowledge/domain/x-premium-grok.md, runbooks/x-playbook.md, x-publish.md, grok-bot-handoff.md.
 - F001 Lộ trình + tracker + OKF knowledge — done.
 - F002 Content intake + distribution — done.

@@ -20,6 +20,7 @@
 - [0002 — Một xương sống kỹ thuật duy nhất](decisions/0002-single-technical-spine.md)
 - [0003 — Dùng OKF làm lớp tri thức](decisions/0003-okf-knowledge-layer.md)
 - [0005 — X là kênh xuất bản chính](decisions/0005-x-first-distribution.md)
+- [0006 — Community Guide là bản code của Grok Bot Content Ops](decisions/0006-agent-sdk-guide.md)
 
 ### runbooks/ — quy trình
 - [Vận hành content engine](runbooks/content-engine.md)
@@ -30,6 +31,7 @@
 - [X playbook — tận dụng toàn bộ gói Premium](runbooks/x-playbook.md)
 - [Đăng một bài lên X — quy trình đã chạy thật, dùng cho mọi agent](runbooks/x-publish.md)
 - [Chuyển việc sang Grok Bot — tin nhắn dán sẵn](runbooks/grok-bot-handoff.md)
+- [Community Guide — Agent SDK trong repo này](runbooks/agent-sdk-community-guide.md)
 - [Gardening — lỗi lặp thành luật được kiểm](runbooks/gardening.md)
 
 ### gotchas/ — cạm bẫy
