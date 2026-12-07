@@ -22,7 +22,7 @@
 ## Recommended Next Step
 Viết bài #2 (Workers lab) theo `docs/plans/publish-checklist.md`: draft EN → DEV.to (nháp → preview → publish) → bản VI Viblo với sơ đồ PNG. **Không auto-publish.**
 
-**Theo dõi số liệu bài (user yêu cầu 2026-10-06), mỗi tuần:** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → nối dòng vào `evidence/blog/devto-stats.csv`; cập nhật cột Tác động ở `evidence/index.md`. Key nằm trong Keychain service `devto` (đã cất 2026-10-06, đã gọi API thử thành công), không bao giờ ghi vào repo.
+**Theo dõi số liệu bài (user yêu cầu 2026-10-06), mỗi tuần:** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → nối dòng vào `evidence/blog/devto-stats.csv`, rồi `python3 checks/devto_stats_sync.py --write` để README và evidence khớp CSV. Key nằm trong Keychain service `devto` (đã cất 2026-10-06, đã gọi API thử thành công), không bao giờ ghi vào repo.
 
 Optional CI: add GitHub Actions secrets on `vovanduc/stage-drop`, then future `git push origin master` (đụng path trong workflow) sẽ auto `wrangler deploy`. Manual deploy vẫn: `npm run deploy` sau `wrangler login`.
 

@@ -2,6 +2,8 @@
 
 Nhật ký thay đổi tri thức (mới nhất trên cùng).
 
+- 2026-12-07 — Số DEV.to trích trong README và evidence phải khớp `evidence/blog/devto-stats.csv` (`checks/devto_stats_sync.py`, gọi từ `./init.sh`). No new durable knowledge về chương trình cộng đồng.
+
 - 2026-12-05 — Chuẩn bị mở public: trên HEAD đã thay email tài khoản Cloudflare bằng placeholder, thay email cá nhân của nhân sự BeMyApp bằng vai trò "BeMyApp organizer", rút ghi chú đường vòng Poke/Devin còn một dòng trung tính, gỡ ghi chú handle @vovanduc / Handle Marketplace, gỡ chi tiết gia đình, và bỏ `.DS_Store` đã commit. Không viết lại git history. Không đổi visibility repo. No new durable knowledge về chương trình cộng đồng.
 
 - 2026-10-31 — Duc Vo (vovanduc) nộp đơn SpaceXSI Ambassador (~2026-10-29, form Typeform) và Grok for Builders (2026-10-31, grok.com/builders, vai trò Builder or creator). No new durable knowledge về cơ chế xét — trang Grok for Builders không trả bản mô tả khi đọc; trang SpaceXSI chỉ xác nhận đây là đơn ambassador (limited space, "get back to you soon"), không có slot/deadline/kết quả. Cả hai đang chờ phản hồi, không có chấp thuận. Chi tiết: evidence/spacexsi-ambassador-2026-10-29.md, evidence/grok-for-builders-2026-10-31.md. F004 vẫn là feature in-progress duy nhất; F011 vẫn not-started.

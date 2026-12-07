@@ -38,6 +38,14 @@ sys.exit(0 if not bad else 1)
 PY
 fi
 
+echo "== 4. DEV.to figures match evidence/blog/devto-stats.csv =="
+if command -v python3 >/dev/null; then
+  python3 checks/devto_stats_sync.py || fail=1
+else
+  echo "  MISSING python3 — install python3, then rerun ./init.sh"
+  fail=1
+fi
+
 if [ "$fail" = 0 ]; then
   echo "== BASELINE OK — repo restartable =="
   echo "Next steps:"
