@@ -2,6 +2,8 @@
 
 Nhật ký thay đổi tri thức (mới nhất trên cùng).
 
+- 2026-12-07 — Gardening cho agent: lỗi đã lặp thành luật ở mức cao nhất còn chạy được (cấu trúc, rồi schema, rồi check trong `./init.sh` mà lỗi chỉ cách sửa; văn xuôi chỉ cho phán đoán). Trang: [runbooks/gardening.md](runbooks/gardening.md). Ba luật: PR #12 (CSV DEV.to là nguồn, README được sinh), #13 (email và số điện thoại, allowlist hộp thư tổ chức), #14 (số liệu khớp CSV hoặc trích file evidence có ngày).
+
 - 2026-12-07 — Số views trong README và `evidence/index.md` phải có trong CSV hoặc trong file evidence có ngày mà dòng đó link tới (`checks/cited_figures.py`). Hàng ví dụ và số dạng `Nk views` bị từ chối. No new durable knowledge về chương trình cộng đồng.
 
 - 2026-12-07 — `./init.sh` từ chối email và số điện thoại ngoài `checks/contact-allowlist.txt` (không cho phép hộp thư freemail). No new durable knowledge về chương trình cộng đồng.
