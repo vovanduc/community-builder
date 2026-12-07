@@ -1,15 +1,15 @@
 # Session Handoff
 
-**Last Updated:** 2026-12-05
+**Last Updated:** 2026-12-07
 
 ## Current Objective
-**F004 (in-progress). X là kênh xuất bản chính từ 2026-10-24 ([ADR 0005](knowledge/decisions/0005-x-first-distribution.md)).** Bài #1 đã có trên DEV.to, Viblo và X (Article ghim https://x.com/leebin89/article/2113839004202520780, cùng post video, reply, quote tiếng Việt, bình luận Facebook). Tiếp theo: Post B video dọc (26/10), Thread C (28/10), rồi viết bài #2. Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.
+**F004 (in-progress). Bài #2 có draft EN + VI (2026-12-07), `status: draft`, chưa publish.** X vẫn là kênh xuất bản chính từ 2026-10-24 ([ADR 0005](knowledge/decisions/0005-x-first-distribution.md)). Bài #1 đã có trên DEV.to, Viblo và X (Article ghim https://x.com/leebin89/article/2113839004202520780). Còn mở trên X: Post B video dọc (26/10), Thread C (28/10). Series: #1 teardown+clone local → #2 Cloudflare → #3 AWS → #4 agent-first/MCP.
 
 **Đầu phiên tới (agent bất kỳ: Claude Code, Grok Bot, omp):** đọc [knowledge/runbooks/x-publish.md](knowledge/runbooks/x-publish.md) trước khi đăng X; lịch + nội dung từng post ở `content/x/2026-10-24-stage-drop-part-1/posts.md`. User đã có gói The X Subscription – Premium (22/10); không dùng X API (tính phí riêng). Grok Bot: user sẽ hỏi lại khi chuyển sang app; tin nhắn dán sẵn ở [grok-bot-handoff](knowledge/runbooks/grok-bot-handoff.md).
 
 ## Done / verified context
 - Portable CF agent-setup on stage-drop: [docs/agent-setup.md](https://github.com/vovanduc/stage-drop/blob/master/docs/agent-setup.md)
-- `stage-drop` Workers lab scaffold + deploy (2026-10-01): Worker `lab`, path `/stage-drop`, R2 `stage-drop-blobs`, KV META `057096fc08454841a23fbef8243a9344`, `wrangler.jsonc` (`cf4d24e`), `LAB.md`, `.github/workflows/deploy-lab.yml`
+- `stage-drop` Workers lab scaffold + deploy (2026-10-01): Worker `lab`, path `/stage-drop`, R2 `stage-drop-blobs`, KV META (id trong `wrangler.jsonc`, `cf4d24e`), `LAB.md`, `.github/workflows/deploy-lab.yml`
 - Deploy version `30fad5ed-fd7f-42b6-80b5-e60bbc15533c`; health verified `{"ok":true}` at `/stage-drop/health`
 - GitHub Pages vẫn tách riêng: branch `master`, folder `/docs`, không deploy API lên Pages
 - Auto-deploy workflow: **push to `master`** (path filters on src/public/wrangler/package), **not** on PR open; also `workflow_dispatch`. Needs secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` or CI stays idle.
@@ -20,7 +20,7 @@
 - Demo v4 + tri thức + hợp đồng build: đã chuyển sang repo [`bang-phan-ti-hon`](https://github.com/vovanduc/bang-phan-ti-hon) (2026-10-13).
 
 ## Recommended Next Step
-Viết bài #2 (Workers lab) theo `docs/plans/publish-checklist.md`: draft EN → DEV.to (nháp → preview → publish) → bản VI Viblo với sơ đồ PNG. **Không auto-publish.**
+Duyệt draft bài #2 rồi đăng theo `docs/plans/publish-checklist.md`: [EN](content/drafts/2026-12-07-stage-drop-bai-2-en.md) → DEV.to (nháp → preview → publish) → [VI](content/drafts/2026-12-07-stage-drop-bai-2-vi.md) Viblo với sơ đồ PNG trong `content/drafts/assets/`. **Không auto-publish.** Điền `source_en` của bản VI sau khi có URL DEV.to.
 
 **Theo dõi số liệu bài (user yêu cầu 2026-10-06), mỗi tuần:** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → nối dòng vào `evidence/blog/devto-stats.csv`, rồi `python3 checks/devto_stats_sync.py --write` để README và evidence khớp CSV. Key nằm trong Keychain service `devto` (đã cất 2026-10-06, đã gọi API thử thành công), không bao giờ ghi vào repo.
 
@@ -28,6 +28,8 @@ Optional CI: add GitHub Actions secrets on `vovanduc/stage-drop`, then future `g
 
 ## Files
 - `docs/plans/2026-09-30-bai-2-lab-workers.md` — plan/knowledge bài #2
+- `content/drafts/2026-12-07-stage-drop-bai-2-en.md` — F004 bài #2 EN draft (DEV.to)
+- `content/drafts/2026-12-07-stage-drop-bai-2-vi.md` — F004 bài #2 VI draft (Viblo)
 - `docs/plans/2026-09-23-bai-1-stage-drop.md` — bài #1 decisions
 - `content/drafts/2026-09-23-stage-drop-bai-1-en.md` — F004 bài #1 EN draft
 - `feature_list.json` — F004 in-progress
