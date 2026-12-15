@@ -14,7 +14,7 @@ verified: 2026-10-24 (help.x.com: x-premium, articles, communities; TechCrunch 2
 # 1. Hồ sơ (đổi một lần duy nhất)
 Đổi ảnh, tên hiển thị hoặc handle khi có tích → mất tích cho tới khi review xong, và bị khóa đổi tiếp. Vì vậy gom mọi thay đổi vào **một lần**:
 - [ ] Tên hiển thị: `Duc Vo · AI to production` (tên + định vị).
-- [ ] Bio (≤160 ký tự): `Helping devs ship AI products to production on cloud — not just demos. Cloudflare/AWS. Building in public: stage-drop.`
+- [ ] Bio (≤160 ký tự): `Helping devs take products to the cloud and build AI into them — not just demos. Cloudflare/AWS. Building in public: stage-drop.`
 - [ ] Ảnh header theo series (có thể dùng `content/x/*/cover.png`).
 - [ ] Website: link trang tổng hợp series (DEV.to profile hoặc repo).
 - [ ] **Pin** post video mới nhất (đổi theo mỗi bài).
@@ -44,7 +44,7 @@ Quy trình chi tiết, lấy bài #1 làm mẫu: `content/x/2026-10-24-stage-dro
 # 4. Cộng đồng: thay cho Communities
 **X đã đóng Communities ngày 06/05/2026** (hạn chuyển nhóm 30/05). Lý do: dưới 0,4% người dùng nhưng chiếm 80% báo cáo spam (TechCrunch 2026-04-23, dẫn post của Nikita Bier). Trang help.x.com/communities vẫn còn nhưng là trang cũ. Thay thế: **XChat group chat có link tham gia công khai**, tối đa 500 người (X nói sẽ nâng lên 1.000), ghim được link lên timeline.
 - Tên: `AI → Production · VN`
-- Mô tả: `Dev Việt đưa sản phẩm AI ra production: deploy, chi phí, vận hành, bảo mật. Chia sẻ thật, có số liệu. Không spam, không quảng cáo khóa học.`
+- Mô tả: `Dev Việt đưa sản phẩm lên cloud và kết hợp AI: deploy, chi phí, vận hành, bảo mật. Chia sẻ thật, có số liệu. Không spam, không quảng cáo khóa học.`
 - Luật: (1) chia sẻ có dữ kiện/link nguồn, (2) không bán khóa học/tuyển dụng hàng loạt, (3) tiếng Việt hoặc tiếng Anh.
 - Cách tạo: app X → Chat → New group → bật joinable link → đăng post giới thiệu kèm link rồi ghim. (Đường đi trong UI suy từ bài báo, chưa thấy tận mắt.)
 

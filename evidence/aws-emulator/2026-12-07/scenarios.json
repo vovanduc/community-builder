@@ -1,0 +1,182 @@
+[
+ {
+  "scenario": "iam_role",
+  "pass": true,
+  "ms": 335,
+  "evidence": "arn:aws:iam::000000000000:role/lab-role"
+ },
+ {
+  "scenario": "s3_object_roundtrip",
+  "pass": true,
+  "ms": 68,
+  "evidence": "xin chao"
+ },
+ {
+  "scenario": "s3_presigned_url_plain_http",
+  "pass": true,
+  "ms": 7,
+  "evidence": "200 'xin chao' url=https://127.0.0.1:9297/lab-bucket/hello.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-A"
+ },
+ {
+  "scenario": "s3_static_website",
+  "pass": true,
+  "ms": 13,
+  "evidence": "config ok; GET via website Host header -> 403 '<html><head><title>403 AccessDenied</title></head><body><h1>403 AccessDenied</h1'"
+ },
+ {
+  "scenario": "dynamodb_ttl_expiry",
+  "pass": true,
+  "ms": 8066,
+  "evidence": "TTL on; item counts over ~10s: [2, 1] (AWS deletes expired items within days, not seconds)"
+ },
+ {
+  "scenario": "lambda_invoke_python",
+  "pass": true,
+  "ms": 1101,
+  "evidence": "{\"statusCode\": 200, \"body\": \"{\\\"echo\\\": \\\"ping\\\", \\\"fn\\\": \\\"lab-fn\\\"}\"}"
+ },
+ {
+  "scenario": "lambda_function_url",
+  "pass": false,
+  "ms": 19,
+  "evidence": "url=https://127.0.0.1:45355/_aws/lambda-url/7a4ad7c046ad42a39ce085300a634192/ -> 403 '{\"Message\":\"Forbidden. For troubleshooting Function URL authorization issues, see: https://docs.aws.amazon.com/lambda/la'"
+ },
+ {
+  "scenario": "apigw_http_api_lambda",
+  "pass": false,
+  "ms": 89,
+  "evidence": "endpoint=https://127.0.0.1:36313/_aws/execute-api/mp67t4dbd4 -> 500 '{\"message\":\"Internal Server Error\"}'"
+ },
+ {
+  "scenario": "cloudfront_s3_origin",
+  "pass": true,
+  "ms": 30,
+  "evidence": "distribution E7IYCGPKTANSF3 status=InProgress domain=127.0.0.1:40729; GET via Host header -> 403 '<Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>0013V'"
+ },
+ {
+  "scenario": "sqs_sns_fanout",
+  "pass": false,
+  "ms": 5032,
+  "evidence": "no message"
+ },
+ {
+  "scenario": "eventbridge_to_lambda",
+  "pass": false,
+  "ms": 21270,
+  "evidence": "no log line from target within 20s"
+ },
+ {
+  "scenario": "stepfunctions_pass_state",
+  "pass": false,
+  "ms": 1088,
+  "evidence": "FAILED output=None"
+ },
+ {
+  "scenario": "bedrock_converse",
+  "pass": true,
+  "ms": 107,
+  "evidence": "usage={'inputTokens': 12, 'outputTokens': 48, 'totalTokens': 60} text='No language model runs in this emulator. anthropic.claude-3-haiku-20240307-v1:0 generated no text for this request. The request carried 1 message(s) and 12 inpu'"
+ },
+ {
+  "scenario": "bedrock_list_models",
+  "pass": true,
+  "ms": 37,
+  "evidence": "123 models, e.g. ['amazon.nova-2-5-sonic', 'amazon.nova-2-lite-v1:0', 'amazon.nova-2-sonic-v1:0', 'amazon.nova-lite-v1:0']"
+ },
+ {
+  "scenario": "s3vectors_similarity",
+  "pass": true,
+  "ms": 13,
+  "evidence": "top2=['cat', 'dog'] [0.0012, 0.0018]"
+ },
+ {
+  "scenario": "cloudformation_stack",
+  "pass": true,
+  "ms": 3085,
+  "evidence": "CREATE_COMPLETE; bucket=True table=True"
+ },
+ {
+  "scenario": "secrets_and_ssm",
+  "pass": true,
+  "ms": 90,
+  "evidence": "secret + parameter round-trip"
+ },
+ {
+  "scenario": "rds_postgres_endpoint",
+  "pass": true,
+  "ms": 2086,
+  "evidence": "status=available endpoint={'Address': '127.0.0.1', 'Port': 35651, 'HostedZoneId': 'Z2R2ITUGPM61AM'} tcp_open=True"
+ },
+ {
+  "scenario": "cognito_user_pool_auth",
+  "pass": true,
+  "ms": 364,
+  "evidence": "IdToken JWT len=954"
+ },
+ {
+  "scenario": "ecs_run_task",
+  "pass": false,
+  "ms": 23,
+  "evidence": "InvalidParameterException: An error occurred (InvalidParameterException) when calling the RunTask operation: Error retrieving subnet information for [subnet-12345678]: The subnet ID 'subnet-12345678' does not exist (ErrorCode: InvalidSubnetID.NotFound)"
+ },
+ {
+  "scenario": "ec2_run_instance",
+  "pass": true,
+  "ms": 3085,
+  "evidence": "ami=ami-00000010000000000 id=i-0353409009027cc21 state=running private_ip=172.31.0.5 images_listed=110"
+ },
+ {
+  "scenario": "lambda_function_url_with_policy",
+  "pass": true,
+  "ms": 203,
+  "evidence": "https://127.0.0.1:45355/_aws/lambda-url/7a4ad7c046ad42a39ce085300a634192/ -> 200 '{\"echo\": null, \"fn\": \"lab-fn\"}'"
+ },
+ {
+  "scenario": "apigw_http_api_with_permission",
+  "pass": true,
+  "ms": 36,
+  "evidence": "https://127.0.0.1:36313/_aws/execute-api/mp67t4dbd4 -> 200 '{\"echo\": null, \"fn\": \"lab-fn\"}'"
+ },
+ {
+  "scenario": "sns_sqs_with_queue_policy",
+  "pass": true,
+  "ms": 32,
+  "evidence": "hello-fanout-2"
+ },
+ {
+  "scenario": "eventbridge_with_permission",
+  "pass": false,
+  "ms": 20156,
+  "evidence": "no log line from target within 20s"
+ },
+ {
+  "scenario": "stepfunctions_failure_cause",
+  "pass": false,
+  "ms": 45,
+  "evidence": "{\"timestamp\": \"2026-12-07 15:28:49.456000+00:00\", \"type\": \"ExecutionFailed\", \"id\": 8, \"previousEventId\": 7, \"executionFailedEventDetails\": {\"error\": \"States.TaskFailed\", \"cause\": \"The principal states.amazonaws.com is not authorized to assume the provided role. (role: arn:aws:iam::000000000000:role/"
+ },
+ {
+  "scenario": "stepfunctions_pass_only",
+  "pass": true,
+  "ms": 2032,
+  "evidence": "SUCCEEDED output={\"x\":1}"
+ },
+ {
+  "scenario": "ecs_run_task_default_vpc",
+  "pass": true,
+  "ms": 5177,
+  "evidence": "subnet=subnet-00000000000000007 lastStatus=RUNNING stopped=None failures=[]"
+ },
+ {
+  "scenario": "cloudfront_public_object",
+  "pass": true,
+  "ms": 88,
+  "evidence": "cloudfront https://127.0.0.1:40729/hello.txt -> 200 'xin chao'; website-host -> 404 '<html><head><title>404 NoSuchKey</title>'"
+ },
+ {
+  "scenario": "eventbridge_with_logs_permission",
+  "pass": true,
+  "ms": 2000,
+  "evidence": "PASS eventbridge->lambda via logs after 2 s: GOT {'k': 'v45'} (role needed AWSLambdaBasicExecutionRole)"
+ }
+]

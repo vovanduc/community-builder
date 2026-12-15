@@ -4,8 +4,8 @@
 
 ## 1. Xương sống kỹ thuật (chọn 1, giữ nguyên ≥12 tháng)
 
-**Trục chính:** *Đưa sản phẩm AI lên production trên cloud — build cloud-native, vận hành đáng tin cậy.*
-(AI agent, RAG, GenAI feature… đều là kỹ thuật con bên trong "sản phẩm AI". Góc nhìn độc quyền: dev → devops → cloud infra → lead product — người đã ship và vận hành sản phẩm AI thật.)
+**Trục chính:** *Đưa sản phẩm lên cloud và kết hợp AI — build cloud-native, vận hành đáng tin cậy.* (đổi từ "đưa sản phẩm AI lên production trên cloud" ngày 2026-12-07, xem [ADR 0002](../knowledge/decisions/0002-single-technical-spine.md))
+(AI agent, RAG, GenAI feature… là phần AI kết hợp vào sản phẩm; bài thực hành dịch vụ cloud không có AI vẫn nằm trong trục. Góc nhìn độc quyền: dev → devops → cloud infra → lead product — người đã ship và vận hành sản phẩm thật có tích hợp AI.)
 - **Lớp phụ trợ 1 — DevOps/IaC:** cách triển khai, vận hành, bảo mật sản phẩm AI (Terraform, CI/CD, observability).
 - **Lớp phụ trợ 2 — Cloud nền:** kiến trúc **cloud-native by design** (container, IaC, OpenTelemetry, chuẩn mở) — deploy target #1 là **AWS** (Bedrock/AgentCore, Lambda, ECS), đối chiếu sang Azure/GCP/Cloudflare khi có góc nhìn kỹ thuật thật.
 

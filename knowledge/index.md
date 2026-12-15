@@ -13,6 +13,7 @@
 - [Cloudflare — Ambassador / Community Engineer / MVP / Champs](domain/cloudflare-programs.md)
 - [Danh hiệu mở rộng — GitHub Stars, Docker, CNCF, HashiCorp…](domain/extended-badges.md)
 - [X Premium + Grok — gói, Grok Bot, đổi handle, kiếm tiền](domain/x-premium-grok.md)
+- [AWS Emulator — giả lập API AWS chạy local: số liệu đo, hành vi khác AWS, host lab](domain/aws-emulator.md)
 - [Glossary](domain/glossary.md)
 
 ### decisions/ — ADR

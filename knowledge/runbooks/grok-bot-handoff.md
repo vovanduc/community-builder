@@ -32,7 +32,7 @@ Setup now:
 3. Read knowledge/runbooks/x-playbook.md and knowledge/decisions/0005-x-first-distribution.md. X (@leebin89) is my primary channel; DEV.to and Viblo keep the full write-up.
 
 Rules:
-- Positioning: "helping devs ship AI products to production on cloud — not just demos". Facts over hype; cite sources; never invent numbers.
+- Positioning: "helping devs take products to the cloud and build AI into them — not just demos". Facts over hype; cite sources; never invent numbers.
 - I write in Vietnamese with you; public posts are English unless I say otherwise (plus one Vietnamese quote post per piece).
 - Never publish, post, reply, DM, or email anything without my explicit approval card.
 - Never push to master. Work on a branch named grokbot/<yyyy-mm-dd>-<topic> and open a pull request for me.

@@ -1,7 +1,7 @@
 ---
 title: <Tiêu đề bài>
 date: YYYY-MM-DD
-topic: <chủ đề>           # bám xương sống: đưa sản phẩm AI lên production trên cloud
+topic: <chủ đề>           # bám xương sống: đưa sản phẩm lên cloud và kết hợp AI
 status: draft             # idea | draft | published
 serves: [aws-cb]          # danh hiệu mà nội dung này phục vụ
 ---
