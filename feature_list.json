@@ -76,6 +76,14 @@
       "dependencies": []
     },
     {
+      "id": "F012",
+      "name": "Agent SDK — Community Guide",
+      "description": "Bản code của Grok Bot Content Ops bằng @grok/agent-sdk: đọc journey, ghi chú học, và giải thích từng bề mặt SDK. Không đăng bài, không deploy.",
+      "status": "done",
+      "evidence": "agents/community-guide: validate ok (0 diagnostics), tsc --noEmit ok, tool read_journey trả in-progress F004, path traversal bị chặn, save_note save/recall đúng. Model turn 2026-11-24 fail chỉ vì chưa có Cursor credential (agent-sdk login / CURSOR_API_KEY).",
+      "dependencies": ["F003"]
+    },
+    {
       "id": "F013",
       "name": "Nền tảng lab AWS Emulator có host (mỗi học viên một sandbox)",
       "description": "Sau khi nộp AWS CB: nền tảng lab riêng, mỗi học viên một VM/microVM dùng một lần, đăng nhập GitHub, terminal hoặc VS Code trên trình duyệt, emulator bind 127.0.0.1 bên trong, có thời hạn sống và chặn lưu lượng đi ra. Không làm emulator dùng chung public (vi phạm hướng dẫn bảo mật, chạy code tùy ý trên máy chủ). Xem docs/specs/2026-12-07-aws-emulator-lab-hosting-research.md, phương án B.",

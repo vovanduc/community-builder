@@ -24,14 +24,19 @@ else echo "  (python3 không có, bỏ qua)"; fi
 echo "== 3. Link markdown nội bộ =="
 if command -v python3 >/dev/null; then
   python3 - <<'PY' || fail=1
-import re,os,glob,sys
+import re,os,sys
 bad=[]
-for f in glob.glob("**/*.md",recursive=True):
-    d=os.path.dirname(f)
-    for m in re.findall(r'\]\(([^)]+\.md)\)',open(f).read()):
-        if m.startswith("http"): continue
-        chk=m.lstrip("/") if m.startswith("/") else os.path.normpath(os.path.join(d,m))
-        if not os.path.exists(chk): bad.append((f,m))
+skip_dirs={"node_modules",".git",".agent-serve"}
+for root, dirs, files in os.walk("."):
+    dirs[:]=[d for d in dirs if d not in skip_dirs]
+    for name in files:
+        if not name.endswith(".md"): continue
+        f=os.path.join(root,name)
+        d=os.path.dirname(f)
+        for m in re.findall(r'\]\(([^)]+\.md)\)',open(f).read()):
+            if m.startswith("http"): continue
+            chk=m.lstrip("/") if m.startswith("/") else os.path.normpath(os.path.join(d,m))
+            if not os.path.exists(chk): bad.append((f,m))
 print(f"  broken_md_links={len(bad)}")
 [print("   ",b) for b in bad[:20]]
 sys.exit(0 if not bad else 1)
