@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>X Article — copy into x.com/compose/articles</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">X Article — copy into x.com/compose/articles</h1>
+</header>
+<h1
+id="a-job-abort-cancels-only-the-robot-that-hadnt-started-an-ota-rollout-with-iot-jobs-on-aws-emulator">A
+job abort cancels only the robot that hadn't started: an OTA rollout
+with IoT Jobs on AWS Emulator</h1>
+<p>[VIDEO: video-16x9.mp4]</p>
+<p>I wanted to see what an over-the-air update does when it goes wrong
+halfway. So I made five robots, <code>duck-01</code> to
+<code>duck-05</code>, and sent them a new version, <code>walk-v3</code>,
+on a schedule I fixed in advance: two robots succeed, two fail, and one
+hasn't started. The job aborts on the second failure. Here is the fleet
+right after that:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>job rollout-20261221T162316-walk-v3: CANCELED  canceled=1 succeeded=2 failed=2
+robot    battery  reported  desired   delta     execution    reason
+duck-01      92%  walk-v3   walk-v3   -         SUCCEEDED
+duck-02      88%  walk-v3   walk-v3   -         SUCCEEDED
+duck-03      75%  walk-v2   walk-v3   walk-v3   FAILED       policy failed to boot, kept the old one
+duck-04      64%  walk-v2   walk-v3   walk-v3   FAILED       policy failed to boot, kept the old one
+duck-05      51%  walk-v2   walk-v3   walk-v3   CANCELED</code></pre>
+<p>Three things in that table are easy to get wrong. The abort canceled
+exactly one execution, <code>duck-05</code>'s, because it was the only
+one still <code>QUEUED</code>. The two robots that had already installed
+<code>walk-v3</code> kept it, so an abort is not a rollback. And the two
+that failed still report <code>walk-v2</code>, which the job didn't do.
+My robot script just never writes the new version into its shadow unless
+the policy boots.</p>
+<p>The robots are Python scripts inspired by small open-source biped
+robots that run an ONNX walking policy and keep the old release when a
+new one fails to boot. The <code>.onnx</code> files are a few fake bytes
+such as <code>FAKE-ONNX walk-v2</code>. Nothing here says anything about
+a real robot or a real product.</p>
+<p>This is part 6 of a series on AWS Emulator, the official local
+emulator of the AWS APIs. I ran everything on 2026-12-21 against version
+1.0.1348, in the Docker image, on an Apple-silicon Mac. No AWS account
+is involved. Along the way I found four places where the emulator does
+something different from what the AWS docs describe. Each one has a
+command you can run, and I put them near the end.</p>
+<h2 id="the-pieces">The pieces</h2>
+<p><strong>A shadow says what a robot runs and what you want, and a job
+hands out the task.</strong> A Device Shadow is a JSON document per
+thing with a <code>reported</code> part and a <code>desired</code> part.
+When they differ, the shadow adds a <code>delta</code> with the values
+that differ. IoT Jobs hands out one-off tasks. A job has a document, a
+list of targets and one execution per target, and each execution moves
+through <code>QUEUED</code>, <code>IN_PROGRESS</code> and a final
+status.</p>
+<p>[IMAGE: part-6-architecture.png]</p>
+<p><code>deploy.sh</code> has three steps. It creates the bucket
+<code>robot-policies-000000000000</code> with three policy files, then
+the thing group <code>ducks</code> with five things, then one shadow per
+robot that reports <code>walk-v1</code> and a battery level. There is no
+Lambda and no HTTP API in this lab. <code>fleet_table.py</code> reads
+shadows and job executions with the SDK, which is also what produced the
+tables in this article.</p>
+<h2 id="one-rollout-step-by-step">One rollout, step by step</h2>
+<p><strong><code>rollout.py</code> writes <code>desired</code>, hashes
+the file, and creates a job with an abort rule.</strong> The abort rule
+is the part to read:</p>
+<p>[CODE: python]</p>
+<pre class="python"><code>ABORT = {&quot;criteriaList&quot;: [{&quot;failureType&quot;: &quot;FAILED&quot;, &quot;action&quot;: &quot;CANCEL&quot;,
+                           &quot;thresholdPercentage&quot;: 35, &quot;minNumberOfExecutedThings&quot;: 4}]}
+ROLLOUT = {&quot;maximumPerMinute&quot;: 2}</code></pre>
+<p>The robot side is <code>robot.py</code>. It asks for the next pending
+job, downloads the file, compares the hash, runs a boot check, and
+reports. The end of it is the whole "keep the old release" behavior, and
+the job knows nothing about it:</p>
+<p>[CODE: python]</p>
+<pre class="python"><code>        digest = hashlib.sha256(r.content).hexdigest()
+        if digest != doc[&quot;sha256&quot;]:
+            status, reason = &quot;FAILED&quot;, f&quot;sha256 mismatch: expected {doc[&#39;sha256&#39;][:12]}, got {digest[:12]}&quot;
+        elif fail or not r.content.startswith(b&quot;FAKE-ONNX&quot;):  # the lab&#39;s &quot;policy boots&quot; check
+            status, reason = &quot;FAILED&quot;, &quot;policy failed to boot, kept the old one&quot;
+...
+    if status == &quot;SUCCEEDED&quot;:
+        fleet.put_state(thing, reported={&quot;policy&quot;: doc[&quot;policy&quot;]})</code></pre>
+<p>The first scenario is the easy one. <code>walk-v2</code> goes out and
+all five robots succeed: the job ends <code>COMPLETED succeeded=5</code>
+and every shadow reports <code>walk-v2</code>. The pytest test for it
+also checks that the battery level in each shadow is still there,
+because a shadow update merges into the document and doesn't replace
+it.</p>
+<h2 id="the-abort">The abort</h2>
+<p><strong>The rule cancels the job when FAILED reaches 35%, once at
+least 4 robots have executed.</strong> After <code>duck-01</code> and
+<code>duck-02</code> succeed and <code>duck-03</code> fails, the table
+says this:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>job rollout-20261221T162316-walk-v3: IN_PROGRESS  succeeded=2 failed=1 queued=2</code></pre>
+<p>One failure out of three finished executions is 33%, below the
+threshold, so the job carries on. Then <code>duck-04</code> fails, which
+makes 2 of 4, or 50%, and the job was <code>CANCELED</code> by the time
+I read the table one second later. <code>duck-05</code> was never
+started. When I ran its script it said
+<code>duck-05: no pending job</code>.</p>
+<p>[IMAGE: part-6-abort-sequence.png]</p>
+<p>The docs word the denominator two ways. One page counts things that
+"receive job execution notifications", another talks about "completed
+job executions". This lab can't tell the two readings apart. With 35%,
+the first failure stays under the threshold and the second goes over it
+either way.</p>
+<p>The abort only touched <code>QUEUED</code> executions. The docs say
+<code>IN_PROGRESS</code> ones are not canceled. A test stages
+<code>duck-05</code> as <code>IN_PROGRESS</code> before the failures and
+asserts it still is afterwards. It passed, so the emulator agrees with
+the docs on this point.</p>
+<h2 id="delta-and-putting-the-fleet-back">Delta, and putting the fleet
+back</h2>
+<p><strong>After the abort, <code>desired</code> is still
+<code>walk-v3</code> everywhere, on purpose.</strong>
+<code>duck-03</code>, <code>duck-04</code> and <code>duck-05</code>
+never installed it, so their <code>delta</code> says
+<code>walk-v3</code>:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>{&quot;desired&quot;:{&quot;policy&quot;:&quot;walk-v3&quot;},&quot;reported&quot;:{&quot;policy&quot;:&quot;walk-v2&quot;,&quot;battery_pct&quot;:75},&quot;delta&quot;:{&quot;policy&quot;:&quot;walk-v3&quot;}}</code></pre>
+<p>That is the shadow of <code>duck-03</code>. A non-empty delta means
+this robot hasn't reached what the operator asked for, which is true,
+and it stays true until someone decides what to do. I did not copy
+<code>walk-v3</code> into <code>reported</code> to make the table look
+clean.</p>
+<p><code>rollout.py --restore walk-v2</code> is the decision. It sets
+<code>desired</code> back to <code>walk-v2</code> for the whole fleet.
+<code>duck-03</code> to <code>duck-05</code> have an empty delta
+immediately, because they never left. <code>duck-01</code> and
+<code>duck-02</code> took <code>walk-v3</code>, so the script creates a
+second job only for those two. After they ran it, the job was
+<code>COMPLETED succeeded=2</code> and every delta was empty. The
+restore job has no abort rule, since it shouldn't cancel itself
+halfway.</p>
+<h2 id="two-ways-a-robot-refuses-a-file">Two ways a robot refuses a
+file</h2>
+<p><strong>A wrong hash and an expired URL both fail the robot and keep
+the old policy.</strong> For the first I created a job whose document
+carries 64 zeros as the SHA-256:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>duck-01: FAILED sha256 mismatch: expected 000000000000, got be5daec9eb02</code></pre>
+<p>The second comes from a workaround. The docs say AWS IoT replaces a
+placeholder in the job document with a presigned S3 URL, and the
+emulator doesn't, as the next section shows. So <code>rollout.py</code>
+signs the URL itself, and that URL has to outlive the whole rollout. I
+made one that lives one second and waited two. The robot reported
+<code>download failed: HTTP 403</code>, so the emulator checks the
+expiry. My first version of that message was the exception text, which
+copied the entire signed URL, credentials and signature included, into
+the job execution's status details. The robot now reports only
+<code>HTTP 403</code>.</p>
+<h2 id="four-differences-from-the-docs">Four differences from the
+docs</h2>
+<p><strong>Each of these has a command in
+<code>emulator-gaps.sh</code>.</strong> The fourth is one command after
+the walk-v3 rollout.</p>
+<ol type="1">
+<li>The placeholder is not replaced. I created a job with the documented
+presigned-URL placeholder and a <code>presignedUrlConfig</code>, then
+called <code>start-next-pending-job-execution</code> as the robot
+would:</li>
+</ol>
+<p>[CODE: text]</p>
+<pre class="text"><code>{&quot;policy&quot;:&quot;walk-v2&quot;,&quot;url&quot;:&quot;${aws:iot:s3-presigned-url-v2:https://s3.us-east-1.amazonaws.com/robot-policies-000000000000/walk-v2.onnx}&quot;}
+RESULT: placeholder was NOT replaced</code></pre>
+<ol start="2" type="1">
+<li><p>Rollout settings are accepted but not returned by
+<code>describe-job</code>. The docs describe
+<code>maximumPerMinute</code> as the most things notified per minute. I
+created a job for the five robots with <code>maximumPerMinute=1</code>
+and listed the executions three seconds later. All five existed, with
+the same timestamp, and <code>describe-job</code> returned
+<code>{}</code> for <code>jobExecutionsRolloutConfig</code>. I only
+measured timestamps, so I can't tell whether the emulator applies a rate
+in some other way. The rate I asked for left no trace in either
+place.</p></li>
+<li><p>Rules don't see shadow topics. I made three rules that send to
+one SQS queue: one on the shadow delta topic, one on
+<code>update/accepted</code>, and one on a plain topic as the control.
+The shadow did get a delta, and the queue got one message, from the
+control rule only. I did not run this on AWS, so the docs are what I'm
+comparing against. It is why the fleet table reads shadows directly
+instead of waiting for a delta event.</p></li>
+<li><p>An abort leaves no reason. The CLI docs say a job canceled by an
+<code>AbortConfig</code> gets auto-populated <code>comment</code> and
+<code>reasonCode</code>. After the walk-v3 job was
+<code>CANCELED</code>:</p></li>
+</ol>
+<p>[CODE: text]</p>
+<pre class="text"><code>{&quot;status&quot;:&quot;CANCELED&quot;,&quot;reasonCode&quot;:null,&quot;comment&quot;:null,&quot;abortConfig&quot;:{&quot;criteriaList&quot;:[{&quot;failureType&quot;:&quot;FAILED&quot;,&quot;action&quot;:&quot;CANCEL&quot;,&quot;thresholdPercentage&quot;:35.0,&quot;minNumberOfExecutedThings&quot;:4}]}}</code></pre>
+<p>If your tooling decides what to do from <code>reasonCode</code>, it
+has nothing to read on the emulator.</p>
+<h2 id="tests">Tests</h2>
+<p>The seven tests passed in 4.28 s against the emulator. Each one
+resets the fleet first, so none depends on another. They cover scenario
+A, the walk-v3 schedule, the delta after it, the staged
+<code>IN_PROGRESS</code> robot, the restore, the wrong hash and the
+expired URL. <code>destroy.sh</code> removes the jobs, shadows, things,
+group and bucket, and afterwards the list commands for things, groups,
+jobs, rules, buckets and queues all came back empty.</p>
+<h2 id="what-this-does-not-show">What this does not show</h2>
+<p><strong>The robots are scripts, and the boot check is a flag plus a
+check for the string <code>FAKE-ONNX</code>.</strong> They talk to the
+HTTP data plane instead of MQTT, so none of this says whether a real
+policy would load. I didn't sign the artifact, so the only integrity
+check is the SHA-256 that travels in the same job document as the URL.
+Anyone who can edit the document can change both. I attached no IoT
+policies to the robots, and AWS says not to use the emulator for
+security testing in any case.</p>
+<p>With <code>maximumPerMinute: 2</code> the walk-v3 schedule would
+stretch over a few minutes on a service that applies the rate, so I
+haven't shown the same test passing on AWS. The abort numbers hold under
+both readings of the docs, but I only ran them here.</p>
+<h2 id="full-write-up">Full write-up</h2>
+<p>The long version has the full code, the doc links and the other parts
+of the series:</p>
+<ul>
+<li>DEV.to: [PASTE DEV.TO URL, PART 6]</li>
+<li>Lab repo (folder <code>06-robot-fleet-ota/</code>):
+https://github.com/vovanduc/aws-emulator-labs</li>
+</ul>
+</body>
+</html>

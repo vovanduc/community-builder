@@ -1,0 +1,8 @@
+$ resources left after destroy.sh (tables, functions, streams, queues, state machines, buckets, roles that are not service-linked)
+dynamodb list-tables: 0
+lambda list-functions: 0
+kinesis list-streams: 0
+stepfunctions list-state-machines: 0
+s3api list-buckets: 0
+iam list-roles: 0
+sqs list-queues: 0

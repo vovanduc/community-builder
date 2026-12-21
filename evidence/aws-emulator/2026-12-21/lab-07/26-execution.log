@@ -1,0 +1,5 @@
+$ aws stepfunctions describe-execution --execution-arn arn:aws:states:us-east-1:000000000000:execution:verify-event:EVT-0f44cd1b80b980d7 --query {name:name,status:status} --output json
+{
+    "name": "EVT-0f44cd1b80b980d7",
+    "status": "SUCCEEDED"
+}

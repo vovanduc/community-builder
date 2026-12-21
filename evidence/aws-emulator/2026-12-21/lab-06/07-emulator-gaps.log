@@ -1,0 +1,25 @@
+$ ./emulator-gaps.sh
+== 1. Job-document placeholder ${aws:iot:s3-presigned-url-v2:...} with a presignedUrlConfig
+   docs: https://docs.aws.amazon.com/iot/latest/developerguide/create-manage-jobs.html
+gap-placeholder
+document the robot gets from start-next-pending-job-execution:
+{"policy":"walk-v2","url":"${aws:iot:s3-presigned-url-v2:https://s3.us-east-1.amazonaws.com/robot-policies-000000000000/walk-v2.onnx}"}
+RESULT: placeholder was NOT replaced
+describe-job presignedUrlConfig (sent roleArn and expiresInSec):
+{}
+
+== 2. Rollout rate: create-job with maximumPerMinute=1 for the 5 robots
+   docs: https://docs.aws.amazon.com/iot/latest/apireference/API_JobExecutionsRolloutConfig.html
+gap-rate
+queuedAt of the 5 executions, 3 s after create-job (count, timestamp):
+   5 2026-12-21T23:23:37+07:00
+describe-job jobExecutionsRolloutConfig (sent maximumPerMinute=1):
+{}
+
+== 3. Rules on shadow topics
+   docs: https://docs.aws.amazon.com/iot/latest/developerguide/device-shadow-mqtt.html (update/delta), https://docs.aws.amazon.com/iot/latest/developerguide/iot-sql-from.html
+the shadow itself has a delta:
+{"desired":{"policy":"walk-v2"},"reported":{"policy":"walk-v1"},"delta":{"policy":"walk-v2"}}
+messages that reached the queue in 8 s, by rule (count, rule):
+   1 custom
+(a rule on a plain topic is the control: it must show up above)

@@ -1,0 +1,34 @@
+$ python rollout.py walk-v3
+rollout-20261221T162316-walk-v3
+$ ../.venv/bin/python robot.py duck-01
+duck-01: SUCCEEDED
+$ ../.venv/bin/python robot.py duck-02
+duck-02: SUCCEEDED
+$ ../.venv/bin/python robot.py duck-03 --fail
+duck-03: FAILED policy failed to boot, kept the old one
+$ ../.venv/bin/python fleet_table.py rollout-20261221T162316-walk-v3
+job rollout-20261221T162316-walk-v3: IN_PROGRESS  succeeded=2 failed=1 queued=2
+robot    battery  reported  desired   delta     execution    reason
+duck-01      92%  walk-v3   walk-v3   -         SUCCEEDED    
+duck-02      88%  walk-v3   walk-v3   -         SUCCEEDED    
+duck-03      75%  walk-v2   walk-v3   walk-v3   FAILED       policy failed to boot, kept the old one
+duck-04      64%  walk-v2   walk-v3   walk-v3   QUEUED       
+duck-05      51%  walk-v2   walk-v3   walk-v3   QUEUED       
+$ ../.venv/bin/python robot.py duck-04 --fail
+duck-04: FAILED policy failed to boot, kept the old one
+$ ../.venv/bin/python fleet_table.py rollout-20261221T162316-walk-v3
+job rollout-20261221T162316-walk-v3: CANCELED  canceled=1 succeeded=2 failed=2
+robot    battery  reported  desired   delta     execution    reason
+duck-01      92%  walk-v3   walk-v3   -         SUCCEEDED    
+duck-02      88%  walk-v3   walk-v3   -         SUCCEEDED    
+duck-03      75%  walk-v2   walk-v3   walk-v3   FAILED       policy failed to boot, kept the old one
+duck-04      64%  walk-v2   walk-v3   walk-v3   FAILED       policy failed to boot, kept the old one
+duck-05      51%  walk-v2   walk-v3   walk-v3   CANCELED     
+$ ../.venv/bin/python robot.py duck-05
+duck-05: no pending job
+$ aws iot describe-job --job-id rollout-20261221T162316-walk-v3 | jq -c '.job | {status, reasonCode, comment, abortConfig}'
+{"status":"CANCELED","reasonCode":null,"comment":null,"abortConfig":{"criteriaList":[{"failureType":"FAILED","action":"CANCEL","thresholdPercentage":35.0,"minNumberOfExecutedThings":4}]}}
+$ aws iot describe-job-execution --job-id rollout-20261221T162316-walk-v3 --thing-name duck-03 | jq -c .execution.statusDetails
+{"detailsMap":{"reason":"policy failed to boot, kept the old one"}}
+$ aws iot-data get-thing-shadow --thing-name duck-03 /dev/stdout | jq -c .state
+{"desired":{"policy":"walk-v3"},"reported":{"policy":"walk-v2","battery_pct":75},"delta":{"policy":"walk-v3"}}

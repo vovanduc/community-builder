@@ -1,0 +1,13 @@
+$ aws iot list-things --output json | jq -c .
+{"things":[]}
+$ aws iot list-thing-groups --output json | jq -c .
+{"thingGroups":[]}
+$ aws iot list-jobs --output json | jq -c .
+{"jobs":[]}
+$ aws iot list-topic-rules --output json | jq -c .
+{"rules":[]}
+$ aws s3api list-buckets --query Buckets[].Name --output json | jq -c .
+[]
+$ aws sqs list-queues --output json | jq -c .
+$ aws iam list-roles --query Roles[].RoleName --output json | jq -c .
+["AWSServiceRoleForSupport","AWSServiceRoleForTrustedAdvisor"]

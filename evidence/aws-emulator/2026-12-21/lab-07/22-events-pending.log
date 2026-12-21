@@ -1,1 +1,2 @@
 $ ./show-events.sh
+{"event_id":"EVT-0f44cd1b80b980d7","resource_id":"crane-01","verification_status":"PENDING","duration_seconds":"3600","affected_workers":"3"}

@@ -1,0 +1,7 @@
+$ bash -c time /Users/vovanduc/Code/aws-emulator-labs/.venv/bin/python -m pytest tests -q
+.........                                                                [100%]
+9 passed in 67.89s (0:01:07)
+
+real	1m8.229s
+user	0m1.894s
+sys	0m0.390s

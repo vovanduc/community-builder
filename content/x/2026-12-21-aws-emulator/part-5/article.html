@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>X Article — copy into x.com/compose/articles</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">X Article — copy into x.com/compose/articles</h1>
+</header>
+<h1
+id="drone-positions-in-9-stored-iot-core-and-location-geofences-on-aws-emulator">123
+drone positions in, 9 stored: IoT Core and Location geofences on AWS
+Emulator</h1>
+<p>[VIDEO: video-16x9.mp4]</p>
+<p>I wired the obvious design first. An IoT Core rule listens on
+<code>drones/+/telemetry</code> and uses the <code>location</code> rule
+action to put every position into an Amazon Location tracker. The
+emulator accepted the rule. I published 123 positions, the altitude
+alerts arrived, and <code>get-device-position-history</code> stayed
+empty. The same rule with a plain SQS action delivered its message, so
+the rule had fired. The <code>location</code> action had silently stored
+nothing.</p>
+<p>A Lambda that calls <code>BatchUpdateDevicePosition</code> fails too,
+for a different reason. So the positions in this lab go through a queue
+and a small script on my Mac. Once they reached the tracker, the rest
+worked: one <code>ENTER</code> and one <code>EXIT</code> for the drone,
+12 altitude alerts for the 12 points above 120 m, and a tracker history
+of 9 positions out of the 123 I sent. That last number is the documented
+default behavior, and I wanted to see whether the emulator matches
+it.</p>
+<p>Everything is synthetic. The drone is a Python script and
+<code>DEMO-ZONE</code> is a rectangle I drew over Ho Chi Minh City. It
+is a demo zone, not an airport and not an official no-fly area. The 120
+m limit is a number this lab picked.</p>
+<p>This is part 5 of a series on AWS Emulator, the official local
+emulator of the AWS APIs. I ran everything on 2026-12-21 against version
+1.0.1348, in the Docker image, on an Apple-silicon Mac. No AWS account
+is involved.</p>
+<h2 id="what-the-lab-builds">What the lab builds</h2>
+<p><strong>The flight is a straight line through a rectangle, and two
+IoT rules read it.</strong> One point every 2 seconds, 123 points, 244
+seconds of flight at 12 m/s. 29 of the points fall inside
+<code>DEMO-ZONE</code>. The altitude climbs past the limit twice: 8
+points between 125 and 132 m before the zone, and 4 points between 140
+and 134 m inside it.</p>
+<p>[IMAGE: part-5-flight-map.png]</p>
+<p>The map is drawn from the generated points, not from anything the
+tracker stored.</p>
+<p>[IMAGE: part-5-architecture.png]</p>
+<p><code>altitude_alert</code> filters in SQL and sends the matching
+messages to SNS. <code>track_position</code> sends everything to a
+queue, and <code>relay.py</code> moves the points into the tracker. The
+tracker is linked to a geofence collection, so each position is checked
+against <code>DEMO-ZONE</code>. When the drone crosses the border,
+Amazon Location puts an event on EventBridge, a rule hands it to a
+Lambda, and the Lambda writes a row to DynamoDB and publishes to the
+same SNS topic as the altitude rule. SNS fans out to one queue,
+<code>ops-inbox</code>. Every message there carries an
+<code>alertType</code>, <code>ALTITUDE</code> or <code>GEOFENCE</code>,
+so a test can count the two kinds apart.</p>
+<p><code>deploy.sh</code> is plain AWS CLI in eight steps and took 13.6
+s on a fresh emulator. The tracker and the geofence are four commands,
+where <code>$ZONE</code> is the polygon of the rectangle from
+<code>flight.py</code>:</p>
+<p>[CODE: bash]</p>
+<pre class="bash"><code>aws location create-tracker --tracker-name drone-fleet --query TrackerArn --output text
+COLLECTION_ARN=$(aws location create-geofence-collection --collection-name no-fly-zones --query CollectionArn --output text)
+aws location put-geofence --collection-name no-fly-zones --geofence-id DEMO-ZONE --geometry &quot;$ZONE&quot;
+aws location associate-tracker-consumer --tracker-name drone-fleet --consumer-arn &quot;$COLLECTION_ARN&quot;</code></pre>
+<p>I left <code>PositionFiltering</code> unset on the tracker. The
+CreateTracker reference says the default is <code>TimeBased</code>, and
+I wanted to look at that default later.</p>
+<p>The altitude rule is one SQL statement. <code>topic(2)</code> is the
+drone ID and the literal gives each message its
+<code>alertType</code>:</p>
+<p>[CODE: sql]</p>
+<pre class="sql"><code>SELECT *, topic(2) AS droneId, &#39;ALTITUDE&#39; AS alertType FROM &#39;drones/+/telemetry&#39; WHERE alt_m &gt; 120</code></pre>
+<h2 id="the-first-attempt-the-location-action">The first attempt: the
+location action</h2>
+<p><strong>The rule is accepted, the message matches, and the tracker
+stays empty.</strong> The <code>location</code> action takes a device
+ID, a latitude, a longitude and an optional timestamp. I filled them
+with substitution templates:</p>
+<p>[CODE: json]</p>
+<pre class="json"><code>{&quot;location&quot;: {&quot;roleArn&quot;: &quot;...&quot;, &quot;trackerName&quot;: &quot;drone-fleet&quot;, &quot;deviceId&quot;: &quot;${topic(2)}&quot;,
+  &quot;latitude&quot;: &quot;${lat}&quot;, &quot;longitude&quot;: &quot;${lon}&quot;, &quot;timestamp&quot;: {&quot;value&quot;: &quot;${ts}&quot;, &quot;unit&quot;: &quot;SECONDS&quot;}}}</code></pre>
+<p>To be sure it was not my templates, <code>emulator-limits.sh</code>
+builds one rule with three actions on the same topic: an SQS action as
+the control, the <code>location</code> action with templates, and a
+<code>location</code> action with fixed values like the docs example. It
+publishes one message:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>== limit 1: the IoT rule action &quot;location&quot; is accepted and then does nothing
+   one rule, three actions on the same topic: SQS (control), location with substitution templates, location with fixed values
+   messages the SQS action delivered:      1
+   positions stored for device &quot;telemetry&quot;: 0
+   positions stored for device &quot;fixed-device&quot;: 0</code></pre>
+<p>The SQS action next to them delivered, so the rule fired. Neither
+<code>location</code> action stored anything, and I found nothing in the
+emulator log. I did not test what real AWS does with this rule, and the
+docs page describes the action as working.</p>
+<h2 id="the-second-attempt-a-lambda">The second attempt: a Lambda</h2>
+<p><strong>The boto3 that the emulator provides inside Lambda has no
+Location client.</strong> If a rule action can't do it, a Lambda can. An
+IoT rule can invoke a Lambda, and the Lambda can call
+<code>BatchUpdateDevicePosition</code>. The invocation arrived and then
+failed inside the function:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>UnknownServiceError: Unknown service: &#39;location&#39;. Valid service names are: sqs, sns, sts, iam, events, eventbridge, pipes, scheduler, dynamodb, logs, cloudwatchlogs, cloudwatch, apigateway, apigatewaymanagementa</code></pre>
+<p>The list is cut at 190 characters by the log line, so it ends in the
+middle of a name. The error shows up at the first call and not when the
+client is created. The Lambda Python docs say the runtime includes
+Boto3, and the boto3 on my Mac (1.45.5) has a <code>location</code>
+client. On AWS this is the standard answer. Here it isn't available.</p>
+<h2 id="the-workaround-a-queue-and-a-relay">The workaround: a queue and
+a relay</h2>
+<p><strong>With both routes closed, the position path is IoT rule, SQS,
+a script on my Mac, tracker.</strong> <code>relay.py</code> reads the
+queue until it stays empty, sorts the points by <code>ts</code>, and
+calls <code>BatchUpdateDevicePosition</code> once per point:</p>
+<p>[CODE: python]</p>
+<pre class="python"><code>points = sorted(((json.loads(m[&quot;Body&quot;]), m[&quot;ReceiptHandle&quot;]) for m in msgs), key=lambda x: x[0][&quot;ts&quot;])
+for body, _ in points:
+    geo.batch_update_device_position(TrackerName=TRACKER, Updates=[{
+        &quot;DeviceId&quot;: body[&quot;droneId&quot;], &quot;Position&quot;: [body[&quot;lon&quot;], body[&quot;lat&quot;]], &quot;SampleTime&quot;: body[&quot;ts&quot;]}])</code></pre>
+<p>The sort is there because the SQS rule action docs say the action
+doesn't support FIFO queues and that the distributed rules engine gives
+no guarantee of message order. A geofence decides ENTER or EXIT by
+comparing a position with the previous one, so order matters. I did not
+test whether the emulator reorders messages. The sort costs nothing, so
+it stays.</p>
+<p>In part 3 the emulator cut off a chain of nested in-process calls
+after 3 levels. I ran the whole flow once early to see if it would
+happen again, and it did not. The longest chain here, tracker update,
+geofence, EventBridge, Lambda, then DynamoDB and SNS to SQS, ran end to
+end. <code>position-feed</code> exists because of the two limits above,
+not because of call depth. I can't say why this chain passes when the
+one in part 3 didn't.</p>
+<h2 id="flying-it">Flying it</h2>
+<p><strong>One command publishes the flight, relays it and prints what
+came out.</strong> Publishing the 123 points took 0.8 s and relaying
+them into the tracker took 2.8 s. <code>ts</code> advances 2 s per point
+and ends at the current time, so it is a replay and not a live
+flight.</p>
+<p>[IMAGE: part-5-flight-sequence.png]</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>-- flight-incidents for drone-01 (by SampleTime):
+   ENTER  DEMO-ZONE  2026-12-21T16:19:27Z
+   EXIT   DEMO-ZONE  2026-12-21T16:20:25Z
+== ops-inbox: alerts by alertType
+   ALTITUDE: 12
+   GEOFENCE: 2</code></pre>
+<p>The ENTER is 94 s into the flight, the first of the 29 points inside
+the zone. The EXIT is at 152 s, the first point after it. That is 58
+seconds of drone time between the two rows, replayed by the emulator in
+a few seconds.</p>
+<p>The pytest file has four tests and they passed in 6.61 s. Each run
+flies a new drone ID and keeps only that drone's messages from the
+shared <code>ops-inbox</code>. They check exactly one ENTER then one
+EXIT, that the altitude alerts match the fixture points above 120 m by
+count and by timestamp, that <code>ops-inbox</code> got one ENTER and
+one EXIT with no duplicate, and the filtering case below.
+<code>destroy.sh</code> removes everything, and
+<code>leftovers.sh</code> then counts 0 for all nine kinds of resource I
+check.</p>
+<h2 id="timebased-filtering-9-of-123">TimeBased filtering: 9 of 123</h2>
+<p><strong>Every update is checked against the geofence, but not every
+update is stored.</strong> The trackers page says that with
+<code>TimeBased</code> filtering, updates that arrive more often than
+every 30 seconds are evaluated but stored once per 30 seconds for each
+device. My drone sends one every 2 seconds, so this is the case the page
+means. <code>filtering-check.py</code> flies a drone and prints what the
+tracker kept:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>tracker PositionFiltering: TimeBased
+points sent: 123 (one per 2 s, 244 s of flight)
+points stored in the tracker history: 9
+seconds between stored points: [30, 30, 30, 30, 30, 30, 30, 30]
+points inside DEMO-ZONE: 29, stored among them: 2
+ENTER SampleTime 2026-12-21T16:19:44Z  offset in flight  94 s  stored in history: False
+EXIT  SampleTime 2026-12-21T16:20:42Z  offset in flight 152 s  stored in history: False</code></pre>
+<p>Nine positions, exactly 30 seconds apart, out of 123. The two events
+fired on samples that are not in the history. So the geofence evaluated
+points the tracker threw away, which is what the page says should
+happen. For a no-fly alert that is the useful part: the crossing is
+reported at the sample where it happened, and the history stays
+short.</p>
+<p>It is also why the plot comes from the fixture. A map drawn from the
+history would show 9 dots. I only checked <code>TimeBased</code>. The
+page also describes <code>DistanceBased</code>, which ignores moves
+under 30 m. My drone moves about 24 m per sample, so that would be an
+interesting case, and I didn't run it.</p>
+<h2 id="what-changes-on-real-aws">What changes on real AWS</h2>
+<p><strong>The <code>track_position</code> rule would use the
+<code>location</code> action directly.</strong> Then
+<code>position-feed</code> and <code>relay.py</code> go away, the rule's
+role swaps <code>sqs:SendMessage</code> for
+<code>geo:BatchUpdateDevicePosition</code> on the tracker ARN, and the
+Lambda keeps the same shape. Whether the rule then behaves as the docs
+say, I can't tell you, because that is the one thing the emulator would
+not do.</p>
+<p>Two details from the references. A polygon ring needs 4 or more
+vertices with the first and last the same, and the exterior ring must be
+listed counter-clockwise. <code>flight.py</code> writes it that way and
+I did not try a clockwise ring on the emulator. And <code>ENTER</code>
+and <code>EXIT</code> events always go to EventBridge without
+<code>EventBridgeEnabled</code>. I did not set it, and the events
+arrived.</p>
+<h2 id="what-this-does-not-show">What this does not show</h2>
+<p><strong>The data is synthetic and the path is a straight
+line.</strong> <code>DEMO-ZONE</code> says nothing about real airspace,
+and a real operator's altitude rules would come from the operator. All
+figures are emulator figures. The 0.8 s publish and the 2.8 s relay say
+nothing about IoT Core or Location on AWS. I did not run this lab
+against a real account, so every statement about AWS comes from the docs
+pages, and the one place where the emulator differs from them, the
+<code>location</code> action, I could only describe from the emulator
+side.</p>
+<p>The lab has no dead-letter queue, no alarms, and the relay is a
+script that drains a queue once, not a service. If the Lambda is invoked
+twice for one event, the table keeps one row and the inbox gets two
+alerts.</p>
+<h2 id="full-write-up">Full write-up</h2>
+<p>The long version has the full code, the call-by-call reasoning and
+the doc links:</p>
+<ul>
+<li>DEV.to: [PASTE DEV.TO URL, PART 5]</li>
+<li>Lab repo (folder <code>05-drone-geofence/</code>):
+https://github.com/vovanduc/aws-emulator-labs</li>
+</ul>
+</body>
+</html>

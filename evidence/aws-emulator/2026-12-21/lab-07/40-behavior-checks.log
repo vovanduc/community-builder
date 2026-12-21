@@ -1,0 +1,57 @@
+$ ./behavior-checks.sh
+
+== 1. S3 Object Lock, COMPLIANCE, 30 s
+$ aws s3api delete-object --bucket evidence-000000000000 --key checks/lock.txt --version-id SGJHjcUT9Yz1369njrNPBNdy0dFeVIuI
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the DeleteObject operation: Access Denied because object protected by object lock.
+$ aws s3api put-object-retention --bucket evidence-000000000000 --key checks/lock.txt --version-id SGJHjcUT9Yz1369njrNPBNdy0dFeVIuI --retention Mode=COMPLIANCE,RetainUntilDate=2026-12-21T16:24:54Z
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the PutObjectRetention operation: Access Denied because object protected by object lock.
+$ aws s3api delete-object --bucket evidence-000000000000 --key checks/lock.txt
+{
+    "DeleteMarker": true,
+    "VersionId": "QCdChyPBzsHUEScJX7ldnxIIQrxucHzQ"
+}
+$ aws s3api get-object --bucket evidence-000000000000 --key checks/lock.txt /tmp/lock-check.out
+
+aws: [ERROR]: An error occurred (NoSuchKey) when calling the GetObject operation: The specified key does not exist.
+$ aws s3api get-object --bucket evidence-000000000000 --key checks/lock.txt --version-id SGJHjcUT9Yz1369njrNPBNdy0dFeVIuI --query ContentLength /tmp/lock-check.out
+6
+$ aws s3api list-object-versions --bucket evidence-000000000000 --prefix checks/ --query {versions: length(Versions), deleteMarkers: length(DeleteMarkers)}
+{
+    "versions": 1,
+    "deleteMarkers": 1
+}
+$ aws s3api put-object --bucket plain-000000000000 --key a --body /tmp/lock-check.txt --object-lock-mode COMPLIANCE --object-lock-retain-until-date 2031-01-01T00:00:00Z
+
+aws: [ERROR]: An error occurred (InvalidRequest) when calling the PutObject operation: Bucket is missing ObjectLockConfiguration
+$ aws s3api put-object --bucket evidence-000000000000 --key checks/past.txt --body /tmp/lock-check.txt --object-lock-mode COMPLIANCE --object-lock-retain-until-date 2020-01-01T00:00:00Z
+
+aws: [ERROR]: An error occurred (InvalidArgument) when calling the PutObject operation: The retain until date must be in the future!
+$ aws s3api put-bucket-versioning --bucket evidence-000000000000 --versioning-configuration Status=Suspended
+
+aws: [ERROR]: An error occurred (InvalidBucketState) when calling the PutBucketVersioning operation: An Object Lock configuration is present on this bucket, so the versioning state cannot be changed.
+
+== 2. StartExecution with a name that is already used
+$ aws stepfunctions start-execution --state-machine-arn arn:aws:states:us-east-1:000000000000:stateMachine:verify-event --name check-1797870292 --input {"event_id":"x","duration_seconds":1,"affected_workers":1} --query executionArn --output text
+arn:aws:states:us-east-1:000000000000:execution:verify-event:check-1797870292
+$ aws stepfunctions start-execution --state-machine-arn arn:aws:states:us-east-1:000000000000:stateMachine:verify-event --name check-1797870292 --input {"event_id":"x","duration_seconds":1,"affected_workers":1} --query executionArn --output text
+arn:aws:states:us-east-1:000000000000:execution:verify-event:check-1797870292
+$ aws stepfunctions start-execution --state-machine-arn arn:aws:states:us-east-1:000000000000:stateMachine:verify-event --name check-1797870292 --input {"event_id":"y"} --query executionArn --output text
+
+aws: [ERROR]: An error occurred (ExecutionAlreadyExists) when calling the StartExecution operation: Execution Already Exists: 'arn:aws:states:us-east-1:000000000000:execution:verify-event:check-1797870292'
+$ aws stepfunctions start-execution --state-machine-arn arn:aws:states:us-east-1:000000000000:stateMachine:verify-event --name check-1797870292 --input {"event_id":"x","duration_seconds":1,"affected_workers":1} --query executionArn --output text
+
+aws: [ERROR]: An error occurred (ExecutionAlreadyExists) when calling the StartExecution operation: Execution Already Exists: 'arn:aws:states:us-east-1:000000000000:execution:verify-event:check-1797870292'
+
+== 3. Kinesis mapping: disable and enable, then delete and create again at TRIM_HORIZON
+duplicate-skipped log lines so far: 0
+$ aws lambda update-event-source-mapping --uuid 41382d21-1a37-462a-b15e-47876f75d931 --no-enabled --query State --output text
+Disabling
+$ aws lambda update-event-source-mapping --uuid 41382d21-1a37-462a-b15e-47876f75d931 --enabled --query State --output text
+Enabling
+after disable/enable, 15 s later: 0 (no replay if equal to 0)
+Deleting
+$ aws lambda create-event-source-mapping --function-name dwell-engine --event-source-arn arn:aws:kinesis:us-east-1:000000000000:stream/detections --starting-position TRIM_HORIZON --batch-size 100 --query State --output text
+Creating
+after delete + create: 1 log lines; first replayed record handled 4 s after the create call

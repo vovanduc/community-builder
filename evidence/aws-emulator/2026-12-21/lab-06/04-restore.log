@@ -1,0 +1,22 @@
+$ python rollout.py --restore walk-v2
+restore-20261221T162321-walk-v2
+$ ../.venv/bin/python fleet_table.py restore-20261221T162321-walk-v2
+job restore-20261221T162321-walk-v2: IN_PROGRESS  queued=2
+robot    battery  reported  desired   delta     execution    reason
+duck-01      92%  walk-v3   walk-v2   walk-v2   QUEUED       
+duck-02      88%  walk-v3   walk-v2   walk-v2   QUEUED       
+duck-03      75%  walk-v2   walk-v2   -         -            
+duck-04      64%  walk-v2   walk-v2   -         -            
+duck-05      51%  walk-v2   walk-v2   -         -            
+$ ../.venv/bin/python robot.py duck-01
+duck-01: SUCCEEDED
+$ ../.venv/bin/python robot.py duck-02
+duck-02: SUCCEEDED
+$ ../.venv/bin/python fleet_table.py restore-20261221T162321-walk-v2
+job restore-20261221T162321-walk-v2: COMPLETED  succeeded=2
+robot    battery  reported  desired   delta     execution    reason
+duck-01      92%  walk-v2   walk-v2   -         SUCCEEDED    
+duck-02      88%  walk-v2   walk-v2   -         SUCCEEDED    
+duck-03      75%  walk-v2   walk-v2   -         -            
+duck-04      64%  walk-v2   walk-v2   -         -            
+duck-05      51%  walk-v2   walk-v2   -         -            

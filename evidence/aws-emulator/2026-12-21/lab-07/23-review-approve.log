@@ -1,0 +1,2 @@
+$ /Users/vovanduc/Code/aws-emulator-labs/.venv/bin/python review.py EVT-0f44cd1b80b980d7 approve
+EVT-0f44cd1b80b980d7 -> CONFIRMED

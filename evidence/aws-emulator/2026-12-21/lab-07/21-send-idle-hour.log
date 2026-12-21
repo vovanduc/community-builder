@@ -1,0 +1,7 @@
+$ bash -c time /Users/vovanduc/Code/aws-emulator-labs/.venv/bin/python camera_sim.py idle-hour --resource crane-01
+clip     evidence-000000000000/clips/CAM-07-crane-01-20261221T132400Z.mp4#RbNpOBRKn3qpDN9FVPlxz88NiB7CV3Li  (locked 60 s)
+sent     61 records, 2026-12-21T13:24:00Z .. 2026-12-21T14:24:00Z, resource crane-01
+
+real	0m0.488s
+user	0m0.359s
+sys	0m0.091s

@@ -1,0 +1,22 @@
+$ ./destroy.sh
+deleted: aws iot delete-job --job-id rollout-20261221T162400-walk-v2 --force
+deleted: aws iot-data delete-thing-shadow --thing-name duck-01 /dev/null
+deleted: aws iot remove-thing-from-thing-group --thing-group-name ducks --thing-name duck-01
+deleted: aws iot delete-thing --thing-name duck-01
+deleted: aws iot-data delete-thing-shadow --thing-name duck-02 /dev/null
+deleted: aws iot remove-thing-from-thing-group --thing-group-name ducks --thing-name duck-02
+deleted: aws iot delete-thing --thing-name duck-02
+deleted: aws iot-data delete-thing-shadow --thing-name duck-03 /dev/null
+deleted: aws iot remove-thing-from-thing-group --thing-group-name ducks --thing-name duck-03
+deleted: aws iot delete-thing --thing-name duck-03
+deleted: aws iot-data delete-thing-shadow --thing-name duck-04 /dev/null
+deleted: aws iot remove-thing-from-thing-group --thing-group-name ducks --thing-name duck-04
+deleted: aws iot delete-thing --thing-name duck-04
+deleted: aws iot-data delete-thing-shadow --thing-name duck-05 /dev/null
+deleted: aws iot remove-thing-from-thing-group --thing-group-name ducks --thing-name duck-05
+deleted: aws iot delete-thing --thing-name duck-05
+deleted: aws iot delete-thing-group --thing-group-name ducks
+deleted: aws s3 rm s3://robot-policies-000000000000/walk-v1.onnx
+deleted: aws s3 rm s3://robot-policies-000000000000/walk-v2.onnx
+deleted: aws s3 rm s3://robot-policies-000000000000/walk-v3.onnx
+deleted: aws s3api delete-bucket --bucket robot-policies-000000000000

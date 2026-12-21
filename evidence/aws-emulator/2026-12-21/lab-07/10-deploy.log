@@ -1,0 +1,29 @@
+$ bash -c time ./deploy.sh
+== 1. IAM roles
+== 2. DynamoDB: dwell-state, operational-events (with a stream of new rows)
+CREATING
+CREATING
+ready: events stream ENABLED
+== 3. S3 bucket evidence-000000000000 with Object Lock (retention is set per object by the camera)
+/evidence-000000000000
+== 4. SQS review-queue
+https://127.0.0.1:9480/000000000000/review-queue
+== 5. Lambda functions (python3.12)
+arn:aws:lambda:us-east-1:000000000000:function:dwell-engine
+arn:aws:lambda:us-east-1:000000000000:function:review-starter
+arn:aws:lambda:us-east-1:000000000000:function:settle-event
+== 6. Step Functions state machine verify-event (STANDARD)
+arn:aws:states:us-east-1:000000000000:stateMachine:verify-event
+== 7. Kinesis stream detections (1 shard)
+ready: stream detections ACTIVE
+== 8. Event source mappings (both read from TRIM_HORIZON)
+41382d21-1a37-462a-b15e-47876f75d931
+a151769e-e9e4-47db-84e7-a5760d852f10
+ready: dwell-engine mapping Enabled
+ready: review-starter mapping Enabled
+
+Done. Send observations: .venv/bin/python 07-evidence-pipeline/camera_sim.py idle-hour
+
+real	0m13.428s
+user	0m7.671s
+sys	0m2.745s

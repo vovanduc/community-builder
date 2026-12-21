@@ -1,0 +1,36 @@
+$ bash -c time ./destroy.sh
+deleted: aws lambda delete-event-source-mapping --uuid 57e190d0-5a3a-4820-b58d-93eac1f1ae2c
+deleted: aws lambda delete-event-source-mapping --uuid a151769e-e9e4-47db-84e7-a5760d852f10
+deleted: aws lambda delete-function --function-name dwell-engine
+deleted: aws lambda delete-function --function-name review-starter
+deleted: aws lambda delete-function --function-name settle-event
+deleted: aws kinesis delete-stream --stream-name detections
+deleted: aws stepfunctions delete-state-machine --state-machine-arn arn:aws:states:us-east-1:000000000000:stat
+deleted: aws sqs delete-queue --queue-url https://127.0.0.1:9480/000000000000/review-queue
+deleted: aws dynamodb delete-table --table-name dwell-state
+deleted: aws dynamodb delete-table --table-name operational-events
+deleted: aws iam delete-role-policy --role-name dwell-engine-role --policy-name inline
+deleted: aws iam delete-role --role-name dwell-engine-role
+deleted: aws iam delete-role-policy --role-name review-starter-role --policy-name inline
+deleted: aws iam delete-role --role-name review-starter-role
+deleted: aws iam delete-role-policy --role-name settle-event-role --policy-name inline
+deleted: aws iam delete-role --role-name settle-event-role
+deleted: aws iam delete-role-policy --role-name verify-event-role --policy-name inline
+deleted: aws iam delete-role --role-name verify-event-role
+deleted: checks/lock.txt#SGJHjcUT9Yz1369njrNPBNdy0dFeVIuI
+deleted: clips/CAM-07-crane-01-20261221T132400Z.mp4#RbNpOBRKn3qpDN9FVPlxz88NiB7CV3Li
+deleted: clips/CAM-07-crane-short-20261221T132400Z.mp4#TJHlqlzOOJzmcVlZjCqrozF2rfXAMVGf
+deleted: checks/lock.txt#QCdChyPBzsHUEScJX7ldnxIIQrxucHzQ
+waiting: 4 versions are still under retention
+waiting: 4 versions are still under retention
+waiting: 4 versions are still under retention
+waiting: 4 versions are still under retention
+deleted: clips/CAM-07-crane-4a7a48-approve-20261221T132600Z.mp4#UGf8TMJaRrv6f1GXRCBG0gxFtLtZ9m43
+deleted: clips/CAM-07-crane-4a7a48-invalid-20261221T132800Z.mp4#VPtkXK1gmB15d1qFEEGXKpnVk3NAUh8K
+deleted: clips/CAM-07-crane-4a7a48-reject-20261221T132700Z.mp4#S0GQE3U8WkZdD0vemCTt93r6iw1aFYOt
+deleted: clips/CAM-07-crane-4a7a48-short-20261221T132500Z.mp4#KsxLs9PSBR0PSRRmq5JkG4bdJ9YBaSZs
+deleted: aws s3api delete-bucket --bucket evidence-000000000000
+
+real	1m0.713s
+user	0m14.070s
+sys	0m5.046s

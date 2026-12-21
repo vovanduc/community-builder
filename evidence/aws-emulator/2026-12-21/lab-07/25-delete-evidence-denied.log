@@ -1,0 +1,4 @@
+$ ./delete-evidence.sh EVT-0f44cd1b80b980d7
+deleting evidence-000000000000/clips/CAM-07-crane-01-20261221T132400Z.mp4#RbNpOBRKn3qpDN9FVPlxz88NiB7CV3Li
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the DeleteObject operation: Access Denied because object protected by object lock.

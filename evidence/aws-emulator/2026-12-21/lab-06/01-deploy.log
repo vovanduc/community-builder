@@ -1,0 +1,21 @@
+$ ./deploy.sh
+== 1. S3 bucket robot-policies-000000000000 with walk-v1, walk-v2 and walk-v3 (fake bytes, not real ONNX models)
+/robot-policies-000000000000
+walk-v1.onnx  sha256 3a4aacc0d37453f8...
+walk-v2.onnx  sha256 be5daec9eb020702...
+walk-v3.onnx  sha256 5b71a7d432424de6...
+== 2. Thing group ducks and 5 things
+arn:aws:iot:us-east-1:000000000000:thinggroup/ducks
+arn:aws:iot:us-east-1:000000000000:thing/duck-01
+arn:aws:iot:us-east-1:000000000000:thing/duck-02
+arn:aws:iot:us-east-1:000000000000:thing/duck-03
+arn:aws:iot:us-east-1:000000000000:thing/duck-04
+arn:aws:iot:us-east-1:000000000000:thing/duck-05
+== 3. Shadows: every robot reports walk-v1 and its battery, nobody has a desired state yet
+duck-01 reported walk-v1, battery 92%
+duck-02 reported walk-v1, battery 88%
+duck-03 reported walk-v1, battery 75%
+duck-04 reported walk-v1, battery 64%
+duck-05 reported walk-v1, battery 51%
+
+Done. Try: ../.venv/bin/python fleet_table.py

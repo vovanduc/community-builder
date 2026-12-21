@@ -1,0 +1,18 @@
+$ ../.venv/bin/pytest -v
+============================= test session starts ==============================
+platform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/vovanduc/Code/aws-emulator-labs/.venv/bin/python3.15
+cachedir: .pytest_cache
+rootdir: /Users/vovanduc/Code/aws-emulator-labs/06-robot-fleet-ota
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 7 items
+
+tests/test_fleet.py::test_walk_v2_reaches_every_robot PASSED             [ 14%]
+tests/test_fleet.py::test_abort_cancels_the_queued_robot_and_nothing_else PASSED [ 28%]
+tests/test_fleet.py::test_failed_robots_keep_walk_v2_and_delta_shows_the_unfinished_rollout PASSED [ 42%]
+tests/test_fleet.py::test_abort_does_not_cancel_an_execution_already_in_progress PASSED [ 57%]
+tests/test_fleet.py::test_restore_puts_every_robot_back_and_clears_delta PASSED [ 71%]
+tests/test_fleet.py::test_wrong_sha256_makes_the_robot_report_failed PASSED [ 85%]
+tests/test_fleet.py::test_expired_url_makes_the_robot_report_failed PASSED [100%]
+
+============================== 7 passed in 4.28s ===============================
