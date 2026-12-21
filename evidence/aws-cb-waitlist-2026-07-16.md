@@ -21,7 +21,7 @@
 
 ## Kiểm lại 2026-12-21 (ảnh chụp của anh Đức)
 - ID: `ApplicationSubmission-3GafxBLqOW0xl7qvOVW7ROtG74B`, trạng thái "Received" (bước 1 trên 3: Received, Under Review, Decision).
-- Name "Duc Vo", e-mail `vovanduc1989@gmail.com`, country "Viet Nam (VN)", và đồng ý nhận email khi đơn mở lại ("Yes").
+- Name "Duc Vo", e-mail cá nhân của anh Đức (không ghi vào repo), country "Viet Nam (VN)", và đồng ý nhận email khi đơn mở lại ("Yes").
 - **Region đang chọn "GCR (Greater China: includes Hong Kong, Taiwan)".** Việt Nam thuộc "APJ (Asia Pacific)". Form waitlist hiện chỉ cho xem, không có nút sửa. Khi điền đơn thật, phải chọn **APJ**.
 
 ## Liên quan
