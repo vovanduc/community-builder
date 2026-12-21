@@ -9,7 +9,7 @@
   - [bài 3](https://dev.to/vovanduc/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-16m4) làm app event-driven với EventBridge, SQS + Pipes, Step Functions và SNS.
   - Kiểm chứng: mỗi URL trả HTTP 200, có 2 sơ đồ mermaid và clip terminal. Code ở repo public [aws-emulator-labs](https://github.com/vovanduc/aws-emulator-labs), CI xanh (run `50724394324`).
   - Mọi số liệu lấy từ log chạy thật trong [evidence/aws-emulator/2026-12-21/](evidence/aws-emulator/2026-12-21/). Chi tiết: [evidence/blog/2026-12-21-aws-emulator-series-devto.md](evidence/blog/2026-12-21-aws-emulator-series-devto.md).
-  - Bản VI đã đăng Viblo cùng ngày ([evidence/blog/2026-12-21-aws-emulator-series-viblo.md](evidence/blog/2026-12-21-aws-emulator-series-viblo.md)). Gói X chưa đăng.
+  - Bản VI đã đăng Viblo cùng ngày ([evidence/blog/2026-12-21-aws-emulator-series-viblo.md](evidence/blog/2026-12-21-aws-emulator-series-viblo.md)). Gói X phần 1 đã đăng ngày 2026-12-21 ([evidence/blog/2026-12-21-aws-emulator-part-1-x.md](evidence/blog/2026-12-21-aws-emulator-part-1-x.md)); phần 2 và 3 trên X chưa đăng.
 - **Luật giọng văn trước khi đăng (2026-12-21):** [knowledge/gotchas/ai-voice.md](knowledge/gotchas/ai-voice.md). Bản EN phải qua `checks/ai_tells.py`. Bản VI không được còn cờ P0 của `vi_scan.py` (repo `cuongducle/viet-humanize`). Checklist đăng bài có bước 9 cho việc này.
 - **API key DEV.to:** lưu lại trong Keychain service `devto` ngày 2026-12-21, đã kiểm bằng `/api/users/me` (200, `vovanduc`).
 - Repo khởi tạo: roadmap, tracker (5 sheet), content engine + intake, evidence, knowledge/ (OKF).
