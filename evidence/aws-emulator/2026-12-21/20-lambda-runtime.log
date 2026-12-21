@@ -1,0 +1,117 @@
+$ probe/run.sh
+invoke 1 (first)               267.3 ms  status=200
+invoke 2 (warm?)                10.1 ms  status=200
+invoke 3 (warm?)                 9.6 ms  status=200
+invoke 4 (warm?)                 9.3 ms  status=200
+invoke 5 (warm?)                 9.1 ms  status=200
+module_age_s, 1st vs 5th invoke: 0.231 0.27
+invoke after code update       263.5 ms  status=200
+module_age_s after update: 0.234
+log stream 1st / after update: 2026/12/21/[$LATEST]ac25c386a3ea4af4912b0e043170d270 / 2026/12/21/[$LATEST]a286c1410c65439ea81ffab99a2c55c4
+
+--- full probe output (invoke 1) ---
+{
+  "sys.version": "3.12.0 (heads/unknown-branch:0000000, Dec 21 2026, 00:43:43)\n[CPython 3.12.0 with rustc 1.99.1 (58cf8f9c3 2026-10-13)]",
+  "sys.version_info": [
+    3,
+    12,
+    0,
+    "final",
+    0
+  ],
+  "sys.executable": "/var/lang/bin/python3.12",
+  "sys.implementation": "cpython",
+  "sys.platform": "linux",
+  "sys.path": [
+    "/var/task",
+    "/opt/python/lib/python3.12/site-packages",
+    "/opt/python",
+    "/var/runtime",
+    "/var/lang/lib/python3.12"
+  ],
+  "platform.machine": "x86_64",
+  "platform.system": "Linux",
+  "platform.python_implementation": "CPython",
+  "platform.platform": "OSError: [Errno 38] a Lambda function in this emulator has no host filesystem to reach",
+  "os.uname": [
+    "Linux",
+    "2026/12/21/[$LATEST]ac25c386a3ea4af4912b0e043170d270",
+    "",
+    "",
+    "x86_64"
+  ],
+  "os.getuid": 993,
+  "os.getcwd": "/var/task",
+  "os.listdir('/')": "OSError: [Errno 38] a Lambda function in this emulator has no host filesystem to reach",
+  "os.listdir('/var/task')": [
+    "runtime_probe.py"
+  ],
+  "open('/etc/passwd')": "OSError: [Errno 38] a Lambda function in this emulator has no host filesystem to reach",
+  "boto3": {
+    "version": "1.0.0",
+    "file": "/var/runtime/boto3/__init__.py",
+    "public_names": [
+      "Session",
+      "client",
+      "resource",
+      "session",
+      "setup_default_session"
+    ]
+  },
+  "os.listdir('/var/runtime')": [
+    "aws_durable_execution_sdk_python",
+    "boto3",
+    "botocore",
+    "dateutil",
+    "jmespath",
+    "s3transfer",
+    "snapshot_restore_py.py",
+    "urllib3"
+  ],
+  "import": {
+    "boto3": "/var/runtime/boto3/__init__.py",
+    "botocore": "/var/runtime/botocore/__init__.py",
+    "requests": "ModuleNotFoundError: No module named 'requests'",
+    "urllib3": "/var/runtime/urllib3/__init__.py",
+    "json": "AttributeError: module 'json' has no attribute '__file__'",
+    "numpy": "ModuleNotFoundError: No module named 'numpy'"
+  },
+  "module_age_s": 0.231,
+  "env": {
+    "AWS_DEFAULT_REGION": "us-east-1",
+    "AWS_EXECUTION_ENV": "AWS_Lambda_python3.12",
+    "AWS_LAMBDA_FUNCTION_MEMORY_SIZE": "128",
+    "AWS_LAMBDA_FUNCTION_NAME": "runtime-probe",
+    "AWS_LAMBDA_FUNCTION_VERSION": "$LATEST",
+    "AWS_LAMBDA_INITIALIZATION_TYPE": "on-demand",
+    "AWS_LAMBDA_LOG_GROUP_NAME": "/aws/lambda/runtime-probe",
+    "AWS_LAMBDA_LOG_STREAM_NAME": "2026/12/21/[$LATEST]ac25c386a3ea4af4912b0e043170d270",
+    "AWS_LAMBDA_METADATA_API": "127.0.0.1:9002",
+    "AWS_LAMBDA_RUNTIME_API": "127.0.0.1:9001",
+    "AWS_REGION": "us-east-1",
+    "AWS_XRAY_CONTEXT_MISSING": "LOG_ERROR",
+    "AWS_XRAY_DAEMON_ADDRESS": "127.0.0.1:2000",
+    "LAMBDA_RUNTIME_DIR": "/var/runtime",
+    "LAMBDA_TASK_ROOT": "/var/task",
+    "_HANDLER": "runtime_probe.handler"
+  },
+  "context": {
+    "function_name": "runtime-probe",
+    "memory": "128",
+    "arn": "arn:aws:lambda:us-east-1:000000000000:function:runtime-probe"
+  }
+}
+
+=== docs check (2026-12-21) ===
+$ for p in getting-started-docker point-sdk-to-emulator check-project versioning setting-up; do curl -sL -H "Accept: text/markdown" https://docs.aws.amazon.com/emulator/latest/userguide/$p.html | grep -icE "lambda|python3|runtime|filesystem"; done
+getting-started-docker: 0
+point-sdk-to-emulator: 0
+check-project: 0
+versioning: 0
+setting-up: 0
+
+security.md (https://docs.aws.amazon.com/emulator/latest/userguide/security.html), verbatim:
++  **Run only code that you trust.** When the emulator runs code for you, such as function code, it doesn’t isolate that code from your machine. The code runs with your user’s permissions and can read and change your files. Make sure that the code that you pass to the emulator doesn’t do anything that you don’t intend.
+
+Third-party (not AWS docs): https://builder.aws.com/content/3MVTQ98tCPXlTbUlAS6JPLKMNQN/how-to-test-aws-lambda-locally-using-aws-emulator says, verbatim:
+the Lambda runtimes inside AWS Emulator are not the real interpreters, and the AWS SDK inside them is a shim

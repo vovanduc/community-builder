@@ -1,0 +1,4 @@
+$ .venv/bin/pytest 03-event-driven/tests -q
+......                                                                   [100%]
+6 passed in 7.52s
+exit=0

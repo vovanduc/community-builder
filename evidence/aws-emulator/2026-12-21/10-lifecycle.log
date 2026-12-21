@@ -1,0 +1,29 @@
+## start
+
+$ ls /Users/vovanduc/.aws/emulator/9370
+ca.pem
+config
+emulator_credentials
+truststore.p12
+
+$ aws s3 mb s3://lifecycle-demo
+make_bucket: lifecycle-demo
+
+$ aws s3 ls
+2026-12-21 10:36:19 lifecycle-demo
+
+## stop (SIGTERM from docker stop)
+
+$ docker stop aws-emulator-9370
+aws-emulator-9370
+
+$ ls /Users/vovanduc/.aws/emulator/9370
+
+## start again: state is gone, keys and certificate are new
+
+$ aws s3 ls
+
+(bucket count after restart: 0)
+
+$ docker stop aws-emulator-9370
+aws-emulator-9370

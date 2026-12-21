@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated:** 2026-12-07
+**Last Updated:** 2026-12-21
 
 ## Current Objective
 **F004 (in-progress). Ưu tiên số 1 tới đợt nộp AWS Community Builders (dự kiến mở đầu tháng 1/2027): viết thật nhiều bài thực hành dịch vụ AWS trong tháng 12.** Anh Đức chốt ngày 2026-12-07: bài nào có các thao tác chạy đúng trên AWS Emulator thì làm trên emulator, còn lại mới lên AWS thật. Slogan mới là "đưa sản phẩm lên cloud và kết hợp AI", vẫn nộp hạng mục AI Engineering ([ADR 0002](knowledge/decisions/0002-single-technical-spine.md)). Emulator đã được chạy thử toàn bộ ([báo cáo](evidence/aws-emulator/2026-12-07-chay-thu-toan-bo.md)). Cách host lab đang chờ anh duyệt ([nghiên cứu](docs/specs/2026-12-07-aws-emulator-lab-hosting-research.md)).
@@ -8,6 +8,8 @@
 Bài #2 (Cloudflare Workers lab) có draft EN + VI (2026-12-07), `status: draft`, chưa publish. X vẫn là kênh xuất bản chính từ 2026-10-24 ([ADR 0005](knowledge/decisions/0005-x-first-distribution.md)). Bài #1 đã có trên DEV.to, Viblo và X (Article ghim https://x.com/leebin89/article/2113839004202520780). Còn mở trên X: Post B video dọc (26/10), Thread C (28/10).
 
 **Đầu phiên tới (agent bất kỳ: Claude Code, Grok Bot, omp):** đọc [knowledge/runbooks/x-publish.md](knowledge/runbooks/x-publish.md) trước khi đăng X; lịch + nội dung từng post ở `content/x/2026-10-24-stage-drop-part-1/posts.md`. User đã có gói The X Subscription – Premium (22/10); không dùng X API (tính phí riêng). Grok Bot: user sẽ hỏi lại khi chuyển sang app; tin nhắn dán sẵn ở [grok-bot-handoff](knowledge/runbooks/grok-bot-handoff.md).
+
+**Cập nhật 2026-12-21:** đã đăng 3 bài AWS Emulator trên DEV.to, và đã public repo lab `vovanduc/aws-emulator-labs` (CI xanh). Chi tiết: [evidence/blog/2026-12-21-aws-emulator-series-devto.md](evidence/blog/2026-12-21-aws-emulator-series-devto.md). Việc kế: Viblo VI (render PNG cho mermaid), gói X, AWS Builder Center, và một bài có phần AI cho hạng mục AI Engineering. Emulator dùng image Docker `aws-emulator` trên máy này (`emulator/start.sh PORT` trong repo lab). Kiri machine `awsemu` không còn.
 
 ## Done / verified context
 - **2026-11-24 — F012 done:** Agent SDK project `agents/community-guide` (Community Guide). Đọc journey, không đăng bài. `validate` và tool call xanh; `run` fail chỉ vì chưa có `CURSOR_API_KEY` / `agent-sdk login`. Runbook: knowledge/runbooks/agent-sdk-community-guide.md. F004 vẫn là việc nội dung đang dở.

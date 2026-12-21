@@ -1,0 +1,27 @@
+$ aws bedrock-runtime converse --model-id amazon.nova-micro-v1:0 --messages ...
+
+aws: [ERROR]: An error occurred (ValidationException) when calling the Converse operation: Invocation of model ID amazon.nova-micro-v1:0 with on-demand throughput isn’t supported. Retry your request with the ID or ARN of an inference profile that contains this model.
+$ aws bedrock-runtime converse --model-id us.amazon.nova-micro-v1:0 --messages ...
+{
+    "output": {
+        "message": {
+            "role": "assistant",
+            "content": [
+                {
+                    "text": "No language model runs in this emulator. amazon.nova-micro-v1:0 generated no text for this request. The request carried 1 message(s) and 6 input token(s)."
+                }
+            ]
+        }
+    },
+    "stopReason": "end_turn",
+    "usage": {
+        "inputTokens": 6,
+        "outputTokens": 39,
+        "totalTokens": 45,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0
+    },
+    "metrics": {
+        "latencyMs": 56
+    }
+}

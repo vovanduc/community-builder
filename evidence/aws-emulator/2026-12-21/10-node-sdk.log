@@ -1,0 +1,11 @@
+## 1. NODE_EXTRA_CA_CERTS=/Users/vovanduc/.aws/emulator/9297/ca.pem
+sts get-caller-identity -> 000000000000
+s3 create+delete bucket -> node-check-1797824128368
+
+## 2. NODE_EXTRA_CA_CERTS unset
+sts get-caller-identity -> FAILED: Error | self-signed certificate | 
+s3 create+delete bucket -> FAILED: Error | self-signed certificate | 
+
+## 3. endpoint https://localhost:9297 (S3 bucket name moves into the host name)
+sts get-caller-identity -> 000000000000
+s3 create+delete bucket -> FAILED: Error | Hostname/IP does not match certificate's altnames: Host: node-check-1797824128603.localhost. is not in the cert's altnames: DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1 | 

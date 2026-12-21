@@ -3,7 +3,7 @@ type: domain
 title: AWS Emulator — giả lập API AWS chạy local
 description: AWS Emulator làm được gì, chỗ nào khác AWS thật, cách cài trên máy này, và vì sao không host nó làm lab dùng chung.
 tags: [aws, emulator, lab, testing]
-timestamp: 2026-12-07T00:00:00Z
+timestamp: 2026-12-21T00:00:00Z
 resource: https://github.com/aws/aws-emulator
 ---
 # Là gì
@@ -14,9 +14,20 @@ AWS Emulator là bản giả lập API AWS chính thức của AWS, viết bằn
 - Fidelity chính thức: 85,8% trong 53.816 bài test đạt. CloudFormation 36,3%, Bedrock Runtime 69,2%, DynamoDB 94,5%, S3 89,1%, Lambda 85,3%.
 - Chi tiết và script: [evidence/aws-emulator/2026-12-07-chay-thu-toan-bo.md](../../evidence/aws-emulator/2026-12-07-chay-thu-toan-bo.md).
 
+# Số liệu và hành vi đo lại trên v1.0.1344 (2026-12-21)
+Log nằm ở [evidence/aws-emulator/2026-12-21/](../../evidence/aws-emulator/2026-12-21/). Ba bài đã đăng và repo lab: [evidence/blog/2026-12-21-aws-emulator-series-devto.md](../../evidence/blog/2026-12-21-aws-emulator-series-devto.md).
+- **Fidelity:** 80,1% (55.752 trên 69.622 bài test), tính từ `scores.json.gz` của bản 1.0.1344. AWS dặn chỉ so điểm khi cùng phiên bản bộ test, nên không so con số này với 85,8% của bản 1111.
+- **Lambda runtime:** là `CPython 3.12.0 with rustc` do emulator mang theo. Trong container không có `python3`. `boto3` bên trong Lambda là bản rút gọn `1.0.0`, chỉ có `client`, `resource` và `Session`. Hàm báo `x86_64` dù máy chủ là arm64.
+- **File của máy chủ:** trong bản Docker, `open('/etc/passwd')` và `os.listdir('/')` trả `OSError: [Errno 38]`. Trang security vẫn ghi rằng code không được cô lập, và hai lệnh lỗi không phải ranh giới bảo mật. Vẫn chỉ chạy code tin được.
+- **Giới hạn chuỗi gọi 3 tầng:** chuỗi HTTP API → Lambda → `PutEvents` → rule → Step Functions → task bị dừng với `States.Runtime` ("a chain of in-process calls already 3 deep"). Cùng chuỗi ngắn hơn một tầng thì chạy. Tài liệu không ghi giới hạn này (0 kết quả trên 15 trang user guide). Cách tránh: đặt SQS và EventBridge Pipe giữa rule và state machine.
+- **Thiếu queue policy là lỗi âm thầm:** SNS → SQS và EventBridge → SQS khi thiếu policy vẫn trả thành công (`FailedEntryCount: 0`), nhưng message không tới. Emulator ghi cảnh báo "withheld" vào log, và EventBridge tăng metric `FailedInvocations`. Role Step Functions thiếu trust `states.amazonaws.com` thì `create-state-machine` vẫn thành công, và lỗi chỉ lộ ra khi execution chạy.
+- **API Gateway → Lambda thiếu `lambda add-permission`:** mọi route trả `500`, và log emulator ghi lý do.
+- **Docker trên macOS:** image dựng từ Dockerfile của AWS build trong 49 giây và nặng 457 MB. Mỗi emulator chiếm cổng chính cộng 20 cổng kế tiếp, nên hai emulator chạy cùng lúc phải cách nhau hơn 20 cổng.
+- **CI:** gói `.deb` amd64 chạy được trên `ubuntu-latest` của GitHub Actions.
+
 # Hành vi cần nhớ khi viết bài lab
 - **Bedrock không chạy mô hình.** `Converse` và `InvokeModel` trả về đúng khung câu trả lời và đếm token, nhưng text là "No language model runs in this emulator". Bài AI cần inference thật thì phải dùng Bedrock thật hoặc một mô hình chạy local.
-- **Lambda chạy code thật** (python, nodejs, java, dotnet, ruby), ngay trong tiến trình emulator và không cô lập với máy chủ.
+- **Lambda chạy code thật** (python, nodejs, java, dotnet, ruby), ngay trong tiến trình emulator. Ghi chú này đo trên v1.0.1111. Trên v1.0.1344 bản Docker, các lệnh đọc file của máy chủ trả `Errno 38` (xem mục ở trên). Trang security vẫn ghi rằng code không được cô lập.
 - **Quyền giữa các dịch vụ được kiểm như AWS:** resource policy của Lambda (Function URL, API Gateway, EventBridge), queue policy của SQS khi nhận từ SNS, trust policy của role, quyền ghi log của execution role. Thiếu quyền thì lỗi giống AWS. Nhưng emulator không bao giờ từ chối key của chính nó, nên không dùng nó để kiểm tra bảo mật.
 - **DynamoDB TTL xóa item hết hạn trong khoảng 10 giây.** AWS có thể mất đến vài ngày.
 - **EC2 và ECS chỉ mô phỏng ở mức API.** Instance hiện `running`, task hiện `RUNNING`, nhưng chưa kiểm có container hay máy ảo chạy thật.
@@ -26,7 +37,7 @@ AWS Emulator là bản giả lập API AWS chính thức của AWS, viết bằn
 - **S3:** dùng `127.0.0.1` trong endpoint, không dùng `localhost`, để SDK đặt bucket trong path. S3 Control không tới được emulator.
 
 # Cài trên máy này (macOS, Apple silicon)
-Emulator chỉ chạy native trên Linux. Trên Mac có hai cách. Cách thứ nhất là Docker, theo Dockerfile trong tài liệu (AWS không phát hành image dựng sẵn). Cách thứ hai đã chạy được ngày 2026-12-07: `kiri machine create awsemu --distro fedora --systemd`, chạy `sudo dnf upgrade -y --refresh` trước để tránh xung đột gói `expat`, rồi cài `aws-emulator-aarch64.rpm`. Thư mục `/Users` của Mac được mount vào Kiri machine. Kiri machine không publish cổng ra macOS.
+Emulator chỉ chạy native trên Linux. Trên Mac có hai cách. Cách thứ nhất là Docker, theo Dockerfile trong tài liệu (AWS không phát hành image dựng sẵn). Cách này đã chạy được ngày 2026-12-21 qua Docker của Kiri, và là cách dùng trong repo lab (`emulator/start.sh`, `emulator/env.sh`). Cách thứ hai đã chạy được ngày 2026-12-07: `kiri machine create awsemu --distro fedora --systemd`, chạy `sudo dnf upgrade -y --refresh` trước để tránh xung đột gói `expat`, rồi cài `aws-emulator-aarch64.rpm`. Thư mục `/Users` của Mac được mount vào Kiri machine. Kiri machine không publish cổng ra macOS.
 
 # Vì sao không host làm lab dùng chung
 Tài liệu bảo mật yêu cầu giữ emulator riêng tư và không mở cổng ra internet. Code Lambda chạy với quyền của user trên máy chủ. Mọi người dùng chung một tài khoản, và các cổng tài nguyên không kiểm tra chữ ký. Chứng chỉ TLS chỉ cấp cho localhost. URL tài nguyên luôn trỏ về `127.0.0.1`, và không có tùy chọn đổi tên host. Hướng an toàn là mỗi người đọc một môi trường riêng, ví dụ devcontainer kèm GitHub Codespaces. Phân tích đầy đủ: [docs/specs/2026-12-07-aws-emulator-lab-hosting-research.md](../../docs/specs/2026-12-07-aws-emulator-lab-hosting-research.md).

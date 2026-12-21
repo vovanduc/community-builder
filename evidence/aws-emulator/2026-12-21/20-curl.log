@@ -1,0 +1,63 @@
+API=https://127.0.0.1:9402
+$ curl -i -X POST $API/orders   # first request after deploy (cold Lambda)
+HTTP/1.1 201 Created
+Content-Type: application/json
+Content-Length: 227
+X-Amzn-Requestid: GPMnh69tDXmvbQ0=
+Apigw-Requestid: GPMnh69tDXmvbQ0=
+Date: Mon, 21 Dec 2026 03:35:40 GMT
+
+{"customer": "an", "items": [{"sku": "A1", "qty": 2, "price": 9.5}, {"sku": "B2", "qty": 1, "price": 5}], "total": 24, "orderId": "a58cefc0-93ee-4405-9828-970243ac2c14", "status": "PENDING", "createdAt": "2026-12-21T03:35:40Z"}
+[http 201, total 0.238241s]
+
+$ curl -X POST $API/orders   # second request (warm)
+{"customer": "binh", "items": [{"sku": "C3", "qty": 3, "price": 0.1}], "total": 0.3, "orderId": "c605f280-74de-413a-a22e-ac1071979f27", "status": "PENDING", "createdAt": "2026-12-21T03:35:40Z"}
+[http 201, total 0.009362s]
+
+$ curl $API/orders
+[{"status": "PENDING", "orderId": "a58cefc0-93ee-4405-9828-970243ac2c14", "createdAt": "2026-12-21T03:35:40Z", "total": 24, "customer": "an", "items": [{"price": 9.5, "qty": 2, "sku": "A1"}, {"price": 5, "sku": "B2", "qty": 1}]}, {"createdAt": "2026-12-21T03:35:40Z", "customer": "binh", "orderId": "c605f280-74de-413a-a22e-ac1071979f27", "items": [{"sku": "C3", "price": 0.1, "qty": 3}], "total": 0.3, "status": "PENDING"}]
+[http 200, total 0.008573s]
+
+$ curl $API/orders/a58cefc0-93ee-4405-9828-970243ac2c14
+{"status": "PENDING", "orderId": "a58cefc0-93ee-4405-9828-970243ac2c14", "createdAt": "2026-12-21T03:35:40Z", "total": 24, "customer": "an", "items": [{"price": 9.5, "qty": 2, "sku": "A1"}, {"price": 5, "sku": "B2", "qty": 1}]}
+[http 200, total 0.007635s]
+
+$ curl $API/orders/does-not-exist   # 404
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+Content-Length: 30
+X-Amzn-Requestid: D-ZHGL2VqnbzbT8=
+Apigw-Requestid: D-ZHGL2VqnbzbT8=
+Date: Mon, 21 Dec 2026 03:35:40 GMT
+
+{"message": "order not found"}
+[http 404, total 0.007201s]
+
+$ curl -X POST $API/orders -d {"customer":"an"}   # 400, no items
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+Content-Length: 45
+X-Amzn-Requestid: rb_93zkLmYzLwIk=
+Apigw-Requestid: rb_93zkLmYzLwIk=
+Date: Mon, 21 Dec 2026 03:35:40 GMT
+
+{"message": "items must be a non-empty list"}
+[http 400, total 0.005670s]
+
+$ curl -X POST $API/orders -d {..qty:0..}   # 400, qty must be > 0
+{"message": "each item needs sku (string), qty (integer > 0), price (number >= 0)"}
+[http 400, total 0.005885s]
+
+$ curl -X DELETE $API/orders/x   # no such route
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+Content-Length: 23
+X-Amzn-Requestid: 6UjqTD5rU9Nzf0Y=
+Apigw-Requestid: 6UjqTD5rU9Nzf0Y=
+Date: Mon, 21 Dec 2026 03:35:40 GMT
+
+{"message":"Not Found"}
+[http 404, total 0.001869s]
+
+--- timing: 10 warm GET /orders
+0.008889s 0.009116s 0.009366s 0.008299s 0.007963s 0.008175s 0.009141s 0.008696s 0.008489s 0.008580s 

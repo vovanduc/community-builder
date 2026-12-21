@@ -1,0 +1,37 @@
+$ SKIP_PERMISSION=1 ./deploy.sh
+https://127.0.0.1:9402
+
+$ curl -i $(cat .api-url)/orders   # no lambda add-permission yet
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json
+Content-Length: 35
+X-Amzn-Requestid: hsReONCHwmB5JUA=
+Apigw-Requestid: hsReONCHwmB5JUA=
+Date: Mon, 21 Dec 2026 03:35:14 GMT
+
+{"message":"Internal Server Error"}
+
+$ aws lambda get-policy --function-name orders-api
+
+aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the GetPolicy operation: The resource you requested does not exist.
+
+Additional error details:
+Type: User
+
+--- emulator log line for that request:
+{"timestamp":"2026-12-21T03:35:14.208540Z","level":"INFO","fields":{"message":"refusing an invoke: this route's function allows the gateway no invocation for it, so none was made","api_id":"e77k44w5b0","stage":"$default","route_key":"GET /orders","function":"arn:aws:lambda:us-east-1:000000000000:function:orders-api"},"target":"service_com_amazonaws_apigatewayv2_apigatewayv2::service::invoke::dispatch"}
+
+$ aws lambda add-permission --function-name orders-api --statement-id apigw-invoke --action lambda:InvokeFunction --principal apigateway.amazonaws.com --source-arn arn:aws:execute-api:us-east-1:000000000000:$API_ID/*/*
+{
+    "Statement": "{\"Sid\":\"apigw-invoke\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"apigateway.amazonaws.com\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-east-1:000000000000:function:orders-api\",\"Condition\":{\"ArnLike\":{\"AWS:SourceArn\":\"arn:aws:execute-api:us-east-1:000000000000:e77k44w5b0/*/*\"}}}"
+}
+
+$ curl -i $(cat .api-url)/orders   # after add-permission
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 2
+X-Amzn-Requestid: JJ3U8yZbveV1Hrg=
+Apigw-Requestid: JJ3U8yZbveV1Hrg=
+Date: Mon, 21 Dec 2026 03:35:15 GMT
+
+[]

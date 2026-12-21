@@ -1,0 +1,59 @@
++ apt-get update -qq
++ apt-get install -y -qq curl gnupg ca-certificates
+debconf: delaying package configuration, since apt-utils is not installed
++ cd /tmp
++ PACKAGE_FILE=aws-emulator_arm64.deb
++ curl -fsSLO https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/latest/aws-emulator_arm64.deb
++ curl -fsSLO https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/latest/aws-emulator_arm64.deb.sig
++ ls -la aws-emulator_arm64.deb
+-rw-r--r-- 1 root root 270367760 Dec 21 03:27 aws-emulator_arm64.deb
++ curl -fsSLo aws-publishing.asc https://downloads.aws.com/keys/gpg/current.asc
++ gpg --import aws-publishing.asc
+gpg: directory '/root/.gnupg' created
+gpg: keybox '/root/.gnupg/pubring.kbx' created
+gpg: /root/.gnupg/trustdb.gpg: trustdb created
+gpg: key 2E5BF49BD940F624: public key "SSM Publishing <ssm-publishing@amazon.com>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
++ gpg --fingerprint ssm-publishing@amazon.com
+pub   rsa4096 2026-07-20 [SC]
+      98BC F336 A3BE 53B7 34E9  67C5 2E5B F49B D940 F624
+uid           [ unknown] SSM Publishing <ssm-publishing@amazon.com>
+
++ gpg --verify aws-emulator_arm64.deb.sig aws-emulator_arm64.deb
+gpg: Signature made Mon Dec 21 01:55:04 2026 UTC
+gpg:                using RSA key 98BCF336A3BE53B734E967C52E5BF49BD940F624
+gpg: Good signature from "SSM Publishing <ssm-publishing@amazon.com>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 98BC F336 A3BE 53B7 34E9  67C5 2E5B F49B D940 F624
++ apt-get install -y -qq ./aws-emulator_arm64.deb
+debconf: delaying package configuration, since apt-utils is not installed
+
+real	0m6.044s
+user	0m18.161s
+sys	0m1.308s
++ aws-emulator -v
+Version: 1.0.1344
+Release date: 2026.12.20
+Commit: 9561e0825f9f5417d1781b919ac3f0d4862f9285
++ du -sh /opt/aws-emulator
+1.3G	/opt/aws-emulator
++ useradd -m dev
++ su dev -c 'aws-emulator --telemetry off > /tmp/emu.log 2>&1 &'
+++ seq 30
++ for i in $(seq 30)
++ curl -sf --cacert /home/dev/.aws/emulator/9297/ca.pem https://127.0.0.1:9297/__admin/health
++ sleep 1
++ for i in $(seq 30)
++ curl -sf --cacert /home/dev/.aws/emulator/9297/ca.pem https://127.0.0.1:9297/__admin/health
+ok
+health-after=2s
++ break
++ echo
++ echo health-after=2s
++ head -c 600 /tmp/emu.log
+{"timestamp":"2026-12-21T03:27:41.504591Z","level":"INFO","fields":{"message":"aws-emulator emulator starting"},"target":"aws_emulator"}
+This emulator collects usage and error telemetry: disabled (via the embedding configuration); to turn it back on, remove every opt-out setting and restart
+{"timestamp":"2026-12-21T03:27:41.635561Z","level":"INFO","fields":{"message":"request authentication enabled","credentials_file":"/home/dev/.aws/emulator/9297/emulator_credentials"},"target":"aws_emulator_server"}
+{"timestamp":"2026-12-21T03:27:41.635630Z","level":"INFO","fields":{"message":"emulator serve

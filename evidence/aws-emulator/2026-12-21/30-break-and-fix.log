@@ -1,0 +1,40 @@
+$ ./break-and-fix.sh
+################ CASE 1: SNS topic -> SQS queue, queue has no policy for SNS
+-- subscribe works, publish works: neither call reports a problem
+arn:aws:sns:us-east-1:000000000000:bf-topic:907f5cf8-f075-45fe-a353-7c0d3d23cbb6
+693fbdcb-1c80-49e6-8f8c-332561554621
+-- BROKEN: the delivery is asynchronous, so the failure shows up only as a missing message:
+"nothing arrived"
+-- emulator log says:
+{"timestamp":"2026-12-21T03:52:56.470259Z","level":"WARN","fields":{"message":"the subscribed queue's policy does not allow this service to send it a message, so the notification is withheld","subscription":"arn:aws:sns:us-east-1:000000000000:bf-topic:907f5cf8-f075-45fe-a353-7c0d3d23cbb6","queue":"https://sqs.us-east-1.amazonaws.com/000000000000/bf-queue"},"target":"service_com_amazonaws_sns_amazonsimplenotificationservice::ops::publish"}
+-- FIX: queue policy that allows sns.amazonaws.com for this topic
+06e90160-bdb3-4d50-8acd-5bacde6ac11a
+-- FIXED (the message published before the fix is lost, SNS does not retry it):
+["after-fix"]
+
+################ CASE 2: state machine role does not trust states.amazonaws.com
+arn:aws:iam::000000000000:role/bf-sfn-role
+-- BROKEN: creating the state machine is accepted...
+arn:aws:states:us-east-1:000000000000:stateMachine:bf-sm
+-- ...the execution fails when its first task needs the role:
+{"status":"FAILED","error":"States.TaskFailed","cause":"The principal states.amazonaws.com is not authorized to assume the provided role. (role: arn:aws:iam::000000000000:role/bf-sfn-role)"}
+-- FIX: put states.amazonaws.com in the role's trust policy
+-- FIXED:
+{"status":"SUCCEEDED","error":null}
+
+################ CASE 3: EventBridge rule -> SQS queue, queue has no policy for events.amazonaws.com
+arn:aws:events:us-east-1:000000000000:event-bus/bf-bus
+0
+-- BROKEN: PutEvents reports FailedEntryCount (0 = accepted by the bus; target delivery comes later):
+0
+"nothing arrived"
+-- the only trace is the rule's FailedInvocations metric (and the emulator log):
+[{"Sum":1.0,"Timestamp":"2026-12-21T10:53:00+07:00"}]
+{"timestamp":"2026-12-21T03:53:14.631168Z","level":"WARN","fields":{"message":"an EventBridge delivery was withheld: the queue's own policy does not allow this service to send it a message","queue":"https://sqs.us-east-1.amazonaws.com/000000000000/bf-target","rule":"bf-rule","resource":"arn:aws:sqs:us-east-1:000000000000:bf-target"},"target":"service_com_amazonaws_eventbridge_awsevents::ops::put_events"}
+-- FIX: queue policy that allows events.amazonaws.com for this rule
+0
+-- FIXED (the event sent before the fix is gone):
+["{\"version\":\"0\",\"id\":\"18f3287f-0bb7-dde8-0000-000000000017\",\"detail-type\":\"test\",\"source\":\"bf.app\",\"account\":\"000000000000\",\"time\":\"2026-12-21T03:53:22Z\",\"region\":\"us-east-1\",\"resources\":[],\"detail\":{\"n\":\"after-fix\"}}"]
+
+break-and-fix: done, bf-* resources removed.
+exit=0

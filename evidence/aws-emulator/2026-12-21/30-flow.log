@@ -1,0 +1,55 @@
+$ ./demo.sh
+
+################ order of 39.98 (below the 1000 limit)
+$ POST https://127.0.0.1:9342/orders   {"customer":"an","items":[{"sku":"A1","qty":2,"price":19.99}]}
+{"orderId":"df0729ad-cb36-45c9-bdb2-20bc394ca235","customer":"an","items":[{"sku":"A1","qty":2,"price":19.99}],"total":39.98,"status":"PENDING","createdAt":"2026-12-21T03:52:21Z"}
+-- poll GET /orders/df0729ad-cb36-45c9-bdb2-20bc394ca235
+  poll 1: PENDING
+  poll 2: CONFIRMED
+-- final item:
+{"orderId":"df0729ad-cb36-45c9-bdb2-20bc394ca235","status":"CONFIRMED","total":39.98}
+-- state machine execution:
+{"status":"SUCCEEDED","input":"[{\"orderId\":\"df0729ad-cb36-45c9-bdb2-20bc394ca235\",\"customer\":\"an\",\"total\":39.98}]"}
+-- states it went through:
+    ExtractOrder
+    ReserveStock
+    ChargePayment
+    PaymentOk?
+    Confirm
+    NotifyConfirmed
+-- messages about this order in the two queues:
+  order-email:
+    {"orderId":"df0729ad-cb36-45c9-bdb2-20bc394ca235","status":"CONFIRMED"}
+  order-analytics:
+    {"orderId":"df0729ad-cb36-45c9-bdb2-20bc394ca235","status":"CONFIRMED"}
+
+################ order of 1501 (above the limit)
+$ POST https://127.0.0.1:9342/orders   {"customer":"binh","items":[{"sku":"TV","qty":2,"price":750.5}]}
+{"orderId":"90bb5d57-bde1-406a-b8b8-3b9526f8d73a","customer":"binh","items":[{"sku":"TV","qty":2,"price":750.5}],"total":1501,"status":"PENDING","createdAt":"2026-12-21T03:52:25Z"}
+-- poll GET /orders/90bb5d57-bde1-406a-b8b8-3b9526f8d73a
+  poll 1: PENDING
+  poll 2: REJECTED
+-- final item:
+{"orderId":"90bb5d57-bde1-406a-b8b8-3b9526f8d73a","status":"REJECTED","total":1501}
+-- state machine execution:
+{"status":"SUCCEEDED","input":"[{\"orderId\":\"90bb5d57-bde1-406a-b8b8-3b9526f8d73a\",\"customer\":\"binh\",\"total\":1501}]"}
+-- states it went through:
+    ExtractOrder
+    ReserveStock
+    ChargePayment
+    PaymentOk?
+    Reject
+    NotifyRejected
+-- messages about this order in the two queues:
+  order-email:
+    {"orderId":"90bb5d57-bde1-406a-b8b8-3b9526f8d73a","status":"REJECTED","reason":"total 1501 is above the 1000 limit"}
+  order-analytics:
+    {"orderId":"90bb5d57-bde1-406a-b8b8-3b9526f8d73a","status":"REJECTED","reason":"total 1501 is above the 1000 limit"}
+
+################ duplicate delivery: start the workflow a second time for the confirmed order
+{"status":"SUCCEEDED"}
+-- the conditional update refused, the Catch sent it to AlreadyProcessed, and the order is unchanged:
+    TaskFailed: DynamoDB.ConditionalCheckFailedException
+    ended in: AlreadyProcessed
+{"status":"CONFIRMED"}
+exit=0

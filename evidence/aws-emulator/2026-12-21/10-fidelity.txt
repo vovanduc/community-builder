@@ -1,0 +1,19 @@
+asset      https://github.com/aws/aws-emulator/releases/download/v1.0.1344/scores.json.gz
+gzip size  1990046 bytes   sha256 2c2fc4ac8bbea07efee735129532e59c6cd72079336ad2a8a72c44b83fdd6d11
+commit     9561e0825f9f5417d1781b919ac3f0d4862f9285   scoredAt 2026-12-21T00:21:03.359448+00:00   schemaVersion 1
+
+OVERALL    units 69723  pass 55752  fail 13870  skipped 101
+           pass rate (pass / (pass+fail))        80.1%  (55752 of 69622)
+           pass rate (pass / all incl. skipped)  80.0%
+
+service                    pass      of    rate  skipped
+lambda                     3871    4624   83.7%       23
+apigatewayv2                600     664   90.4%        1
+dynamodb                   3641    3885   93.7%        1
+events (eventbridge)       1375    1498   91.8%        2
+stepfunctions (sfn)        1665    1791   93.0%        7
+sns                         877     947   92.6%        2
+sqs                        2082    2338   89.1%        5
+iam                        1645    1988   82.7%        1
+s3                         3790    4570   82.9%       13
+bedrock-runtime             166     265   62.6%        0

@@ -1,0 +1,31 @@
+$ ./deploy.sh   (fresh emulator on 9340, arn:aws:iam::000000000000:user/emulator)
+== 1. IAM roles
+== 2. DynamoDB table orders
+CREATING
+== 3. SNS topic order-events -> SQS order-email, order-analytics
+arn:aws:sns:us-east-1:000000000000:order-events
+arn:aws:sns:us-east-1:000000000000:order-events:b6154dee-206d-46c0-ab1d-3df1a702fc94
+arn:aws:sns:us-east-1:000000000000:order-events:bc5cc3e1-5a0f-424e-8cc3-c3f91fd604c6
+== 4. Lambda functions (python3.12)
+arn:aws:lambda:us-east-1:000000000000:function:orders-api
+arn:aws:lambda:us-east-1:000000000000:function:reserve-stock
+arn:aws:lambda:us-east-1:000000000000:function:charge-payment
+== 5. Step Functions state machine order-workflow
+arn:aws:states:us-east-1:000000000000:stateMachine:order-workflow
+== 6. EventBridge bus orders + rule -> SQS order-intake
+arn:aws:events:us-east-1:000000000000:event-bus/orders
+arn:aws:events:us-east-1:000000000000:rule/orders/order-placed
+{
+    "FailedEntryCount": 0,
+    "FailedEntries": []
+}
+== 7. EventBridge Pipe order-intake -> state machine (breaks the call chain, see README)
+CREATING
+== 8. HTTP API orders-api
+POST /orders
+GET /orders
+GET /orders/{orderId}
+$default
+
+Done. API endpoint: https://127.0.0.1:9342
+exit=0

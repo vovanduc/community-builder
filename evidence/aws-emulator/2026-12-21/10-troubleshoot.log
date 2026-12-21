@@ -1,0 +1,64 @@
+## 1. put-item right after create-table
+CREATING
+
+$ aws dynamodb put-item --table-name trouble-1797824249 --item {"id": {"S": "a"}}
+
+aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the PutItem operation: Requested resource not found
+[exit 254]
+
+$ aws dynamodb put-item --table-name trouble-1797824249 --item {"id": {"S": "a"}}
+[exit 0]
+DELETING
+
+## 2. Lambda function name with a dot
+
+$ aws lambda create-function --function-name orders.api --runtime python3.12 --handler index.handler --zip-file fileb://fn.zip --role arn:aws:iam::000000000000:role/any
+
+aws: [ERROR]: An error occurred (ValidationException) when calling the CreateFunction operation: 1 validation error detected: Value 'orders.api' at 'functionName' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\$LATEST|[a-zA-Z0-9-_]+))?
+[exit 254]
+
+## 3. Other credentials in the environment win over the emulator's file
+
+$ env AWS_ACCESS_KEY_ID=NOTAREALKEY0123456789 AWS_SECRET_ACCESS_KEY=fake-secret-for-the-demo aws sts get-caller-identity
+
+aws: [ERROR]: An error occurred (InvalidClientTokenId) when calling the GetCallerIdentity operation: The security token included in the request is invalid.
+[exit 254]
+
+$ env AWS_ACCESS_KEY_ID=NOTAREALKEY0123456789 AWS_SECRET_ACCESS_KEY=fake-secret-for-the-demo aws s3 ls
+
+aws: [ERROR]: An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
+[exit 254]
+
+## 4. Port already in use
+
+$ docker run --rm -p 127.0.0.1:9297:9297 aws-emulator -p 9297 --telemetry off
+{"timestamp":"2026-12-21T03:37:33.491788Z","level":"INFO","fields":{"message":"aws-emulator emulator starting"},"target":"aws_emulator"}
+This emulator collects usage and error telemetry: disabled (via the embedding configuration); to turn it back on, remove every opt-out setting and restart
+docker: Error response from daemon: Bind for 127.0.0.1:9297 failed: port is already allocated
+
+Run 'docker run --help' for more information
+[exit 125]
+
+## 5. S3 with localhost instead of 127.0.0.1 (AWS CLI)
+
+$ env AWS_ENDPOINT_URL=https://localhost:9297 aws s3 ls
+2026-12-21 10:26:43 hello-emulator
+[exit 0]
+
+## 6. Invoke right after create-function
+Pending
+
+$ aws lambda invoke --function-name trouble-1797824253 out.json
+
+aws: [ERROR]: An error occurred (ResourceConflictException) when calling the Invoke operation: The operation cannot be performed at this time. The function is currently in the following state: Pending
+
+Additional error details:
+Type: User
+[exit 254]
+
+$ aws lambda invoke --function-name trouble-1797824253 --query StatusCode out.json
+200
+[exit 0]
+{
+    "StatusCode": 204
+}
