@@ -1,0 +1,37 @@
+$ ./destroy.sh
+deleted: aws apigatewayv2 delete-api --api-id mp67t4dbd4
+deleted: aws pipes delete-pipe --name intake-to-workflow
+deleted: aws events remove-targets --rule order-placed --event-bus-name orders --ids intake
+deleted: aws events delete-rule --name order-placed --event-bus-name orders
+deleted: aws events delete-event-bus --name orders
+deleted: aws stepfunctions delete-state-machine --state-machine-arn arn:aws:states:us-east-1:000000000000:stat
+deleted: aws lambda delete-function --function-name orders-api
+deleted: aws lambda delete-function --function-name reserve-stock
+deleted: aws lambda delete-function --function-name charge-payment
+deleted: aws sns unsubscribe --subscription-arn arn:aws:sns:us-east-1:000000000000:order-events:b6154dee-206d-
+deleted: aws sns unsubscribe --subscription-arn arn:aws:sns:us-east-1:000000000000:order-events:bc5cc3e1-5a0f-
+deleted: aws sns delete-topic --topic-arn arn:aws:sns:us-east-1:000000000000:order-events
+deleted: aws sqs delete-queue --queue-url https://127.0.0.1:9340/000000000000/order-email
+deleted: aws sqs delete-queue --queue-url https://127.0.0.1:9340/000000000000/order-analytics
+deleted: aws sqs delete-queue --queue-url https://127.0.0.1:9340/000000000000/order-intake
+deleted: aws dynamodb delete-table --table-name orders
+deleted: aws iam delete-role-policy --role-name orders-api-role --policy-name inline
+deleted: aws iam delete-role --role-name orders-api-role
+deleted: aws iam delete-role-policy --role-name workflow-lambda-role --policy-name inline
+deleted: aws iam delete-role --role-name workflow-lambda-role
+deleted: aws iam delete-role-policy --role-name order-workflow-role --policy-name inline
+deleted: aws iam delete-role --role-name order-workflow-role
+deleted: aws iam delete-role-policy --role-name intake-pipe-role --policy-name inline
+deleted: aws iam delete-role --role-name intake-pipe-role
+exit=0
+
+$ what is left?
+tables:       []
+functions:    []
+queues:       null
+topics:       []
+state machs:  []
+buses:        ["default"]
+pipes:        []
+apis:         []
+custom roles: []

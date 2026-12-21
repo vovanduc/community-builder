@@ -1,0 +1,5 @@
+$ python: 3 * 0.1 (float) = 0.30000000000000004
+3 * Decimal('0.1') = 0.3
+json.loads(parse_float=Decimal) price: Decimal('0.1')
+boto3 TypeSerializer().serialize(0.1) -> TypeError: Float types are not supported. Use Decimal types instead.
+serialize(Decimal('0.3')) -> {'N': '0.3'}

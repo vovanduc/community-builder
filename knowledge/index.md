@@ -38,6 +38,7 @@
 ### gotchas/ — cạm bẫy
 - [Lỡ cửa mở đơn](gotchas/application-windows.md)
 - [Ranh giới nguyên gốc & ghi nguồn](gotchas/originality-attribution.md)
+- [Giọng văn lộ dấu AI trong bài đăng](gotchas/ai-voice.md)
 
 ## Đã chuyển đi
 - Game **Bảng phấn tí hon** (domain cơ chế, ADR 0004, runbook vận hành, gotcha demo-web-agent) đã chuyển sang repo [`bang-phan-ti-hon`](https://github.com/vovanduc/bang-phan-ti-hon) (2026-10-13), thư mục `knowledge/`. Số ADR 0004 giữ chỗ — không tái dùng.

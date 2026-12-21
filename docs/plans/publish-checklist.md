@@ -16,6 +16,7 @@
 6. **Tags** — DEV.to max 4. Prefer: `cloudflare`, `workers`, `typescript`, `opensource` (adjust per bài).
 7. **No Worker/code drive-by** — Blog publish must not change Worker runtime unless the post’s milestone explicitly includes a deploy.
 8. **No internal notes or promises in the body** — no "canonical"/"coming soon"/"Vietnamese version planned" footers; they need revisiting later. The spoke (Viblo VI) links back to the hub instead.
+9. **Voice pass (added 2026-12-21)** — after the fact review, run an editor pass against [knowledge/gotchas/ai-voice.md](../../knowledge/gotchas/ai-voice.md). EN must pass `python3 checks/ai_tells.py <file>` and VI must have no P0 flags from `vi_scan.py scan`. Run `vi_scan.py verify <before> <after>` on both, so numbers, URLs and code stay unchanged.
 
 ## Publish mechanics
 

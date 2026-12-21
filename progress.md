@@ -1,8 +1,17 @@
 # Progress
 
-**Last Updated:** 2026-12-07
+**Last Updated:** 2026-12-21
 
 ## Current Verified State (2026-10-06)
+- **Series 3 bài AWS Emulator đã đăng trên DEV.to (2026-12-21):**
+  - [bài 1](https://dev.to/vovanduc/aws-emulator-on-my-mac-49-s-to-build-801-fidelity-and-all-state-lost-on-stop-5f3p) cài và đo emulator.
+  - [bài 2](https://dev.to/vovanduc/a-serverless-orders-api-in-8-seconds-no-aws-account-lambda-http-api-and-dynamodb-on-aws-emulator-5cj1) làm Orders API với Lambda, HTTP API và DynamoDB.
+  - [bài 3](https://dev.to/vovanduc/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-16m4) làm app event-driven với EventBridge, SQS + Pipes, Step Functions và SNS.
+  - Kiểm chứng: mỗi URL trả HTTP 200, có 2 sơ đồ mermaid và clip terminal. Code ở repo public [aws-emulator-labs](https://github.com/vovanduc/aws-emulator-labs), CI xanh (run `50724394324`).
+  - Mọi số liệu lấy từ log chạy thật trong [evidence/aws-emulator/2026-12-21/](evidence/aws-emulator/2026-12-21/). Chi tiết: [evidence/blog/2026-12-21-aws-emulator-series-devto.md](evidence/blog/2026-12-21-aws-emulator-series-devto.md).
+  - Bản VI (`content/drafts/2026-12-21-aws-emulator-bai-*-vi.md`) và gói X chưa đăng.
+- **Luật giọng văn trước khi đăng (2026-12-21):** [knowledge/gotchas/ai-voice.md](knowledge/gotchas/ai-voice.md). Bản EN phải qua `checks/ai_tells.py`. Bản VI không được còn cờ P0 của `vi_scan.py` (repo `cuongducle/viet-humanize`). Checklist đăng bài có bước 9 cho việc này.
+- **API key DEV.to:** lưu lại trong Keychain service `devto` ngày 2026-12-21, đã kiểm bằng `/api/users/me` (200, `vovanduc`).
 - Repo khởi tạo: roadmap, tracker (5 sheet), content engine + intake, evidence, knowledge/ (OKF).
 - Harness hoàn chỉnh theo dcnet-workflow: **validate-harness.mjs 100/100** (25/25 checks PASS).
 - Verify: `./init.sh` BASELINE OK (cấu trúc + JSON + 0 broken md links) — fail-fast (`set -euo pipefail`).
@@ -41,6 +50,8 @@
 - **F004 — Bài #1 lên X (2026-10-24): X Article ĐÃ ĐĂNG** https://x.com/leebin89/article/2113839004202520780 (evidence/blog/2026-10-24-stage-drop-part-1-x-article.md; fxtwitter 200 + HTTP 200). Các post còn lại theo posts.md (Post A video ghim + reply link, post VI, video dọc ngày 2, thread ngày 4). Gói nội dung: `content/x/2026-10-24-stage-drop-part-1/`: Article EN (`article.md` + `article.html` để copy rich text), `posts.md` (teaser, post video ghim, post VI, video dọc, thread C), `video-16x9.mp4` 43s và `video-9x16.mp4` 41s (H.264/AAC, phụ đề in sẵn, quay bằng Playwright từ lab thật: upload → live → curl → claim → claim lần 2 bị từ chối), `cover.png` 1500×600, 2 ảnh code, 2 sơ đồ.
 
 ## Recommended Next Step
+**Từ 2026-12-21:** đăng bản VI của 3 bài AWS Emulator lên Viblo. Mỗi bài cần render 2 sơ đồ mermaid ra PNG theo [publish-checklist](docs/plans/publish-checklist.md), vì Viblo không render mermaid. Sau đó dựng gói X cho series: Article, cùng MP4 sẵn trong `docs/media/` của repo lab. Cũng cân nhắc đăng tay một bài trên AWS Builder Center. Đầu tháng 1/2027 làm F005 (nộp AWS CB): ba bài này là link công khai có code và sơ đồ. Hạng mục AI Engineering vẫn thiếu một bài có phần AI. Ứng viên là bài S3 Vectors kèm embedding chạy local, đã ghi trong spec series.
+
 **Anh duyệt hướng host lab** trong [docs/specs/2026-12-07-aws-emulator-lab-hosting-research.md](docs/specs/2026-12-07-aws-emulator-lab-hosting-research.md) (mục «Cần anh quyết»). Đề xuất: mỗi bài lab kèm devcontainer và nút "Open in GitHub Codespaces"; không dựng emulator dùng chung trên VM public. Có duyệt rồi mới làm tiếp: (1) chạy thử một lab mẫu trên Codespaces thật (kiểm kiến trúc CPU, thời gian khởi tạo, RAM); (2) lên plan danh sách bài AWS tháng 12 ở `docs/plans/`; (3) chuẩn bị F005 (nộp AWS CB, dự kiến mở đầu tháng 1/2027).
 
 Song song: **duyệt rồi đăng bài #2** (draft 2026-12-07, chưa publish): [EN](content/drafts/2026-12-07-stage-drop-bai-2-en.md) lên DEV.to trước, rồi [VI](content/drafts/2026-12-07-stage-drop-bai-2-vi.md) lên Viblo (PNG thay mermaid). Checklist: [docs/plans/publish-checklist.md](docs/plans/publish-checklist.md). Không auto-publish. X còn mở: Post B và Thread C trong [posts.md](content/x/2026-10-24-stage-drop-part-1/posts.md) (kênh chính từ 2026-10-24, [ADR 0005](knowledge/decisions/0005-x-first-distribution.md)). **Theo dõi số liệu hằng tuần (user yêu cầu 2026-10-06):** `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/devto-stats.py` → ghi views/reactions/comments vào `evidence/blog/devto-stats.csv` (snapshot đầu 2026-10-06: 0/0/0), rồi `python3 checks/devto_stats_sync.py --write` để README và evidence khớp CSV; Viblo xem tay (views/clip/comment trên trang bài); X xem Analytics sau 48h. Key DEV.to đã cất trong Keychain service `devto` (user quyết giữ key hiện tại). Optional: `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` on stage-drop for CI.

@@ -1,0 +1,22 @@
+$ ./destroy.sh
+destroyed
+
+$ aws dynamodb list-tables
+{
+    "TableNames": []
+}
+$ aws lambda list-functions --query Functions[].FunctionName
+[]
+$ aws apigatewayv2 get-apis --query Items[].Name
+[]
+$ aws iam list-roles --query Roles[].RoleName
+[
+    "AWSServiceRoleForSupport",
+    "AWSServiceRoleForTrustedAdvisor"
+]
+$ ls 02-serverless-api
+deploy.sh
+destroy.sh
+probe
+src
+tests

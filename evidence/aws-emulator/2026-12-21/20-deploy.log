@@ -1,0 +1,8 @@
+$ ./deploy.sh
+https://127.0.0.1:9402
+real 8.04
+user 3.56
+sys 1.60
+
+$ cat .api-url
+https://127.0.0.1:9402

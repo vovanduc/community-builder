@@ -1,0 +1,23 @@
+$ .venv/bin/pytest 02-serverless-api/tests -v
+============================= test session starts ==============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/vovanduc/Code/aws-emulator-labs/.venv/bin/python3.15
+cachedir: .pytest_cache
+rootdir: /Users/vovanduc/Code/aws-emulator-labs
+collecting ... collected 10 items
+
+02-serverless-api/tests/test_api.py::test_create_order PASSED            [ 10%]
+02-serverless-api/tests/test_api.py::test_get_order PASSED               [ 20%]
+02-serverless-api/tests/test_api.py::test_list_orders PASSED             [ 30%]
+02-serverless-api/tests/test_api.py::test_unknown_order_is_404 PASSED    [ 40%]
+02-serverless-api/tests/test_api.py::test_bad_body_is_400[body0] PASSED  [ 50%]
+02-serverless-api/tests/test_api.py::test_bad_body_is_400[body1] PASSED  [ 60%]
+02-serverless-api/tests/test_api.py::test_bad_body_is_400[body2] PASSED  [ 70%]
+02-serverless-api/tests/test_api.py::test_bad_body_is_400[body3] PASSED  [ 80%]
+02-serverless-api/tests/test_api.py::test_bad_body_is_400[body4] PASSED  [ 90%]
+02-serverless-api/tests/test_api.py::test_non_json_body_is_400 PASSED    [100%]
+
+============================== 10 passed in 0.16s ==============================
+
+$ .venv/bin/pytest 02-serverless-api/tests -q
+..........                                                               [100%]
+10 passed in 0.15s

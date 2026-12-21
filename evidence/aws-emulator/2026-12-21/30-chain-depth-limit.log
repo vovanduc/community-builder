@@ -1,0 +1,21 @@
+$ ./chain-depth-limit.sh
+== setup: a rule sends the same OrderPlaced event straight to two one-step state machines (one Lambda task, one DynamoDB task)
+arn:aws:iam::000000000000:role/depth-probe-events-role
+arn:aws:states:us-east-1:000000000000:stateMachine:depth-probe-lambda
+arn:aws:states:us-east-1:000000000000:stateMachine:depth-probe-dynamodb
+arn:aws:events:us-east-1:000000000000:rule/orders/depth-probe
+{
+    "FailedEntryCount": 0,
+    "FailedEntries": []
+}
+
+== chain A: HTTP API -> Lambda orders-api -> PutEvents -> rule -> state machine -> task   (the task would be the 4th nested call)
+{"orderId":"43b8e0ff-401b-4c45-b95e-92ddd2213946","status":"PENDING"}
+  depth-probe-lambda     {"status":"FAILED","error":"States.Runtime","cause":"the 'Invoke' call of Lambda would be made from a chain of in-process calls already 3 deep, which is as deep as this emulator carries one, so nothing was run for it"}
+  depth-probe-dynamodb   {"status":"FAILED","error":"States.Runtime","cause":"the 'UpdateItem' call of DynamoDB would be made from a chain of in-process calls already 3 deep, which is as deep as this emulator carries one, so nothing was run for it"}
+
+== chain B: the same, but orders-api is invoked directly, no HTTP API in front   (the task is the 3rd nested call)
+200
+  depth-probe-lambda     {"status":"SUCCEEDED","error":null,"cause":null}
+  depth-probe-dynamodb   {"status":"SUCCEEDED","error":null,"cause":null}
+exit=0

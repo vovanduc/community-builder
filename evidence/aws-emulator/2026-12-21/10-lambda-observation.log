@@ -1,0 +1,30 @@
+
+$ uname -m
+arm64
+
+$ docker exec awsemu-9297 sh -c command -v python3 || echo "no python3 in the container"
+no python3 in the container
+
+$ aws lambda create-function --function-name probe-1797824209 --runtime python3.12 --handler index.handler --zip-file fileb://fn.zip --role arn:aws:iam::000000000000:role/any --query [FunctionName,Runtime] --output text
+probe-1797824209	python3.12
+
+$ aws lambda wait function-active-v2 --function-name probe-1797824209
+
+$ aws lambda invoke --function-name probe-1797824209 --cli-binary-format raw-in-base64-out out.json --query StatusCode
+200
+{"version": "3.12.0", "machine": "x86_64"}
+{
+    "StatusCode": 204
+}
+
+$ aws lambda create-function --function-name probe-1797824209 --runtime python3.13 --handler index.handler --zip-file fileb://fn.zip --role arn:aws:iam::000000000000:role/any --query [FunctionName,Runtime] --output text
+probe-1797824209	python3.13
+
+$ aws lambda wait function-active-v2 --function-name probe-1797824209
+
+$ aws lambda invoke --function-name probe-1797824209 --cli-binary-format raw-in-base64-out out.json --query StatusCode
+200
+{"version": "3.13.0", "machine": "x86_64"}
+{
+    "StatusCode": 204
+}
