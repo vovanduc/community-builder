@@ -90,6 +90,8 @@ Ký hiệu selector: `text/Write`, `role/button[name="Apply"]` là cú pháp Pup
 # 5b. Ảnh bìa và video cho series
 Bộ sinh ảnh bìa 1500×600 và video 16:9 / 9:16 có phụ đề nằm ở [tools/x-media/](../../tools/x-media/README.md): `node build.mjs cover <phần>` và `node build.mjs video <phần> L|P`. Nội dung từng phần nằm trong `content.mjs`. Bộ này đã dùng cho gói X phần 1–4 của series AWS Emulator (2026-12-21).
 
+Các hàm đăng tự động cho omp nằm ở `tools/x-media/omp-x-helpers.js`. Chúng dựng Article từ `article.md`, chờ X tự lưu, đăng, kiểm bài qua fxtwitter, rồi đăng chuỗi Post A, reply, ghim, quote tiếng Việt và reply Viblo theo `posts.md`. Hằng `ROOT` trong file trỏ tới thư mục của series; đổi hằng này khi làm series mới.
+
 # 6. Sau khi đăng
 - Ghi mọi URL vào `evidence/blog/<date>-<slug>-x-article.md`; cập nhật `status` trong `posts.md`, `content/index.md`, `progress.md`.
 - Sau 48h: X Analytics (impressions, profile visits, link clicks).
