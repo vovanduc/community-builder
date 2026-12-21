@@ -11,7 +11,7 @@ Chọn **AWS Community Builders** làm danh hiệu mục tiêu đầu tiên; cá
 # Lý do
 - Đường ứng tuyển tương đối rõ, chấp nhận người **đang trên hành trình** xây cộng đồng.
 - Bằng chứng cần có (blog, demo GitHub, workshop, mentoring, Q&A, meetup) **tái sử dụng được** cho GDE/MVP/Docker/CNCF/HashiCorp.
-- Hạng mục AI Engineering/Serverless khớp trục "đưa sản phẩm lên cloud và kết hợp AI". **Cập nhật 2026-12-21:** nộp Serverless làm hạng mục chính, AI Engineering làm phụ (xem [aws-programs](../domain/aws-programs.md)).
+- Hạng mục AI Engineering/Serverless khớp trục "đưa sản phẩm lên cloud và kết hợp AI". **Cập nhật 2026-12-21:** nộp Serverless (tạm thời, để được nhận trước); chuyển lên AI Engineering sau khi có đủ bài AI chạy thật (xem [aws-programs](../domain/aws-programs.md)).
 
 # Đánh đổi
 - AWS CB mở đơn ~1 lần/năm → phải canh cửa (xem [gotcha](../gotchas/application-windows.md)).

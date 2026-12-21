@@ -18,7 +18,8 @@ resource: https://builder.aws.com/community/community-builders
 - Quyền lợi: tiếp cận service team & thông tin sản phẩm mới, webinar hằng tuần, AWS Promotional Credits, hỗ trợ CFP/speaking.
 - **Hạng mục hiện có:** AI Engineering, Containers, Data (databases/analytics), Developer Tools, Cloud Ops, Machine Learning, Network Content & Delivery, Security, Serverless.
 
-# Hạng mục — ĐÃ CHỐT LẠI (2026-12-21): Serverless chính, AI Engineering phụ
+# Hạng mục — ĐÃ CHỐT LẠI (2026-12-21): nộp Serverless tạm thời, đích lâu dài AI Engineering
+Mục tiêu trước mắt là được nhận làm Builder. Serverless là hạng mục để nộp năm nay, không phải định vị lâu dài.
 Anh Đức chốt ngày 2026-12-21. Lý do: hai bài mạnh nhất (AWS Emulator phần 2 và 3) và repo lab khớp danh sách dịch vụ của Serverless; hạng mục AI Engineering đòi "regularly using Amazon Bedrock", mà đến ngày đó chưa có bài nào gọi Bedrock thật. Hướng đi: viết serverless gọi AI thật (Lambda/Step Functions gọi Bedrock) để có bằng chứng cho cả hai hạng mục. Chưa có nguồn nào nói về việc đổi hạng mục khi gia hạn. Đoạn dưới là lựa chọn cũ, giữ lại làm lịch sử.
 
 # Hạng mục — lựa chọn cũ (2026-07-16)

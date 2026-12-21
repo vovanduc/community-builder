@@ -9,7 +9,7 @@ timestamp: 2026-07-16T00:00:00Z
 Gom từ `evidence/`: danh sách link công khai + tác động, phân theo loại (blog/talk/demo/OSS/community). Cập nhật liên tục, không đợi tới hạn mới gom.
 
 # Theo chương trình
-- **AWS Community Builders:** vào waitlist trước; khi mở đơn, chọn hạng mục Serverless (lựa chọn thứ 2: AI Engineering, chốt 2026-12-21), dán link bằng chứng công khai.
+- **AWS Community Builders:** vào waitlist trước; khi mở đơn, chọn hạng mục Serverless (tạm thời, chốt 2026-12-21; chuyển lên AI Engineering sau; nếu form có ô lựa chọn thứ 2 thì điền AI Engineering), dán link bằng chứng công khai.
 - **Docker Captains:** nộp/đề cử liên tục — nộp khi đã có bằng chứng cloud-native/containers.
 - **CNCF / HashiCorp Ambassador:** canh đợt mở (⚠️ xác nhận lịch), nộp cùng bộ bằng chứng.
 - **Google Champion Innovators:** chọn 1 hạng mục GCP, nhấn chiều sâu 1 mảng + hoạt động GDG.

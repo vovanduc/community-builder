@@ -1,6 +1,6 @@
 # Kế hoạch bài 5: Lambda gọi Bedrock thật
 
-> Soạn 2026-12-21. Bài 5 là bài tiếp nối series AWS Emulator, và là bài đầu tiên chạy trên tài khoản AWS thật. Mục tiêu: có bằng chứng "serverless gọi AI thật" cho hồ sơ AWS Community Builders. Hạng mục chính của hồ sơ là Serverless, hạng mục phụ là AI Engineering (F005, chốt 2026-12-21).
+> Soạn 2026-12-21. Bài 5 là bài tiếp nối series AWS Emulator, và là bài đầu tiên chạy trên tài khoản AWS thật. Mục tiêu: có bằng chứng "serverless gọi AI thật" cho hồ sơ AWS Community Builders. Năm nay hồ sơ nộp Serverless (tạm thời, F005, chốt 2026-12-21); bài này cũng là bằng chứng đầu tiên để sau này chuyển lên AI Engineering.
 
 ## 1. Bài nói về gì
 

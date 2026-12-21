@@ -38,7 +38,7 @@ Mỗi chủ đề đi qua 3 lớp, tái sử dụng cho **mọi** danh hiệu:
 
 ### Bậc 2 — Nộp danh hiệu "Community Builder" (chủ động nộp)
 Ưu tiên **AWS Community Builders** trước (điểm khởi đầu). Khi content engine đã đều, mở rộng có chủ đích:
-- **AWS Community Builders** (hạng mục *Serverless*, phụ *AI Engineering*; chốt 2026-12-21).
+- **AWS Community Builders** (nộp *Serverless* tạm thời, chốt 2026-12-21; đích lâu dài *AI Engineering*).
 - **CNCF / HashiCorp / Docker** nếu đi sâu cloud-native/DevOps (cùng bằng chứng).
 - **Google Cloud Champion Innovators** nếu sâu GCP/AI.
 - **Microsoft MVP** — mục tiêu trung hạn, cần hồ sơ rộng-sâu-đều hơn.
