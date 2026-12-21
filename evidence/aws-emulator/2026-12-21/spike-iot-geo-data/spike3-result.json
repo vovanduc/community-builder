@@ -1,0 +1,42 @@
+{
+ "s3.object-lock.compliance": [
+  "OK",
+  {
+   "retention": "COMPLIANCE",
+   "delete_version": "AccessDenied: An error occurred (AccessDenied) when calling the DeleteObject operation: Access Denied because object protected by object lock.",
+   "shorten": "AccessDenied: An error occurred (AccessDenied) when calling the PutObjectRetention operation: Access Denied because object protected by object lock."
+  }
+ ],
+ "ddb.idempotent-put": [
+  "ERR",
+  "ResourceNotFoundException: An error occurred (ResourceNotFoundException) when calling the PutItem operation: Requested resource not found"
+ ],
+ "kinesis->lambda ESM": [
+  "OK",
+  [
+   "DET-2",
+   "DET-0",
+   "DET-1"
+  ]
+ ],
+ "sfn.waitForTaskToken (human review)": [
+  "OK",
+  {
+   "while_waiting": "RUNNING",
+   "after": "SUCCEEDED",
+   "output": "{\"verification_status\":\"CONFIRMED\"}"
+  }
+ ],
+ "mediaconvert.job->s3 output": [
+  "OK",
+  {
+   "status": "COMPLETE",
+   "outputs": [
+    [
+     "highlights/match.mp4",
+     29590
+    ]
+   ]
+  }
+ ]
+}

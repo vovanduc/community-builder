@@ -20,6 +20,9 @@ Anh Đức yêu cầu ngày 2026-12-21: mọi bài sau làm đúng như series A
 7. **Quét bí mật và dấu vết** trước khi đẩy repo lab: `gitleaks git .` và `gitleaks dir .` phải báo `no leaks found`. Grep thêm `/Users/`, email cá nhân, tên công cụ AI, chữ "coordinator/worker", và cổng riêng của worker. Commit repo lab bằng email noreply của GitHub (GitHub Settings → Emails, đặt bằng `git config user.email` trong repo lab).
 8. **Clip và video ngắn.**
    - Clip terminal quay bằng `vhs` (kịch bản `.tape` nằm trong `docs/media/` của repo lab). Chạy với `HOME=/Users/Shared/emudemo` và dấu nhắc `$ `. Xuất GIF cho DEV.to và MP4 cho X. Mỗi clip dưới 35 giây.
+   - Đổi `HOME` thì Docker mất context của Kiri và báo `failed to connect to the docker API`. Vì vậy phải giữ `DOCKER_CONFIG=$HOME/.docker` khi chạy cả emulator lẫn `vhs`: `DOCKER_CONFIG=$HOME/.docker HOME=/Users/Shared/emudemo emulator/start.sh 9297`, rồi `DOCKER_CONFIG=$HOME/.docker HOME=/Users/Shared/emudemo vhs docs/media/<clip>.tape` (đã gặp ngày 2026-12-21).
+   - Sau lệnh có `$(…)` trong tape, đợi ít nhất 3 giây rồi mới gõ lệnh kế. Đợi ít hơn thì lệnh kế bị gõ trước khi dấu nhắc hiện, và trên clip thành dòng `../.venv$ ../.venv/bin/python …`.
+   - Máy cần `aws` CLI, `vhs` và `gitleaks`. Máy này phải cài lại ngày 2026-12-21 bằng `brew install awscli gitleaks vhs`.
    - Video cho X dài 30–60 giây, có bản 16:9 và 9:16. Video gồm thẻ tiêu đề, sơ đồ kiến trúc, cảnh terminal thật và phụ đề in sẵn (feed X tự phát ở chế độ tắt tiếng).
    - Trích vài khung hình ra xem tận mắt trước khi đăng, để chắc không lộ đường dẫn hay key.
 9. **Đăng DEV.to qua API.** Key nằm trong Keychain service `devto`; kiểm bằng `GET /api/users/me`. Tạo nháp `published: false`, bỏ frontmatter, H1 và mọi HTML comment, gom vào một `series`. Anh duyệt preview rồi mới `PUT published: true`, theo thứ tự các phần. Sau mỗi phần, thay chữ "Part N" ở phần sau bằng link thật.

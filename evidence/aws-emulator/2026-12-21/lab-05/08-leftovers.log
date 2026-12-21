@@ -1,0 +1,9 @@
+iot topic rules              0
+location trackers            0
+geofence collections         0
+lambda functions             0
+eventbridge rules            0
+sns topics                   0
+sqs queues                   0
+dynamodb tables              0
+iam roles (yours)            0

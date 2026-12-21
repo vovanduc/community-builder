@@ -1,0 +1,4 @@
+$ emulator process log of this run: lines naming States.Runtime or in-process chains, then WARN/ERROR lines
+0
+WARN: the emulator listens on 0.0.0.0, port 9480, so other machines on your network can reach it, and the ports it opens for resource endpoi
+WARN: the emulator listens on 0.0.0.0, port 9480, so other machines on your network can reach it, and the ports it opens for resource endpoi

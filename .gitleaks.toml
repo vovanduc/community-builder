@@ -8,3 +8,9 @@ useDefault = true
 description = "API Gateway request ids in captured curl output"
 regexTarget = "line"
 regexes = ['''(?i)^\s*apigw-requestid:''']
+
+# The synthetic evidence clip name (an S3 object key in a probe script) matches generic-api-key; it is not a secret.
+[[allowlists]]
+description = "synthetic S3 object key CAM-07-CLIP-128.mp4"
+regexTarget = "secret"
+regexes = ['''^CAM-07-CLIP-128\.mp4$''']

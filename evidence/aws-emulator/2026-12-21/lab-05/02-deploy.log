@@ -1,0 +1,27 @@
+== 1. IAM roles
+== 2. DynamoDB table flight-incidents
+CREATING
+== 3. SNS topic drone-alerts -> SQS ops-inbox
+arn:aws:sns:us-east-1:000000000000:drone-alerts
+arn:aws:sns:us-east-1:000000000000:drone-alerts:5db49f65-3ca3-4c11-94b3-44ca484ce9f3
+== 4. SQS queue position-feed (every telemetry point, read by relay.py)
+https://127.0.0.1:9400/000000000000/position-feed
+== 5. Amazon Location: tracker drone-fleet, geofence collection no-fly-zones, geofence DEMO-ZONE
+arn:aws:geo:us-east-1:000000000000:tracker/drone-fleet
+arn:aws:geo:us-east-1:000000000000:geofence-collection/no-fly-zones
+DEMO-ZONE
+== 6. Lambda geofence-alert (python3.12)
+arn:aws:lambda:us-east-1:000000000000:function:geofence-alert
+== 7. EventBridge rule geofence-events (default bus) -> Lambda geofence-alert
+arn:aws:events:us-east-1:000000000000:rule/geofence-events
+{
+    "FailedEntryCount": 0,
+    "FailedEntries": []
+}
+== 8. IoT topic rules
+
+Done. Fly a drone: ../.venv/bin/python fly.py drone-01 && ../.venv/bin/python relay.py
+
+real	0m13.613s
+user	0m10.353s
+sys	0m3.492s

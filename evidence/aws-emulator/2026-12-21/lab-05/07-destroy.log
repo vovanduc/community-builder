@@ -1,0 +1,18 @@
+deleted: aws iot delete-topic-rule --rule-name altitude_alert
+deleted: aws iot delete-topic-rule --rule-name track_position
+deleted: aws events remove-targets --rule geofence-events --ids alert
+deleted: aws events delete-rule --name geofence-events
+deleted: aws lambda delete-function --function-name geofence-alert
+deleted: aws location disassociate-tracker-consumer --tracker-name drone-fleet --consumer-arn arn:aws:geo:us-e
+deleted: aws location delete-tracker --tracker-name drone-fleet
+deleted: aws location batch-delete-geofence --collection-name no-fly-zones --geofence-ids DEMO-ZONE
+deleted: aws location delete-geofence-collection --collection-name no-fly-zones
+deleted: aws sns unsubscribe --subscription-arn arn:aws:sns:us-east-1:000000000000:drone-alerts:5db49f65-3ca3-
+deleted: aws sns delete-topic --topic-arn arn:aws:sns:us-east-1:000000000000:drone-alerts
+deleted: aws sqs delete-queue --queue-url https://127.0.0.1:9400/000000000000/ops-inbox
+deleted: aws sqs delete-queue --queue-url https://127.0.0.1:9400/000000000000/position-feed
+deleted: aws dynamodb delete-table --table-name flight-incidents
+deleted: aws iam delete-role-policy --role-name geofence-alert-role --policy-name inline
+deleted: aws iam delete-role --role-name geofence-alert-role
+deleted: aws iam delete-role-policy --role-name iot-rules-role --policy-name inline
+deleted: aws iam delete-role --role-name iot-rules-role

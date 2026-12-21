@@ -25,6 +25,19 @@ Log nằm ở [evidence/aws-emulator/2026-12-21/](../../evidence/aws-emulator/20
 - **Docker trên macOS:** image dựng từ Dockerfile của AWS build trong 49 giây và nặng 457 MB. Mỗi emulator chiếm cổng chính cộng 20 cổng kế tiếp, nên hai emulator chạy cùng lúc phải cách nhau hơn 20 cổng.
 - **CI:** gói `.deb` amd64 chạy được trên `ubuntu-latest` của GitHub Actions.
 
+# Hành vi đo trên v1.0.1348 (2026-12-21, lab 05–07)
+Log nằm ở `evidence/aws-emulator/2026-12-21/lab-05/`, `lab-06/`, `lab-07/` và `spike-iot-geo-data/`. Mỗi điểm dưới đây có script tái hiện trong repo lab (`emulator-limits.sh`, `emulator-gaps.sh`, `behavior-checks.sh`). Reviewer GPT-6.1 Sol đã chạy lại trên emulator riêng và đối chiếu với docs AWS. Không điểm nào được thử trên AWS thật.
+- **IoT Core, chạy đúng:** rule SQL có `WHERE` và `topic(2)` lọc đúng. Action SQS và SNS chạy. Device Shadow tự tính `delta`; named shadow chạy.
+- **IoT Core, khác docs:** action `location` của rule nhận lệnh nhưng không lưu vị trí nào. Action `dynamoDBv2` ghi 0 item (thấy một lần ở spike, chưa tìm nguyên nhân). Rule không nhận topic `$aws/things/+/shadow/update/delta` và `update/accepted`.
+- **IoT Jobs:** `abortConfig` chỉ hủy execution đang `QUEUED`; execution `IN_PROGRESS` vẫn chạy (khớp docs). Placeholder `${aws:iot:s3-presigned-url-v2:…}` không được thay. `jobExecutionsRolloutConfig` được nhận, nhưng `describe-job` trả `{}` và 5 execution có cùng `queuedAt`. Sau abort, `reasonCode` và `comment` là `null`.
+- **Lambda trong emulator:** boto3 rút gọn không có client `location` (`UnknownServiceError: Unknown service: 'location'`). Lambda không gọi được Amazon Location; lab 05 phải chuyển vị trí qua SQS rồi một script trên máy.
+- **Amazon Location:** tracker gắn geofence collection phát `Location Geofence Event` (`ENTER`/`EXIT`) sang EventBridge. Lọc `TimeBased` khớp docs: gửi 123 điểm cách nhau 2 giây thì lưu 9 điểm cách nhau 30 giây, nhưng geofence vẫn được đánh giá trên các điểm không lưu.
+- **Kinesis → Lambda:** event source mapping chạy. Tắt rồi bật lại mapping không phát lại từ `TRIM_HORIZON`; xóa rồi tạo mapping mới thì phát lại sau khoảng 4 giây.
+- **Step Functions:** `StartExecution` trùng tên trả `ExecutionAlreadyExists` khi input khác hoặc execution đã đóng (khớp docs). `waitForTaskToken` qua SQS chạy.
+- **S3 Object Lock COMPLIANCE:** xóa version và rút ngắn retention đều bị `AccessDenied`; hết hạn thì xóa được. Bucket bật Object Lock phải chờ hết hạn rồi xóa từng version và delete marker.
+- **Giới hạn chuỗi gọi 3 tầng** không chặn lab 05 (tracker → EventBridge → Lambda → DynamoDB/SNS → SQS) và lab 07. Chưa biết bước nào reset bộ đếm.
+- **Không dùng được cho lab:** Rekognition trả nhãn giả ("Face/Person 66%" cho một ảnh trừu tượng). MediaConvert báo `COMPLETE` nhưng bỏ qua lệnh cắt đoạn. Timestream báo `AmbiguousService`.
+
 # Hành vi cần nhớ khi viết bài lab
 - **Bedrock không chạy mô hình.** `Converse` và `InvokeModel` trả về đúng khung câu trả lời và đếm token, nhưng text là "No language model runs in this emulator". Bài AI cần inference thật thì phải dùng Bedrock thật hoặc một mô hình chạy local.
 - **Lambda chạy code thật** (python, nodejs, java, dotnet, ruby), ngay trong tiến trình emulator. Ghi chú này đo trên v1.0.1111. Trên v1.0.1344 bản Docker, các lệnh đọc file của máy chủ trả `Errno 38` (xem mục ở trên). Trang security vẫn ghi rằng code không được cô lập.

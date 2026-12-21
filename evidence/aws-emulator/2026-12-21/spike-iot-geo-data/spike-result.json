@@ -1,0 +1,147 @@
+{
+ "iot.endpoint": [
+  "OK",
+  "127.0.0.1:9401"
+ ],
+ "iot.rule.create": [
+  "OK",
+  "created"
+ ],
+ "iot.publish->rule(sqs filter, ddb all)": [
+  "OK",
+  {
+   "sqs_msgs": [
+    "{\"ts\":2,\"alt\":130,\"lat\":10.8,\"lon\":106.6,\"drone\":\"d1\"}",
+    "{\"ts\":3,\"alt\":150,\"lat\":10.8,\"lon\":106.6,\"drone\":\"d1\"}"
+   ],
+   "ddb_items": 0
+  }
+ ],
+ "iot.shadow.delta": [
+  "OK",
+  {
+   "state": {
+    "desired": {
+     "policy": "walk-v2"
+    },
+    "reported": {
+     "policy": "walk-v1"
+    },
+    "delta": {
+     "policy": "walk-v2"
+    }
+   },
+   "metadata": {
+    "desired": {
+     "policy": {
+      "timestamp": 1797867997
+     }
+    },
+    "reported": {
+     "policy": {
+      "timestamp": 1797867997
+     }
+    }
+   },
+   "version": 2,
+   "timestamp": 1797867997
+  }
+ ],
+ "iot.shadow.named": [
+  "OK",
+  [
+   "battery"
+  ]
+ ],
+ "iot.shadow-topic->rule": [
+  "OK",
+  []
+ ],
+ "iot.jobs.flow": [
+  "OK",
+  {
+   "pending": {
+    "ResponseMetadata": {
+     "HTTPStatusCode": 200,
+     "HTTPHeaders": {
+      "content-type": "application/json",
+      "content-length": "163",
+      "date": "Mon, 21 Dec 2026 15:46:42 GMT"
+     },
+     "RetryAttempts": 0
+    },
+    "inProgressJobs": [],
+    "queuedJobs": [
+     {
+      "jobId": "rollout-v2",
+      "queuedAt": 1797868002,
+      "lastUpdatedAt": 1797868002,
+      "versionNumber": 1,
+      "executionNumber": 1
+     }
+    ]
+   },
+   "start": "IN_PROGRESS",
+   "doc": "{\"policy\": \"walk-v2\", \"url\": \"s3://policies/walk-v2.onnx\"}",
+   "job": "CANCELED",
+   "exec2": "CANCELED"
+  }
+ ],
+ "iot.presign-artifact(jobs placeholder)": [
+  "OK",
+  "{\"url\": \"${aws:iot:s3-presigned-url:https://s3.amazonaws.com/policies/walk-v2.onnx}\"}"
+ ],
+ "geo.geofence+eventbridge": [
+  "ERR",
+  "KeyError: 'Errors'"
+ ],
+ "geo.tracker+consumer": [
+  "OK",
+  {
+   "history": 1,
+   "events": [
+    "{\"version\":\"0\",\"id\":\"18f34f6d-362a-c326-0000-000000000002\",\"detail-type\":\"Location Geofence Event\",\"source\":\"aws.geo\",\"account\":\"000000000000\",\"time\":\"2026-12-21T15:46:46Z\",\"region\":\"us-east-1\",\"resources\":[\"arn:aws:geo:us-east-1:000000000000:geofence-collection/nofly\",\"arn:aws:geo:us-east-1:000000000000:tracker/fleet\"],\"detail\":{\"EventType\":\"ENTER\",\"GeofenceId\":\"SGN\",\"DeviceId\":\"d9\",\"SampleTime\":\"2026-12-21T15:47:25.7Z\",\"Position\":[106.66,10.815]}}"
+   ]
+  }
+ ],
+ "georoutes.calculate": [
+  "OK",
+  {
+   "PricingBucket": "Core",
+   "LegGeometryFormat": "FlexiblePolyline",
+   "Notices": "[]",
+   "Routes": "[{'Legs': [{'Geometry': {'Polyline': 'BGgmrxUy3uwrGoJWw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAw-BAAnfA39CA39CA39CA39CA39CA39"
+  }
+ ],
+ "firehose->s3": [
+  "ERR",
+  "ResourceNotFoundException: An error occurred (ResourceNotFoundException) when calling the PutRecord operation: Firehose imu is not active in 000000000000 account."
+ ],
+ "kinesis.put/get": [
+  "OK",
+  [
+   "b'{\"x\":1}'"
+  ]
+ ],
+ "athena.sql-over-s3": [
+  "OK",
+  [
+   [
+    "t",
+    "pitch"
+   ],
+   [
+    "3",
+    "31.0"
+   ]
+  ]
+ ],
+ "timestream.write/query": [
+  "ERR",
+  "ClientError: An error occurred (AmbiguousService) when calling the DescribeEndpoints operation (reached max retries: 2): 2 emulated services all claim requests for 'timestream': timestream, timestream; the request is rejected rather than served by an arbitrary one"
+ ],
+ "rekognition.detect_labels": [
+  "ERR",
+  "InvalidImageFormatException: An error occurred (InvalidImageFormatException) when calling the DetectLabels operation: Request has invalid image format"
+ ]
+}

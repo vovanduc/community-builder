@@ -1,6 +1,12 @@
 # Session Handoff
 
-**Last Updated:** 2026-12-21
+**Last Updated:** 2026-12-22
+
+## Việc dở cho sáng 2026-12-22
+Nội dung phần 5–7 series AWS Emulator đã làm sẵn, chưa đăng gì. Anh Đức duyệt rồi đăng từ máy công ty, nơi giữ key DEV.to. Trạng thái chi tiết, đường dẫn từng file và thứ tự đăng: đầu `progress.md`.
+- Repo lab `aws-emulator-labs` đã push lên `main` kèm lab 05–07, clip, PNG sơ đồ và CI mới. Kết quả CI ghi trong commit đóng phiên của repo này.
+- Rủi ro: clip terminal khác bài ở thời gian, timestamp và event ID (cùng số đếm và trạng thái). Video 9:16 của phần 6 và 7 có chữ terminal nhỏ (khoảng 17 px).
+- Mỗi chỗ "emulator khác AWS" trong bài chỉ được đối chiếu với docs AWS, chưa thử trên AWS thật. Bài đã ghi rõ điều này.
 
 ## Current Objective
 **F004 (in-progress). Ưu tiên số 1 tới đợt nộp AWS Community Builders (dự kiến mở đầu tháng 1/2027): viết thật nhiều bài thực hành dịch vụ AWS trong tháng 12.** Anh Đức chốt ngày 2026-12-07: bài nào có các thao tác chạy đúng trên AWS Emulator thì làm trên emulator, còn lại mới lên AWS thật. Slogan mới là "đưa sản phẩm lên cloud và kết hợp AI", vẫn nộp hạng mục AI Engineering ([ADR 0002](knowledge/decisions/0002-single-technical-spine.md)). Emulator đã được chạy thử toàn bộ ([báo cáo](evidence/aws-emulator/2026-12-07-chay-thu-toan-bo.md)). Cách host lab đang chờ anh duyệt ([nghiên cứu](docs/specs/2026-12-07-aws-emulator-lab-hosting-research.md)).

@@ -1,0 +1,8 @@
+tracker PositionFiltering: TimeBased
+points sent: 123 (one per 2 s, 244 s of flight)
+points stored in the tracker history: 9
+seconds between stored points: [30, 30, 30, 30, 30, 30, 30, 30]
+points inside DEMO-ZONE: 29, stored among them: 2
+ENTER SampleTime 2026-12-21T16:19:44Z  offset in flight  94 s  stored in history: False
+EXIT  SampleTime 2026-12-21T16:20:42Z  offset in flight 152 s  stored in history: False
+first point inside: offset 94 s, first point after the zone: offset 152 s

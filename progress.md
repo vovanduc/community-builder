@@ -1,8 +1,16 @@
 # Progress
 
-**Last Updated:** 2026-12-21
+**Last Updated:** 2026-12-22
 
 ## Current Verified State (2026-10-06)
+- **Phần 5–7 series AWS Emulator: nội dung đã làm sẵn, chưa đăng (2026-12-22).** Anh Đức duyệt nháp rồi phát hành từ máy công ty, nơi giữ key API. Ba bài:
+  - Phần 5: flycam giả lập bay qua geofence demo (IoT Core, Amazon Location, EventBridge, Lambda, DynamoDB, SNS, SQS).
+  - Phần 6: cập nhật policy cho 5 robot giả lập (Device Shadow, IoT Jobs có ngưỡng abort, S3).
+  - Phần 7: đường ống sự kiện có bằng chứng bị khóa và người duyệt (Kinesis, Lambda, DynamoDB transaction và Streams, S3 Object Lock, Step Functions `waitForTaskToken`).
+  - Lab ở `aws-emulator-labs` thư mục `05-`, `06-`, `07-`. Mình chạy lại trên emulator sạch: lab 05 `4 passed`, lab 06 `7 passed`. Reviewer chạy lại lab 07: `9 passed in 68.43s`. Cả ba `destroy.sh` dọn sạch.
+  - Nháp: `content/drafts/2026-12-21-aws-emulator-bai-{5,6,7}-{en,vi}.md`. Reviewer GPT-6.1 Sol đã soát cả ba bài và không thấy số liệu nào lệch log. Các chỗ viết quá tay đã sửa. Bản EN qua `ai_tells.py`; bản VI không còn cờ P0 của `vi_scan.py`.
+  - Gói phát hành: Viblo ở `content/viblo/2026-12-21-aws-emulator-bai-{5,6,7}.md`, X ở `content/x/2026-12-21-aws-emulator/part-{5,6,7}/`. Các chỗ cần link DEV.to có ghi rõ "dán sau khi đăng".
+  - Spec: [docs/specs/2026-12-21-aws-emulator-labs-5-7-design.md](docs/specs/2026-12-21-aws-emulator-labs-5-7-design.md). Plan có review: [docs/plans/2026-12-21-aws-emulator-labs-5-7.md](docs/plans/2026-12-21-aws-emulator-labs-5-7.md). Log: `evidence/aws-emulator/2026-12-21/lab-05/`, `lab-06/`, `lab-07/`, `spike-iot-geo-data/`.
 - **Series 3 bài AWS Emulator đã đăng trên DEV.to (2026-12-21):**
   - [bài 1](https://dev.to/vovanduc/aws-emulator-on-my-mac-49-s-to-build-801-fidelity-and-all-state-lost-on-stop-5f3p) cài và đo emulator.
   - [bài 2](https://dev.to/vovanduc/a-serverless-orders-api-in-8-seconds-no-aws-account-lambda-http-api-and-dynamodb-on-aws-emulator-5cj1) làm Orders API với Lambda, HTTP API và DynamoDB.
@@ -53,6 +61,8 @@
 - **F004 — Bài #1 lên X (2026-10-24): X Article ĐÃ ĐĂNG** https://x.com/leebin89/article/2113839004202520780 (evidence/blog/2026-10-24-stage-drop-part-1-x-article.md; fxtwitter 200 + HTTP 200). Các post còn lại theo posts.md (Post A video ghim + reply link, post VI, video dọc ngày 2, thread ngày 4). Gói nội dung: `content/x/2026-10-24-stage-drop-part-1/`: Article EN (`article.md` + `article.html` để copy rich text), `posts.md` (teaser, post video ghim, post VI, video dọc, thread C), `video-16x9.mp4` 43s và `video-9x16.mp4` 41s (H.264/AAC, phụ đề in sẵn, quay bằng Playwright từ lab thật: upload → live → curl → claim → claim lần 2 bị từ chối), `cover.png` 1500×600, 2 ảnh code, 2 sơ đồ.
 
 ## Recommended Next Step
+**Sáng 2026-12-22 (máy công ty):** anh duyệt nháp phần 5–7, rồi đăng theo [article-pipeline](knowledge/runbooks/article-pipeline.md) bước 9–10. Thứ tự: DEV.to (nháp `published:false`, duyệt preview, rồi publish theo thứ tự 5 → 6 → 7), Viblo, rồi X theo lịch đề xuất trong `posts.md`. Sau mỗi phần, dán URL DEV.to vào các chỗ có chữ "PASTE DEV.TO URL" hoặc "DÁN LINK DEV.TO". Lưu ý: clip terminal quay từ một lần chạy khác lần trích trong bài, nên thời gian, timestamp và event ID trên clip khác bài, còn số đếm và trạng thái thì khớp. Muốn khớp hết thì sửa đoạn trích theo clip, hoặc quay lại clip.
+
 **Từ 2026-12-21 (chốt phiên):** series AWS Emulator 4 bài đã lên đủ DEV.to, Viblo và X. Hạng mục nộp AWS CB năm nay là Serverless (tạm thời, để được nhận trước), đích lâu dài là AI Engineering. Việc kế, theo thứ tự:
 1. **Bài 5, Lambda gọi Bedrock thật:** [docs/plans/2026-12-21-bai-5-lambda-bedrock.md](docs/plans/2026-12-21-bai-5-lambda-bedrock.md). Bị chặn ở bước 1: anh Đức đăng nhập một tài khoản AWS cá nhân trên máy này (`aws sts get-caller-identity` phải trả account ID) và tạo AWS Budget $5.
 2. **Post B và Thread C trên X** của 4 phần, theo lịch trong `content/x/2026-12-21-aws-emulator/part-*/posts.md`. Dùng `tools/x-media/omp-x-helpers.js` và đọc [x-publish](knowledge/runbooks/x-publish.md) mục 6a–6d trước.

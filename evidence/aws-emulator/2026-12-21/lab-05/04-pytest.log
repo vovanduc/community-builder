@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/vovanduc/Code/aws-emulator-labs/.venv/bin/python3.15
+cachedir: .pytest_cache
+rootdir: /Users/vovanduc/Code/aws-emulator-labs/05-drone-geofence
+collecting ... collected 4 items
+
+tests/test_flight.py::test_exactly_one_enter_then_exit PASSED            [ 25%]
+tests/test_flight.py::test_altitude_alerts_equal_points_above_limit PASSED [ 50%]
+tests/test_flight.py::test_geofence_alerts_reach_ops_inbox_once PASSED   [ 75%]
+tests/test_flight.py::test_geofence_sees_the_points_the_tracker_does_not_store PASSED [100%]
+
+============================== 4 passed in 6.61s ===============================

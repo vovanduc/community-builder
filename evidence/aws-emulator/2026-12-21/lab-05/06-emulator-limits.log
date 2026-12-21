@@ -1,0 +1,9 @@
+== limit 1: the IoT rule action "location" is accepted and then does nothing
+   one rule, three actions on the same topic: SQS (control), location with substitution templates, location with fixed values
+   messages the SQS action delivered:      1
+   positions stored for device "telemetry": 0
+   positions stored for device "fixed-device": 0
+
+== limit 2: the boto3 inside the emulator's Lambda has no Amazon Location client (creating it works, the first call fails)
+Unhandled
+UnknownServiceError: Unknown service: 'location'. Valid service names are: sqs, sns, sts, iam, events, eventbridge, pipes, scheduler, dynamodb, logs, cloudwatchlogs, cloudwatch, apigateway, apigatewaymanagementa

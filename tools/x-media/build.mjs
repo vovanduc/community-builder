@@ -45,10 +45,11 @@ async function termScene(browser, part, o, work) {
   T.ranges.forEach((_, i) => inputs.push('-loop', '1', '-framerate', String(FPS), '-i', `${work}/cap${i}.png`));
   const K = T.clips.length, cnt = T.clips.map((_, k) => T.ranges.filter(r => r.src === k).length);
   const fc = []; T.clips.forEach((_, k) => { if (cnt[k]) fc.push(`[${k + 1}:v]split=${cnt[k]}${Array.from({ length: cnt[k] }, (_, j) => `[s${k}_${j}]`).join('')}`); });
-  const used = T.clips.map(() => 0); let t = 0; const caps = []; const crop = L ? '1200:720:0:0' : '840:720:0:0';
+  const used = T.clips.map(() => 0); let t = 0; const caps = []; const crop = T.crop || (L ? '1200:720:0:0' : '840:720:0:0');
+  const fit = T.crop ? `scale=${w.vw}:${w.vh}:flags=lanczos:force_original_aspect_ratio=decrease,pad=${w.vw}:${w.vh}:0:0:color=0x1e1e2e,setsar=1` : `scale=${w.vw}:${w.vh}:flags=lanczos,setsar=1`;
   T.ranges.forEach((r, i) => {
     const sp = r.speed || 1, du = (r.b - r.a) / sp, j = used[r.src]++;
-    fc.push(`[s${r.src}_${j}]trim=start=${r.a}:end=${r.b},setpts=(PTS-STARTPTS)/${sp},fps=${FPS},crop=${crop},scale=${w.vw}:${w.vh}:flags=lanczos,setsar=1[r${i}]`);
+    fc.push(`[s${r.src}_${j}]trim=start=${r.a}:end=${r.b},setpts=(PTS-STARTPTS)/${sp},fps=${FPS},crop=${crop},${fit}[r${i}]`);
     caps.push([t, t + du]); t += du;
   });
   const total = t;

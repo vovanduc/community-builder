@@ -186,4 +186,146 @@ export const P = {
   card: { kind: 'numbers', dur: 7.2, cap: 'Emulator figures on 40 vectors. They say nothing about AWS.',
     items: [['12.6 ms', 'median round trip, 50 runs'], ['424', 'Bedrock embedding call on the emulator'], ['3/3', 'expected products in the top 3'], ['500', 'HTTP API answer without s3vectors:GetVectors']] },
 },
+5: {
+  n: 5, slug: 'part-5', release: 'v1.0.1348',
+  title: '123 drone positions in, 9 stored',
+  coverTitle: '123 drone positions in, 9 stored',
+  sub: 'IoT Core and a Location geofence on AWS Emulator',
+  vsub: 'IoT Core and a Location geofence on AWS Emulator. One IoT action does nothing.',
+  stat: '9 / 123', statLabel: 'positions kept in the tracker history', statSize: 150, vStatSize: 170,
+  next: 'Next: an OTA rollout to 5 robots with IoT Jobs',
+  diagram: {
+    L: `flowchart LR
+  T["AWS IoT Core<br/>fly.py: 123 points"] -->|"altitude_alert"| N["SNS<br/>drone-alerts"]
+  T --> Q["SQS position-feed<br/>rule track_position<br/>then relay.py"]
+  Q --> K["Location tracker<br/>geofence<br/>DEMO-ZONE"]
+  K --> E["EventBridge<br/>then Lambda"]
+  E --> D[("DynamoDB<br/>flight-incidents")]
+  E --> N`,
+    P: `flowchart TB
+  T["AWS IoT Core<br/>fly.py: 123 points"] -->|"altitude_alert"| N["SNS<br/>drone-alerts"]
+  T --> Q["SQS position-feed<br/>rule track_position<br/>then relay.py"]
+  Q --> K["Location tracker<br/>geofence<br/>DEMO-ZONE"]
+  K --> E["EventBridge<br/>then Lambda"]
+  E --> D[("DynamoDB<br/>flight-incidents")]
+  E --> N`,
+  },
+  stages: [
+    { show: ['T'], cap: 'A synthetic drone publishes 123 positions to IoT Core, one every 2 seconds' },
+    { show: ['N'], cap: 'One rule sends the 12 points above 120 m to SNS as altitude alerts' },
+    { show: ['Q'], cap: 'The IoT location action stored nothing here, so a queue and a relay script carry the positions' },
+    { show: ['K'], cap: 'The tracker is linked to a geofence collection and checks each position against DEMO-ZONE' },
+    { show: ['E', 'D'], cap: 'ENTER and EXIT go through EventBridge to a Lambda that writes DynamoDB and alerts SNS' },
+  ],
+  term: {
+    clips: ['05-drone-geofence'],
+    crop: '1120:720:0:0',
+    steps: ['Publish', 'Relay', 'Incidents', 'Alerts'],
+    ranges: [
+      { src: 0, a: 0.8, b: 3.2, step: 0, cap: 'demo.sh flies 123 points: 29 inside DEMO-ZONE, 12 above 120 m. Each one goes to IoT Core.' },
+      { src: 0, a: 3.2, b: 4.2, speed: 0.6, step: 1, cap: 'relay.py moves the positions from the queue into the tracker.' },
+      { src: 0, a: 4.2, b: 5.6, speed: 0.6, step: 2, cap: 'DynamoDB has one ENTER and one EXIT for DEMO-ZONE.' },
+      { src: 0, a: 9.4, b: 12.0, step: 3, cap: 'The ops inbox holds 12 ALTITUDE alerts and 2 GEOFENCE alerts.' },
+      { src: 0, a: 12.0, b: 14.8, step: 3, cap: 'The first altitude alert: 125.0 m, above the 120 m limit.' },
+    ],
+  },
+  card: { kind: 'numbers', dur: 7.2, cap: 'Emulator figures from one run on release 1.0.1348. They say nothing about AWS.',
+    items: [['9/123', 'positions stored, one per 30 s with TimeBased filtering'], ['12', 'alerts for points above 120 m'], ['94 s', 'into the flight when ENTER fired, EXIT at 152 s'], ['0', 'positions stored by the IoT location action']] },
+},
+6: {
+  n: 6, slug: 'part-6', release: 'v1.0.1348',
+  title: "An abort cancels only the robot that hadn't started",
+  coverTitle: "An abort cancels only the robot that hadn't started",
+  sub: 'An OTA rollout to 5 robots with IoT Jobs on AWS Emulator',
+  vsub: "An OTA rollout to 5 robots with IoT Jobs. Four places the emulator differs from the docs.",
+  stat: '1 of 5', statLabel: 'executions canceled by the abort', statSize: 150, vStatSize: 170,
+  next: 'Next: 61 Kinesis records, one event, a human review',
+  diagram: {
+    L: `flowchart LR
+  OP["rollout.py<br/>operator"] -->|"desired"| SH[("Device Shadow<br/>per robot")]
+  OP -->|"version, SHA-256,<br/>signed URL"| JOB["IoT Job<br/>and abort rule"]
+  JOB --> R["robot.py<br/>duck-01 to duck-05"]
+  R -->|"download, hash"| S3[("S3<br/>robot-policies")]
+  R -->|"reported, on success"| SH
+  R -->|"SUCCEEDED or FAILED"| JOB`,
+    P: `flowchart TB
+  OP["rollout.py<br/>operator"] -->|"desired"| SH[("Device Shadow<br/>per robot")]
+  OP -->|"version, SHA-256,<br/>signed URL"| JOB["IoT Job<br/>and abort rule"]
+  JOB --> R["robot.py<br/>duck-01 to duck-05"]
+  R -->|"download, hash"| S3[("S3<br/>robot-policies")]
+  R -->|"reported, on success"| SH
+  R -->|"SUCCEEDED or FAILED"| JOB`,
+  },
+  stages: [
+    { show: ['OP', 'SH'], cap: 'rollout.py writes the wanted version into each robot\'s Device Shadow' },
+    { show: ['JOB'], cap: 'It also creates an IoT Job with the version, a SHA-256 and a signed URL' },
+    { show: ['R', 'S3'], cap: 'Each robot downloads the file from S3, checks the hash and runs a boot test' },
+    { show: [], cap: 'It reports SUCCEEDED or FAILED to the job, and updates its shadow only on success' },
+    { mark: ['JOB'], cap: 'The abort rule cancels the job at 35% FAILED once 4 robots have run. Only QUEUED executions are canceled.' },
+  ],
+  term: {
+    clips: ['06-robot-fleet-ota'],
+    crop: '1240:600:0:0',
+    steps: ['Before the rollout', 'Rollout walk-v2', 'Rollout walk-v3', 'The abort'],
+    ranges: [
+      { src: 0, a: 0.4, b: 2.8, step: 0, cap: 'Five robots report walk-v1. No job exists yet.' },
+      { src: 0, a: 3.4, b: 5.6, step: 1, cap: 'rollout.py walk-v2 sets desired and creates one job for all five.' },
+      { src: 0, a: 6.4, b: 10.4, speed: 1.6, step: 1, cap: 'Each robot downloads the file, checks the SHA-256 and reports.' },
+      { src: 0, a: 10.6, b: 13.4, step: 1, cap: 'The job is COMPLETED with 5 succeeded. Every robot reports walk-v2.' },
+      { src: 0, a: 15.4, b: 17.8, step: 2, cap: 'Next, walk-v3. This job carries the abort rule: cancel at 35% FAILED once 4 robots have run.' },
+      { src: 0, a: 17.8, b: 20.4, step: 2, cap: 'duck-01 and duck-02 install walk-v3 and succeed.' },
+      { src: 0, a: 20.4, b: 22.4, speed: 0.8, step: 3, cap: 'duck-03 and duck-04 are made to fail the boot check. Both report FAILED.' },
+      { src: 0, a: 22.6, b: 26.2, step: 3, cap: 'The job is CANCELED: 2 succeeded, 2 failed, and duck-05 was canceled before it started.' },
+      { src: 0, a: 26.2, b: 29.4, step: 3, cap: 'duck-01 and duck-02 keep walk-v3. An abort is not a rollback.' },
+    ],
+  },
+  card: { kind: 'numbers', dur: 7.2, cap: 'Emulator figures on 5 simulated robots, release 1.0.1348. They say nothing about AWS.',
+    items: [['1/5', 'executions canceled, the one still QUEUED'], ['35%', 'FAILED threshold, once 4 robots have executed'], ['7/7', 'tests passed in 4.28 s against the emulator'], ['null', 'reasonCode and comment on the canceled job']] },
+},
+7: {
+  n: 7, slug: 'part-7', release: 'v1.0.1348',
+  title: 'One event from 61 records, still one after two replays',
+  coverTitle: 'One event from 61 Kinesis records, still one after two replays',
+  sub: 'Locked evidence and human review on AWS Emulator',
+  vsub: 'Kinesis, DynamoDB, Step Functions and S3 Object Lock on AWS Emulator',
+  stat: '1 row', statLabel: 'after 61 records and two replays', statSize: 150, vStatSize: 170,
+  next: 'Every command and log is in the repo',
+  diagram: {
+    L: `flowchart LR
+  C["camera_sim.py<br/>61 records<br/>PutRecord"] --> K["Kinesis<br/>detections"]
+  C --> S3[("S3 bucket<br/>Object Lock<br/>COMPLIANCE")]
+  K --> D["Lambda<br/>dwell-engine<br/>one transaction"]
+  D --> EV[("DynamoDB<br/>events")]
+  EV --> SF["Step Functions<br/>started by a stream<br/>INSERT, then waits"]
+  H["review.py<br/>SendTaskSuccess"] --> SF`,
+    P: `flowchart TB
+  C["camera_sim.py<br/>61 records<br/>PutRecord"] --> K["Kinesis<br/>detections"]
+  C --> S3[("S3 bucket<br/>Object Lock<br/>COMPLIANCE")]
+  K --> D["Lambda<br/>dwell-engine<br/>one transaction"]
+  D --> EV[("DynamoDB<br/>events")]
+  EV --> SF["Step Functions<br/>started by a stream<br/>INSERT, then waits"]
+  H["review.py<br/>SendTaskSuccess"] --> SF`,
+  },
+  stages: [
+    { show: ['C', 'K'], cap: 'A synthetic camera sends 61 records to Kinesis, one per minute of crane time' },
+    { show: ['S3'], cap: 'The clip goes to an S3 bucket with Object Lock in COMPLIANCE mode' },
+    { show: ['D', 'EV'], cap: 'A Lambda turns one idle span into one event in a DynamoDB transaction. A replay writes nothing new.' },
+    { show: ['SF'], cap: 'Each new event starts one Step Functions workflow that waits for a person' },
+    { show: ['H'], cap: 'review.py sends the decision with the task token. Only a CONFIRMED event gets a cost.' },
+  ],
+  term: {
+    clips: ['07-evidence-pipeline'],
+    crop: '1200:720:0:0',
+    steps: ['Send', 'Pending event', 'Review', 'Try to delete'],
+    ranges: [
+      { src: 0, a: 1.6, b: 4.4, step: 0, cap: 'camera_sim.py sends 61 records and a clip that is locked for 60 s.' },
+      { src: 0, a: 6.0, b: 8.4, step: 1, cap: 'One event came out: PENDING, 3600 seconds, 3 workers, no cost yet.' },
+      { src: 0, a: 12.2, b: 14.6, step: 2, cap: 'review.py approves it and the event becomes CONFIRMED.' },
+      { src: 0, a: 16.4, b: 19.0, step: 2, cap: 'Now it has estimated_cost 240000 VND: 1 hour, 3 workers, 80,000 per worker-hour.' },
+      { src: 0, a: 20.2, b: 23.4, step: 3, cap: 'Deleting the clip version the event points to is denied: AccessDenied, protected by object lock.' },
+    ],
+  },
+  card: { kind: 'numbers', dur: 7.2, cap: 'Emulator figures, release 1.0.1348. The cost rate is a number I made up.',
+    items: [['1 row', 'for the event after 61 records and two replays'], ['240000', 'VND, added only after a person confirmed'], ['9 tests', 'passed in 67.89 s'], ['488ms', 'to send 61 records and upload the clip']] },
+},
 };

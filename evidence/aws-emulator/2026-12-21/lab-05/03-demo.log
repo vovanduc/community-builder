@@ -1,0 +1,17 @@
+== flight: 123 points, 244 s; inside DEMO-ZONE: 29 (ts 94..150); alt_m > 120: 12
+== publish every point to drones/drone-01/telemetry (IoT Core)
+published 123 points for drone-01 in 0.8 s (ts 1797869873..1797870117)
+== relay the positions from SQS position-feed into the tracker
+sent 123 positions to tracker drone-fleet in 2.8 s
+== wait for the ENTER and EXIT incidents in DynamoDB
+-- flight-incidents for drone-01 (by SampleTime):
+   ENTER  DEMO-ZONE  2026-12-21T16:19:27Z
+   EXIT   DEMO-ZONE  2026-12-21T16:20:25Z
+== ops-inbox: alerts by alertType
+   ALTITUDE: 12
+   GEOFENCE: 2
+-- the geofence alerts:
+   drone-01 ENTER DEMO-ZONE 2026-12-21T16:19:27Z
+   drone-01 EXIT DEMO-ZONE 2026-12-21T16:20:25Z
+-- first altitude alert:
+   drone-01 alt_m=125.0 at (10.775648, 106.694262) ts=1797869913
