@@ -1,7 +1,9 @@
 ---
 title: "Ba lỗi permission vẫn qua được lệnh đầu tiên trên AWS Emulator: app Orders event-driven với EventBridge, Step Functions và SNS"
 date: 2026-12-21
-status: draft
+status: published
+published: 2026-12-21
+url: https://viblo.asia/p/ba-loi-permission-van-qua-duoc-lenh-dau-tien-tren-aws-emulator-app-orders-event-driven-voi-eventbridge-step-functions-va-sns-gjLN07bj432
 lang: vi
 platform: Viblo
 source_en: ""

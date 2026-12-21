@@ -2,7 +2,9 @@
 title: "AWS Emulator trên Mac của mình: build 49 giây, đạt 80,1% fidelity, dừng là mất hết state"
 date: 2026-12-21
 topic: AWS Emulator: cài bằng Docker và gói Linux, trỏ CLI và SDK vào emulator, smoke test, số liệu fidelity, xử lý lỗi
-status: draft
+status: published
+published: 2026-12-21
+url: https://viblo.asia/p/aws-emulator-tren-mac-cua-minh-build-49-giay-dat-801-fidelity-dung-la-mat-het-state-QyJKzn3Q4Me
 serves: [aws-cb]
 canonical_hub: DEV.to
 series: "AWS Emulator series, part 1"

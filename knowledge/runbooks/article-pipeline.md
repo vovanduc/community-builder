@@ -17,7 +17,7 @@ Anh Đức yêu cầu ngày 2026-12-21: mọi bài sau làm đúng như series A
 4. **Viết EN và VI** theo [ai-voice](../gotchas/ai-voice.md) ngay từ bản nháp đầu. Mỗi bài có ít nhất 2 sơ đồ mermaid. Không hứa bài sau.
 5. **Soát dữ kiện độc lập** bằng agent `reviewer` (model khác họ người viết). Reviewer chạy lại lab trên emulator mới, đối chiếu từng con số với log và từng câu trích với trang gốc.
 6. **Sửa theo review và sửa giọng văn.** Bản EN phải qua `python3 checks/ai_tells.py`. Bản VI không còn cờ P0 của `vi_scan.py scan`. `vi_scan.py verify` so bản trước và bản sau để chắc dữ kiện không đổi.
-7. **Quét bí mật và dấu vết** trước khi đẩy repo lab: `gitleaks git .` và `gitleaks dir .` phải báo `no leaks found`. Grep thêm `/Users/`, email cá nhân, tên công cụ AI, chữ "coordinator/worker", và cổng riêng của worker. Commit repo lab bằng email noreply `3851842+vovanduc@users.noreply.github.com`.
+7. **Quét bí mật và dấu vết** trước khi đẩy repo lab: `gitleaks git .` và `gitleaks dir .` phải báo `no leaks found`. Grep thêm `/Users/`, email cá nhân, tên công cụ AI, chữ "coordinator/worker", và cổng riêng của worker. Commit repo lab bằng email noreply của GitHub (GitHub Settings → Emails, đặt bằng `git config user.email` trong repo lab).
 8. **Clip và video ngắn.**
    - Clip terminal quay bằng `vhs` (kịch bản `.tape` nằm trong `docs/media/` của repo lab). Chạy với `HOME=/Users/Shared/emudemo` và dấu nhắc `$ `. Xuất GIF cho DEV.to và MP4 cho X. Mỗi clip dưới 35 giây.
    - Video cho X dài 30–60 giây, có bản 16:9 và 9:16. Video gồm thẻ tiêu đề, sơ đồ kiến trúc, cảnh terminal thật và phụ đề in sẵn (feed X tự phát ở chế độ tắt tiếng).

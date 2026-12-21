@@ -1,7 +1,9 @@
 ---
 title: "Orders API serverless trong 8 giây, không cần tài khoản AWS: Lambda, HTTP API và DynamoDB trên AWS Emulator"
 date: 2026-12-21
-status: draft
+status: published
+published: 2026-12-21
+url: https://viblo.asia/p/orders-api-serverless-trong-8-giay-khong-can-tai-khoan-aws-lambda-http-api-va-dynamodb-tren-aws-emulator-ZoJjea7Z4Y7
 lang: vi
 platform: Viblo
 source_en: ""
