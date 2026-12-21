@@ -24,7 +24,8 @@ from pathlib import Path
 EMAIL_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,}")
 # Separators stay on one line: a version at a line end plus a date below is not a phone number.
 PHONE_INTL_RE = re.compile(r"(?<!\w)\+(?!0)\d{1,3}(?:[ \t.\-]\d{2,4}){2,3}(?!\d)")
-PHONE_LOCAL_RE = re.compile(r"(?<!\d)(?:\+84|0)(?:[ \t.\-]?\d){8,10}(?!\d)")
+# Not right after a word character or a hyphen: "crane-01-20261221T..." is an identifier, not a phone number.
+PHONE_LOCAL_RE = re.compile(r"(?<![\w\-])(?:\+84|0)(?:[ \t.\-]?\d){8,10}(?!\d)")
 TEXT_EXT = {".md", ".json", ".csv", ".py", ".sh", ".txt", ".html", ".yml", ".yaml", ".css", ".js", ".mjs"}
 # SSH remote form in old push snippets, not a mailbox.
 IGNORED_EMAILS = {"git@github.com"}

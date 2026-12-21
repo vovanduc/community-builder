@@ -4,7 +4,7 @@
 
 ## Việc dở cho sáng 2026-12-22
 Nội dung phần 5–7 series AWS Emulator đã làm sẵn, chưa đăng gì. Anh Đức duyệt rồi đăng từ máy công ty, nơi giữ key DEV.to. Trạng thái chi tiết, đường dẫn từng file và thứ tự đăng: đầu `progress.md`.
-- Repo lab `aws-emulator-labs` đã push lên `main` kèm lab 05–07, clip, PNG sơ đồ và CI mới. Kết quả CI ghi trong commit đóng phiên của repo này.
+- Repo lab `aws-emulator-labs` đã push lên `main` (commit `69b071d`) kèm lab 05–07, clip, PNG sơ đồ và CI mới. CI xanh: [run 50854350868](https://github.com/vovanduc/aws-emulator-labs/actions/runs/50854350868), cả 6 bước lab 02–07 `success`.
 - Rủi ro: clip terminal khác bài ở thời gian, timestamp và event ID (cùng số đếm và trạng thái). Video 9:16 của phần 6 và 7 có chữ terminal nhỏ (khoảng 17 px).
 - Mỗi chỗ "emulator khác AWS" trong bài chỉ được đối chiếu với docs AWS, chưa thử trên AWS thật. Bài đã ghi rõ điều này.
 
