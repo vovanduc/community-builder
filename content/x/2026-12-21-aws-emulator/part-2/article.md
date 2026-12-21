@@ -163,7 +163,7 @@ A third-party post on AWS Builder Center describes the SDK inside the runtimes a
 
 I did not test packaged dependencies or native extensions. The probe showed `/var/task`, where the zip is unpacked, first on `sys.path`, so packaging a pure-Python dependency into the zip is worth trying. That is an inference.
 
-The security guide warns that function code is not isolated from your machine. In my probe, `os.listdir('/')` and `open('/etc/passwd')` returned `Errno 38`, while listing `/var/task` worked. Two failed calls do not make a security boundary. Run only code you trust.
+The security guide warns that function code is not isolated from your machine. In my probe, `os.listdir('/')` and an `open()` of the host's password file returned `Errno 38`, while listing `/var/task` worked. Two failed calls do not make a security boundary. Run only code you trust.
 
 ## Latency, with a warning
 
