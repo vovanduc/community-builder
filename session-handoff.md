@@ -11,6 +11,13 @@ Bài #2 (Cloudflare Workers lab) có draft EN + VI (2026-12-07), `status: draft`
 
 **Cập nhật 2026-12-21:** đã đăng 3 bài AWS Emulator trên DEV.to, và đã public repo lab `vovanduc/aws-emulator-labs` (CI xanh). Chi tiết: [evidence/blog/2026-12-21-aws-emulator-series-devto.md](evidence/blog/2026-12-21-aws-emulator-series-devto.md). Việc kế: Viblo VI (render PNG cho mermaid), gói X, AWS Builder Center, và một bài có phần AI cho hạng mục AI Engineering. Emulator dùng image Docker `aws-emulator` trên máy này (`emulator/start.sh PORT` trong repo lab). Kiri machine `awsemu` không còn.
 
+**Chốt phiên 2026-12-21 (chiều):** 4 bài AWS Emulator đã lên DEV.to, Viblo và X; Article phần 4 đang ghim. Hạng mục nộp AWS CB 2027: **Serverless, tạm thời** (để được nhận trước), đích lâu dài AI Engineering. Hồ sơ và bản nháp câu trả lời: [roadmap/aws-community-builders-2027-application.md](roadmap/aws-community-builders-2027-application.md). Waitlist đã nộp từ 2026-07-16 nhưng ghi region GCR; đơn thật phải chọn APJ. Bài kế: [bài 5 Lambda gọi Bedrock](docs/plans/2026-12-21-bai-5-lambda-bedrock.md), đang chờ anh Đức đăng nhập tài khoản AWS thật trên máy này.
+
+**Rủi ro và luật mới:**
+- `./init.sh` giờ quét secret bằng `gitleaks` (lịch sử git và file chưa commit), nên máy chạy phải cài `gitleaks` (`brew install gitleaks`). Báo nhầm thì thêm vào `.gitleaks.toml`, chỉ khi chắc chắn không phải secret.
+- Email cá nhân của anh Đức được phép trong repo này (`checks/owner-emails.txt`). Repo lab public thì không: commit bằng địa chỉ noreply và quét trước khi push.
+- Đăng X: X tự tạo link cho tên file, chuỗi `/etc/passwd` làm X ngừng lưu bản nháp mà không báo, và phải kiểm bài đã đăng qua fxtwitter ([x-publish](knowledge/runbooks/x-publish.md) mục 6a–6d).
+
 ## Done / verified context
 - **2026-11-24 — F012 done:** Agent SDK project `agents/community-guide` (Community Guide). Đọc journey, không đăng bài. `validate` và tool call xanh; `run` fail chỉ vì chưa có `CURSOR_API_KEY` / `agent-sdk login`. Runbook: knowledge/runbooks/agent-sdk-community-guide.md. F004 vẫn là việc nội dung đang dở.
 - Portable CF agent-setup on stage-drop: [docs/agent-setup.md](https://github.com/vovanduc/stage-drop/blob/master/docs/agent-setup.md)

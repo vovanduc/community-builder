@@ -1,0 +1,4 @@
+# Repo owner's own mailbox. It may appear in this repo (owner decision 2026-12-21).
+# Freemail is allowed here, and only here. Other people's addresses still fail.
+# Public lab repos (e.g. aws-emulator-labs) must not contain this address.
+vovanduc1989@gmail.com

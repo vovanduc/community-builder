@@ -1,0 +1,10 @@
+title = "community-builder"
+
+[extend]
+useDefault = true
+
+# API Gateway request IDs in emulator curl logs look like generic API keys; they are not secrets.
+[[allowlists]]
+description = "API Gateway request ids in captured curl output"
+regexTarget = "line"
+regexes = ['''(?i)^\s*apigw-requestid:''']

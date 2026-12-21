@@ -67,6 +67,22 @@ else
   fail=1
 fi
 
+echo "== 7. No secrets (gitleaks: git history + uncommitted files) =="
+if command -v gitleaks >/dev/null; then
+  # .gitleaks.toml extends the default rules; the uncommitted pass reads modified and untracked, non-ignored files.
+  if gitleaks git --no-banner --redact --log-level error -c .gitleaks.toml . && \
+     { git ls-files -m -o --exclude-standard -z | while IFS= read -r -d '' f; do [ -f "$f" ] && cat "$f"; done; true; } \
+       | gitleaks stdin --no-banner --redact --log-level error -c .gitleaks.toml; then
+    echo "  secrets ok"
+  else
+    echo "  secrets FAIL — run: gitleaks git -v --redact . (history) and fix or allowlist in .gitleaks.toml only if it is not a secret"
+    fail=1
+  fi
+else
+  echo "  MISSING gitleaks — install it (brew install gitleaks), then rerun ./init.sh"
+  fail=1
+fi
+
 if [ "$fail" = 0 ]; then
   echo "== BASELINE OK — repo restartable =="
   echo "Next steps:"

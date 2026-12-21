@@ -5,6 +5,7 @@ description: Từng bước dựng gói nội dung (video có phụ đề + nh�
 tags: [runbook, x, publish, playwright, video, ffmpeg, articles, browser-automation]
 timestamp: 2026-10-24T00:00:00Z
 verified: 2026-10-24 (đăng thật: Article 2113839004202520780, Post A 2113842021572153719, Reply 2113843853728125188, quote VI 2113844104023212296, reply Viblo 2113844289386262731; kiểm bằng api.fxtwitter.com + HTTP 200)
+when: đăng một Article hoặc chuỗi post lên X (@leebin89); bài đã đăng trên X bị cụt, thiếu khối code hoặc có link lạ; dựng ảnh bìa và video cho X
 ---
 # Tóm tắt
 1. Dựng gói `content/x/<yyyy-mm-dd>-<slug>/`: `article.md`, `posts.md`, `facebook.md`, `cover.png` (5:2), `video-16x9.mp4`, `video-9x16.mp4`, ảnh sơ đồ.

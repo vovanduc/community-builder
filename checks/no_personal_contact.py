@@ -3,7 +3,8 @@
 
 Organization mailboxes live in checks/contact-allowlist.txt, one exact
 address per line. Freemail domains are rejected even if listed there.
-Phone numbers are rejected; there is no phone allowlist.
+The repo owner's own mailbox lives in checks/owner-emails.txt, where
+freemail is allowed. Phone numbers are rejected; there is no phone allowlist.
 
 The report is file paths and counts. Matched text is never printed.
 
@@ -44,7 +45,8 @@ FREEMAIL = {
 FIX = (
     "Fix: delete the address or phone number. A public organization mailbox "
     "can be added, exactly, to checks/contact-allowlist.txt. Freemail domains "
-    "cannot be allowlisted. Do not commit a home address or a family circumstance."
+    "cannot be allowlisted there; only the repo owner's own mailbox goes in "
+    "checks/owner-emails.txt. Do not commit a home address or a family circumstance."
 )
 
 
@@ -52,6 +54,29 @@ def allowlist_path(explicit: str | None) -> Path:
     if explicit:
         return Path(explicit)
     return Path(__file__).resolve().with_name("contact-allowlist.txt")
+
+
+def owner_path(explicit: str | None) -> Path:
+    if explicit:
+        return Path(explicit)
+    return Path(__file__).resolve().with_name("owner-emails.txt")
+
+
+def load_owner(path: Path):
+    """Return (addresses, errors) for the owner's own mailboxes. Freemail is allowed; a missing file means none."""
+    addresses = set()
+    errors = []
+    if not path.is_file():
+        return addresses, errors
+    for raw in path.read_text().splitlines():
+        line = raw.split("#", 1)[0].strip().lower()
+        if not line:
+            continue
+        if EMAIL_RE.fullmatch(line) is None:
+            errors.append(f"  FAIL owner line is not an exact mailbox ({path.name}). {FIX}")
+            continue
+        addresses.add(line)
+    return addresses, errors
 
 
 def load_allowlist(path: Path):
@@ -153,6 +178,18 @@ def self_test():
             "newest: v1.0.1344\n2026-12-14 4\n"
         )
         (root / "bad.md").write_text("ping " + secret_email + " or " + secret_phone + " or " + local_phone + "\n")
+        owner_file = root / "owner.txt"
+        owner_file.write_text("# me\n" + freemail + "\n")
+        owner, errors = load_owner(owner_file)
+        if errors or freemail not in owner:
+            raise SystemExit("self-test: owner freemail mailbox was rejected")
+        other_freemail = "grace" + "@" + "gmail.com"
+        (root / "owner.md").write_text("Owner: " + freemail + "\n")
+        (root / "other.md").write_text("Friend: " + other_freemail + "\n")
+        findings = scan(root, addresses | owner)
+        if "owner.md" in findings or findings.get("other.md") != (1, 0):
+            raise SystemExit(f"self-test: owner allowlist wrong, got {findings}")
+        (root / "owner.md").unlink(); (root / "other.md").unlink(); owner_file.unlink()
         findings = scan(root, addresses)
         if "ok.md" in findings or "tz.md" in findings or "allow.txt" in findings:
             raise SystemExit("self-test: safe files were flagged: " + ",".join(findings))
@@ -168,11 +205,15 @@ def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=".")
     parser.add_argument("--allowlist", default=None)
+    parser.add_argument("--owner-list", default=None)
     parser.add_argument("--skip-self-test", action="store_true")
     args = parser.parse_args(argv)
     if not args.skip_self_test:
         self_test()
     addresses, errors = load_allowlist(allowlist_path(args.allowlist))
+    owner, owner_errors = load_owner(owner_path(args.owner_list))
+    addresses |= owner
+    errors += owner_errors
     findings = {} if errors else scan(Path(args.root), addresses)
     if errors or findings:
         print("personal_contact FAIL")
