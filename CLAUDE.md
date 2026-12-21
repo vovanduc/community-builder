@@ -32,4 +32,5 @@ Xương sống: *đưa sản phẩm lên cloud và kết hợp AI — build clou
 - Design intent: `docs/specs/` · `docs/plans/`
 - Knowledge (OKF): `knowledge/` (đọc `knowledge/index.md` trước)
 - Nội dung: `content/` (+ `content/intake/`) · Bằng chứng: `evidence/` · Kế hoạch: `roadmap/` · Tracker: `tracker/`
+- Viết bài mới: bắt buộc theo `knowledge/runbooks/article-pipeline.md` (lab chạy thật, soát độc lập, giọng văn, video ngắn, duyệt trước khi đăng)
 - Agent học tập (Agent SDK): `agents/community-guide/` — runbook `knowledge/runbooks/agent-sdk-community-guide.md`

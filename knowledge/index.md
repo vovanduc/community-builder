@@ -34,6 +34,7 @@
 - [Chuyển việc sang Grok Bot — tin nhắn dán sẵn](runbooks/grok-bot-handoff.md)
 - [Community Guide — Agent SDK trong repo này](runbooks/agent-sdk-community-guide.md)
 - [Gardening — lỗi lặp thành luật được kiểm](runbooks/gardening.md)
+- [Quy trình làm một bài kỹ thuật, từ lab chạy thật tới lúc đăng](runbooks/article-pipeline.md)
 
 ### gotchas/ — cạm bẫy
 - [Lỡ cửa mở đơn](gotchas/application-windows.md)

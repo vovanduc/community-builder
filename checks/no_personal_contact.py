@@ -21,8 +21,9 @@ import tempfile
 from pathlib import Path
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,}")
-PHONE_INTL_RE = re.compile(r"(?<!\w)\+(?!0)\d{1,3}(?:[\s.\-]\d{2,4}){2,3}(?!\d)")
-PHONE_LOCAL_RE = re.compile(r"(?<!\d)(?:\+84|0)(?:[\s.\-]?\d){8,10}(?!\d)")
+# Separators stay on one line: a version at a line end plus a date below is not a phone number.
+PHONE_INTL_RE = re.compile(r"(?<!\w)\+(?!0)\d{1,3}(?:[ \t.\-]\d{2,4}){2,3}(?!\d)")
+PHONE_LOCAL_RE = re.compile(r"(?<!\d)(?:\+84|0)(?:[ \t.\-]?\d){8,10}(?!\d)")
 TEXT_EXT = {".md", ".json", ".csv", ".py", ".sh", ".txt", ".html", ".yml", ".yaml", ".css", ".js", ".mjs"}
 # SSH remote form in old push snippets, not a mailbox.
 IGNORED_EMAILS = {"git@github.com"}
@@ -149,6 +150,7 @@ def self_test():
             "created_at Sat Oct 24 03:44:26 +0000 2026\n"
             "version 30fad5ed-fd7f-42b6-80b5-e60bbc15533c\n"
             "git remote add origin git@github.com:example/repo.git\n"
+            "newest: v1.0.1344\n2026-12-14 4\n"
         )
         (root / "bad.md").write_text("ping " + secret_email + " or " + secret_phone + " or " + local_phone + "\n")
         findings = scan(root, addresses)
