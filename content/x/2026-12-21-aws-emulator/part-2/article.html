@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>X Article — copy into x.com/compose/articles</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">X Article — copy into x.com/compose/articles</h1>
+</header>
+<h1
+id="a-serverless-orders-api-in-8-seconds-no-aws-account-lambda-http-api-and-dynamodb-on-aws-emulator">A
+serverless Orders API in 8 seconds, no AWS account: Lambda, HTTP API and
+DynamoDB on AWS Emulator</h1>
+<p>[VIDEO: video-16x9.mp4]</p>
+<p><code>deploy.sh</code> created an IAM role, a DynamoDB table, a
+Lambda function, an HTTP API with three routes and a permission in 8.0
+seconds wall-clock on my Mac. No AWS account, no AWS credentials,
+nothing billed.</p>
+<p>Then <code>curl</code> returned a 201. The whole pytest suite (10
+tests, over HTTPS, against the real endpoint) finished in 0.15
+seconds.</p>
+<p>This is part 2 of a series on AWS Emulator, the official local
+emulator of the AWS APIs. Part 1 installs it. I ran everything here on
+2026-12-21 against version 1.0.1344, in the Docker image, on an
+Apple-silicon Mac. One section deserves a careful read if you plan to
+depend on the emulator: the Lambda runtime. I probed it, and it is not
+what I assumed.</p>
+<h2 id="what-we-build">What we build</h2>
+<p><strong>One Lambda function, <code>orders-api</code> (Python 3.12),
+sits behind an API Gateway HTTP API and stores orders in a DynamoDB
+table called <code>orders</code>.</strong></p>
+<p>[IMAGE: part-2-architecture.png]</p>
+<p>There are three routes. <code>POST /orders</code> returns 201 plus
+the new order with <code>status=PENDING</code>, or 400 with a message.
+<code>GET /orders</code> returns the list.
+<code>GET /orders/{orderId}</code> returns the order or a 404.</p>
+<p>The dotted arrow from the resource policy is the easy one to forget.
+Here is <code>POST /orders</code> end to end:</p>
+<p>[IMAGE: part-2-post-orders.png]</p>
+<h2 id="what-deploy.sh-does">What deploy.sh does</h2>
+<p><strong>It is plain AWS CLI in five steps: role, table, function,
+HTTP API, permission.</strong> The permission is the step that bites, so
+here it is:</p>
+<p>[CODE: bash]</p>
+<pre class="bash"><code>aws lambda add-permission --function-name &quot;$FN&quot; --statement-id apigw-invoke \
+  --action lambda:InvokeFunction --principal apigateway.amazonaws.com \
+  --source-arn &quot;arn:aws:execute-api:$REGION:$ACCOUNT:$API_ID/*/*&quot;</code></pre>
+<p>Two details are worth a note. From the CLI you cannot leave out
+<code>--payload-format-version</code> on the integration. The API
+Gateway docs say you must specify it (<code>1.0</code> or
+<code>2.0</code>) when you create a Lambda integration with the CLI,
+CloudFormation or an SDK. I use <code>2.0</code>, so the handler reads
+<code>event["routeKey"]</code>.</p>
+<p>The other detail is the <code>$default</code> stage. It is why the
+URL has no stage prefix: it is just
+<code>https://127.0.0.1:9402/orders</code>. Each HTTP API takes its own
+port from the range you published, and mine got 9402.</p>
+<p>About the IAM role: I wrote the policy as I would for real AWS, and I
+did not test whether the emulator enforces it. In part 1,
+<code>create-function</code> accepted
+<code>arn:aws:iam::000000000000:role/any</code>, a role I never created.
+So the role here is practice. The emulator did not demand it.</p>
+<h2 id="try-it">Try it</h2>
+<p><strong><code>curl</code> ignores <code>AWS_CA_BUNDLE</code>, so pass
+the emulator's CA yourself.</strong></p>
+<p>[CODE: bash]</p>
+<pre class="bash"><code>API=$(cat 02-serverless-api/.api-url)
+curl -i --cacert &quot;$AWS_CA_BUNDLE&quot; -X POST &quot;$API/orders&quot; -H &#39;content-type: application/json&#39; \
+  -d &#39;{&quot;customer&quot;:&quot;an&quot;,&quot;items&quot;:[{&quot;sku&quot;:&quot;A1&quot;,&quot;qty&quot;:2,&quot;price&quot;:9.5},{&quot;sku&quot;:&quot;B2&quot;,&quot;qty&quot;:1,&quot;price&quot;:5}]}&#39;</code></pre>
+<p>[CODE: text]</p>
+<pre class="text"><code>HTTP/1.1 201 Created
+Content-Type: application/json
+
+{&quot;customer&quot;: &quot;an&quot;, &quot;items&quot;: [...], &quot;total&quot;: 24, &quot;orderId&quot;: &quot;a58cefc0-93ee-4405-9828-970243ac2c14&quot;, &quot;status&quot;: &quot;PENDING&quot;, &quot;createdAt&quot;: &quot;2026-12-21T03:35:40Z&quot;}</code></pre>
+<p>The Lambda computed <code>total</code>: 2 x 9.5 + 1 x 5 = 24.
+<code>GET /orders/does-not-exist</code> returns
+<code>404 {"message": "order not found"}</code>, and a body without
+<code>items</code> returns
+<code>400 {"message": "items must be a non-empty list"}</code>.</p>
+<p>One detail helps when you debug. My 404 has a space after the colon,
+because that is what Python's <code>json.dumps</code> writes. A request
+to a route that does not exist, <code>DELETE /orders/x</code>, returns
+<code>{"message":"Not Found"}</code> without the space. The gateway
+answered that one and never called the Lambda. So the body format tells
+you who answered.</p>
+<h2 id="the-failure-on-purpose-forget-the-permission">The failure on
+purpose: forget the permission</h2>
+<p><strong>Deploy without the last step and every route returns 500 with
+a body that says nothing.</strong></p>
+<p>[CODE: bash]</p>
+<pre class="bash"><code>SKIP_PERMISSION=1 02-serverless-api/deploy.sh
+curl -i --cacert &quot;$AWS_CA_BUNDLE&quot; &quot;$(cat 02-serverless-api/.api-url)/orders&quot;</code></pre>
+<p>[CODE: text]</p>
+<pre class="text"><code>HTTP/1.1 500 Internal Server Error
+{&quot;message&quot;:&quot;Internal Server Error&quot;}</code></pre>
+<p>Two places hold the real answer. First, the function's resource
+policy is empty:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>$ aws lambda get-policy --function-name orders-api
+An error occurred (ResourceNotFoundException) when calling the GetPolicy operation: The resource you requested does not exist.</code></pre>
+<p>Second, the emulator's own log has one line for that request. It
+names the route, the function and the reason:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>refusing an invoke: this route&#39;s function allows the gateway no invocation for it, so none was made
+route_key: GET /orders
+function: arn:aws:lambda:us-east-1:000000000000:function:orders-api</code></pre>
+<p>Add the permission with <code>aws lambda add-permission</code>,
+repeat the GET, and it returns 200 with <code>[]</code>.</p>
+<h2 id="tests-against-the-real-endpoint">Tests against the real
+endpoint</h2>
+<p><strong>Nothing in the tests is mocked.</strong> They read
+<code>.api-url</code>, trust the emulator's CA and call the API over
+HTTPS:</p>
+<p>[CODE: python]</p>
+<pre class="python"><code>@pytest.fixture(scope=&quot;session&quot;)
+def api():
+    base = URL_FILE.read_text().strip()  # written by deploy.sh
+    session = requests.Session()
+    session.verify = os.environ[&quot;AWS_CA_BUNDLE&quot;]  # the emulator&#39;s self-signed CA
+    session.base_url = base
+    return session</code></pre>
+<p>[CODE: text]</p>
+<pre class="text"><code>$ .venv/bin/pytest 02-serverless-api/tests -q
+..........                                                               [100%]
+10 passed in 0.15s</code></pre>
+<p>The ten tests cover create, get, list, a 404 for an unknown id, and
+400 for five bad bodies plus a non-JSON body. Every request goes through
+HTTPS, API Gateway, the integration, the Lambda and DynamoDB. A missing
+permission or a wrong route key turns the suite red. A unit test of
+<code>parse_order</code> alone would pass in both cases.</p>
+<h2 id="money-decimal-and-the-server-decides-the-total">Money: Decimal,
+and the server decides the total</h2>
+<p><strong><code>app.py</code> follows two rules: do not trust floats,
+and do not trust the client.</strong></p>
+<p>In Python, <code>3 * 0.1</code> is <code>0.30000000000000004</code>
+and <code>3 * Decimal('0.1')</code> is <code>0.3</code>. So the handler
+uses <code>json.loads(raw, parse_float=Decimal)</code>, which keeps
+<code>0.1</code> exact from the first byte. boto3's serializer refuses
+floats anyway
+(<code>TypeError: Float types are not supported. Use Decimal types instead.</code>),
+and the order for 3 x 0.1 came back with <code>"total": 0.3</code>.</p>
+<p>The server computes the total. <code>parse_order</code> returns only
+<code>customer</code>, <code>items</code> and <code>total</code>, so a
+<code>total</code> or <code>status</code> sent by the client is dropped.
+<code>qty</code> must be an integer above 0 and <code>price</code> a
+number of 0 or more. Booleans are rejected, because in Python
+<code>True</code> is an <code>int</code>.</p>
+<h2 id="what-the-lambda-runtime-really-is">What the Lambda runtime
+really is</h2>
+<p><strong>I grepped the five user-guide pages I checked for
+<code>lambda</code>, <code>runtime</code> and <code>filesystem</code>
+and got 0 matches, so the table below is what I observed, not documented
+behavior.</strong> <code>probe/run.sh</code> deploys a throwaway
+function that reports its own environment.</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>Python      3.12.0, CPython with rustc 1.99.1, at /var/lang/bin/python3.12
+CPU         platform.machine() = x86_64   (uname -m on my Mac says arm64)
+boto3       version 1.0.0, from /var/runtime/boto3
+/var/runtime  boto3, botocore, dateutil, jmespath, s3transfer, urllib3
+requests, numpy   ModuleNotFoundError
+os.listdir(&#39;/&#39;)   OSError: [Errno 38] a Lambda function in this emulator has no host filesystem to reach
+env         AWS_LAMBDA_FUNCTION_MEMORY_SIZE=128, AWS_LAMBDA_RUNTIME_API=127.0.0.1:9001</code></pre>
+<p>A third-party post on AWS Builder Center describes the SDK inside the
+runtimes as a shim. My probe reported <code>boto3</code> version
+<code>1.0.0</code>, and I did not check its implementation. My handler
+only needs <code>put_item</code>, <code>get_item</code> and
+<code>scan</code> on a table resource, and those work. I tried nothing
+beyond that, such as <code>boto3.dynamodb.conditions</code>.</p>
+<p>I did not test packaged dependencies or native extensions. The probe
+showed <code>/var/task</code>, where the zip is unpacked, first on
+<code>sys.path</code>, so packaging a pure-Python dependency into the
+zip is worth trying. That is an inference.</p>
+<p>The security guide warns that function code is not isolated from your
+machine. In my probe, <code>os.listdir('/')</code> and an
+<code>open()</code> of the host&#39;s password file returned <code>Errno 38</code>, while
+listing <code>/var/task</code> worked. Two failed calls do not make a
+security boundary. Run only code you trust.</p>
+<h2 id="latency-with-a-warning">Latency, with a warning</h2>
+<p><strong>These are local numbers on one laptop, one run each. They are
+not a benchmark and you should not compare them with AWS.</strong></p>
+<p>[CODE: text]</p>
+<pre class="text"><code>First POST /orders after deploy      238 ms
+Next POST /orders                    9.4 ms
+GET /orders, 10 warm calls           8.0 to 9.4 ms
+GET /orders/{id}                     7.6 ms
+400 from validation                  5.7 ms
+Unknown route (gateway answers)      1.9 ms
+lambda invoke, first / next four     267 ms / 9.1 to 10.1 ms
+after update-function-code           264 ms</code></pre>
+<p>The probe's module age rose from 0.231 s on the first invoke to 0.270
+s on the fifth, which fits a loaded module being reused. After the code
+update it dropped to 0.234 s and the log-stream name changed. I read
+both as inference. Neither shows that AWS cold starts behave the same
+way. What these numbers do show is the loop: edit, deploy, call, all in
+seconds.</p>
+<h2 id="where-it-differs-as-far-as-my-logs-show">Where it differs, as
+far as my logs show</h2>
+<p>I did not run the same steps on real AWS, so I compare only what my
+logs show. The Lambda runtime reported a shim <code>boto3</code> and
+<code>x86_64</code> on an arm64 host. The API endpoint is a local HTTPS
+URL on its own port, signed by the emulator's own CA.</p>
+<p>One limit is in my code, not the emulator: <code>GET /orders</code>
+is a DynamoDB <code>Scan</code> that returns one page. That is fine for
+a lab. Once the table grows, follow <code>LastEvaluatedKey</code> or
+switch to a Query.</p>
+<h2 id="full-write-up">Full write-up</h2>
+<p>The long version has all five deploy steps, the money checks and the
+cleanup output:</p>
+<ul>
+<li>DEV.to:
+https://dev.to/vovanduc/a-serverless-orders-api-in-8-seconds-no-aws-account-lambda-http-api-and-dynamodb-on-aws-emulator-5cj1</li>
+<li>Lab repo (folder <code>02-serverless-api/</code>):
+https://github.com/vovanduc/aws-emulator-labs</li>
+</ul>
+<p>Next in the series: three permission mistakes that pass the first
+call.</p>
+</body>
+</html>

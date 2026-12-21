@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>X Article — copy into x.com/compose/articles</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">X Article — copy into x.com/compose/articles</h1>
+</header>
+<h1
+id="semantic-search-in-13-ms-with-no-aws-account-s3-vectors-on-aws-emulator">Semantic
+search in 13 ms with no AWS account: S3 Vectors on AWS Emulator</h1>
+<p>[VIDEO: video-16x9.mp4]</p>
+<p>I started this lab by asking the emulator for an embedding. The call
+to <code>amazon.titan-embed-text-v2:0</code> came back as HTTP 424:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>ModelErrorException - No model runs in this Amazon Bedrock Runtime emulator, so it serves no embedding inference for amazon.titan-embed-text-v2:0.</code></pre>
+<p><code>cohere.embed-english-v3</code> got the same answer.
+<code>aws bedrock list-foundation-models</code> lists 126 models, 13 of
+them embedding models, so the control plane looks complete and nothing
+behind it computes anything.</p>
+<p>That decides the design. If Bedrock can't turn text into numbers
+here, something else has to. I ran a small open model on my own CPU, put
+the vectors in Amazon S3 Vectors on the emulator, and put a Lambda and
+an HTTP API in front. A search for "shoes for muddy forest paths"
+returns trail shoes and hiking boots. The median round trip (embed, HTTP
+API, Lambda, <code>QueryVectors</code>) was 12.6 ms over 50 runs. That
+number comes from an emulator, a 40-item catalog and my laptop. It says
+nothing about AWS.</p>
+<p>This is part 4 of a series on AWS Emulator, the official local
+emulator of the AWS APIs. I ran everything on 2026-12-21 against version
+1.0.1344, in the Docker image, on an Apple-silicon Mac. No AWS account
+is involved.</p>
+<h2 id="the-split-what-runs-where">The split: what runs where</h2>
+<p><strong>Everything that is an AWS API call goes to the emulator, and
+everything that needs the model stays on the Mac.</strong> The model is
+<code>BAAI/bge-small-en-v1.5</code>, run through fastembed as an int8
+ONNX file. It has 384 dimensions and weighs 65 MB on disk.</p>
+<p>[IMAGE: part-4-architecture.png]</p>
+<p>The Lambda never sees text. The client sends a ready query vector
+with an optional category and maximum price, and the Lambda turns those
+two fields into a metadata filter.</p>
+<p>[IMAGE: part-4-search-sequence.png]</p>
+<p>I did not try to run the model inside the Lambda. The virtual
+environment with fastembed and onnxruntime is 201 MB, which is a lot for
+a function package in a lab that should stay small, so whether it would
+work on the emulator's Lambda runtime is open.</p>
+<h2 id="build-it">Build it</h2>
+<p><strong><code>deploy.sh</code> is plain AWS CLI in five
+steps.</strong> The catalog is 40 products in 8 categories. Step 1
+creates the vector bucket and the index:</p>
+<p>[CODE: bash]</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> s3vectors create-vector-bucket <span class="at">--vector-bucket-name</span> <span class="st">&quot;</span><span class="va">$VECTOR_BUCKET</span><span class="st">&quot;</span> <span class="at">--query</span> vectorBucketArn <span class="at">--output</span> text</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># description is stored with each vector but not filterable; category and price are</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> s3vectors create-index <span class="at">--vector-bucket-name</span> <span class="st">&quot;</span><span class="va">$VECTOR_BUCKET</span><span class="st">&quot;</span> <span class="at">--index-name</span> <span class="st">&quot;</span><span class="va">$VECTOR_INDEX</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--data-type</span> float32 <span class="at">--dimension</span> 384 <span class="at">--distance-metric</span> cosine <span class="dt">\</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--metadata-configuration</span> <span class="st">&#39;{&quot;nonFilterableMetadataKeys&quot;:[&quot;description&quot;]}&#39;</span> <span class="at">--query</span> indexArn <span class="at">--output</span> text</span></code></pre></div>
+<p>The dimension, the distance metric and the list of non-filterable
+keys are fixed at creation. The metadata filtering page says a key
+designated non-filterable at creation can't be made filterable later. On
+the emulator, a filter on a non-filterable key returns
+<code>ValidationException: Invalid filter</code> and nothing more, which
+makes a wrong guess here slow to debug.</p>
+<p>Steps 2 to 4 create an IAM role, the Lambda and an HTTP API with one
+route, <code>POST /search</code>, the same way part 2 does. Step 5 runs
+<code>ingest.py</code>. The first deploy, with no model cached, took
+10.0 s wall time in total, and the model download and load accounted for
+4.09 s of that. Embedding the 40 texts took 104 ms, and putting all 40
+vectors in one request took 91 ms.</p>
+<p>The part of the Lambda that matters builds the filter and asks S3
+Vectors:</p>
+<p>[CODE: python]</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_filter(category, max_price):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    conds <span class="op">=</span> []</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> category <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        conds.append({<span class="st">&quot;category&quot;</span>: {<span class="st">&quot;$eq&quot;</span>: category}})</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> max_price <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        conds.append({<span class="st">&quot;price&quot;</span>: {<span class="st">&quot;$lte&quot;</span>: max_price}})</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">&quot;$and&quot;</span>: conds} <span class="cf">if</span> <span class="bu">len</span>(conds) <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> conds[<span class="dv">0</span>] <span class="cf">if</span> conds <span class="cf">else</span> <span class="va">None</span></span></code></pre></div>
+<h2 id="results">Results</h2>
+<p><strong>I wrote three queries and their expected products before the
+first run.</strong> The distances are cosine distances from
+<code>QueryVectors</code>, so lower means closer:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Query</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>shoes for muddy forest paths</td>
+<td>Trail running shoes 0.277</td>
+<td><strong>Waterproof hiking boots</strong> 0.323</td>
+<td>Rubber rain boots 0.345</td>
+</tr>
+<tr>
+<td>something to keep my drink cold on a hot day</td>
+<td><strong>Insulated steel bottle</strong> 0.280</td>
+<td>Ultrasonic humidifier 0.353</td>
+<td>Gooseneck kettle 0.378</td>
+</tr>
+<tr>
+<td>a quiet way to listen to music on a long flight</td>
+<td><strong>Noise cancelling headphones</strong> 0.325</td>
+<td>Portable Bluetooth speaker 0.332</td>
+<td>USB studio microphone 0.394</td>
+</tr>
+</tbody>
+</table>
+<p>All three expected products (in bold) are in the top 3, and the 8
+pytest tests passed in 0.56 s. The ranks are less flattering than that
+sounds. The boots are second, behind a pair of trail running shoes that
+is arguably just as good an answer. After the first hit the results get
+weak fast. My reading is that a small model has nothing else close to
+"keep my drink cold", so it returns a humidifier and a kettle.</p>
+<p>A distance doesn't tell you where relevance ends. A fourth query, "a
+present for a friend who loves making coffee", returned an LED desk lamp
+fifth at distance 0.394, the same distance as the microphone that came
+third for the headphones query. You'd need a threshold you tune on real
+queries, and with 40 products I have nothing to tune on.</p>
+<p>Filters behave as you'd expect, with one trap.
+<code>--category shoes --max-price 100</code> on the first query dropped
+the 140 boots and returned trail shoes (89), rain boots (55) and canvas
+sneakers (45). A <code>garden</code> category, which doesn't exist in
+the catalog, returned an empty list with HTTP 200. But the same query
+with <code>--category audio</code> returned earbuds, a speaker and
+headphones, at distances of 0.437 to 0.520. A filter narrows the
+candidates, and the search then returns the nearest of whatever is left,
+however far away that is.</p>
+<h3 id="latency">Latency</h3>
+<p>I measured each step 50 times with <code>bench.py</code>:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Step</th>
+<th>Median</th>
+<th>p95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Embed one query (local CPU)</td>
+<td>2.3 ms</td>
+<td>2.5 ms</td>
+</tr>
+<tr>
+<td><code>QueryVectors</code> direct, no filter</td>
+<td>2.7 ms</td>
+<td>4.5 ms</td>
+</tr>
+<tr>
+<td><code>QueryVectors</code> direct, category and price filter</td>
+<td>4.7 ms</td>
+<td>6.7 ms</td>
+</tr>
+<tr>
+<td>Embed, then <code>POST /search</code> (HTTP API, Lambda,
+<code>QueryVectors</code>)</td>
+<td>12.6 ms</td>
+<td>17.7 ms</td>
+</tr>
+</tbody>
+</table>
+<p>In the original run the filter cost about 2 ms at the median, and a
+later run on a fresh emulator did not reproduce that gap. A one-shot
+<code>search.py</code> run took 73 to 84 ms because it resolves the
+endpoint inside the timed region, so it is not comparable with the 12.6
+ms. When I redeployed later the same day, the same 40 texts took 1,716
+ms to embed instead of 104 ms. I don't know why, and I did not
+check.</p>
+<h2 id="the-permission-mistake-getvectors">The permission mistake:
+GetVectors</h2>
+<p><strong>The role grants two actions on the index, and the second one
+looks redundant.</strong> I removed <code>s3vectors:GetVectors</code> to
+see:</p>
+<p>[CODE: bash]</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> iam put-role-policy <span class="at">--role-name</span> search-api-role <span class="at">--policy-name</span> vectors <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--policy-document</span> <span class="st">&quot;{</span><span class="dt">\&quot;</span><span class="st">Version</span><span class="dt">\&quot;</span><span class="st">:</span><span class="dt">\&quot;</span><span class="st">2012-10-17</span><span class="dt">\&quot;</span><span class="st">,</span><span class="dt">\&quot;</span><span class="st">Statement</span><span class="dt">\&quot;</span><span class="st">:[{</span><span class="dt">\&quot;</span><span class="st">Effect</span><span class="dt">\&quot;</span><span class="st">:</span><span class="dt">\&quot;</span><span class="st">Allow</span><span class="dt">\&quot;</span><span class="st">,</span><span class="dt">\&quot;</span><span class="st">Action</span><span class="dt">\&quot;</span><span class="st">:[</span><span class="dt">\&quot;</span><span class="st">s3vectors:QueryVectors</span><span class="dt">\&quot;</span><span class="st">,</span><span class="dt">\&quot;</span><span class="st">s3vectors:GetVectors</span><span class="dt">\&quot;</span><span class="st">],</span><span class="dt">\&quot;</span><span class="st">Resource</span><span class="dt">\&quot;</span><span class="st">:</span><span class="dt">\&quot;</span><span class="va">$INDEX_ARN</span><span class="dt">\&quot;</span><span class="st">}]}&quot;</span></span></code></pre></div>
+<p>With only <code>s3vectors:QueryVectors</code> on the role, the HTTP
+API answered 500 with <code>{"message":"Internal Server Error"}</code>,
+and the emulator log had one warning: "this route's function ended in an
+unhandled error, so the integration produced no response". The cause was
+only visible when I invoked the function directly:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>AccessDeniedException: An error occurred (AccessDeniedException) when calling the QueryVectors operation: User: arn:aws:sts::000000000000:assumed-role/search-api-role/search-api is not authorized to perform: s3vectors:GetVectors on resource: arn:aws:s3vectors:us-east-1:000000000000:bucket/products-vectors/index/products because no identity-based policy allows the s3vectors:GetVectors action</code></pre>
+<p>The QueryVectors API reference explains it. To use
+<code>queryTexts</code>, a metadata filter, or
+<code>returnMetadata</code> set to true, you need both actions. My
+handler always sets <code>returnMetadata=True</code>, so the unfiltered
+query failed the same way. I had assumed only filtered queries needed
+the second permission, and that was wrong for this handler.</p>
+<p>This is the mirror image of part 3. There, three calls succeeded and
+the failure was silent. Here the failure is loud but gives no cause: the
+caller sees a bare 500 and the cause sits in the function's own output.
+If you put a search Lambda behind an HTTP API, log the exception in the
+handler. The emulator can't tell you whether your policy is right for
+real AWS either, which is why I checked this rule against the API
+reference.</p>
+<h2 id="what-changes-on-real-aws">What changes on real AWS</h2>
+<p><strong>The Lambda would embed the query itself with a Bedrock model,
+and the index would be rebuilt.</strong> The Titan Text Embeddings page
+lists the output vector size for
+<code>amazon.titan-embed-text-v2:0</code> as 1,024 by default, with 512
+and 256 as the other options. The index dimension is fixed at creation,
+so 384 becomes 256, 512 or 1024, and the catalog has to be re-embedded
+with the same model. That last part is my inference and I did not test
+it.</p>
+<p>I measured local embedding, but not a successful Bedrock embedding
+request, so I can't quantify the latency change.</p>
+<h2 id="what-this-does-not-show">What this does not show</h2>
+<p><strong>This is the emulator, running a small English model on a
+catalog I wrote myself.</strong> Retrieval quality here belongs to BGE
+small and to 40 short descriptions. It tells you nothing about Titan
+embeddings, about your data, or about how S3 Vectors ranks a large
+index. I did not compare the emulator's results with the real
+service.</p>
+<p>The Bedrock path, the one thing that changes on AWS, is not tested at
+all: the Titan V2 and Cohere embedding requests I tried returned 424.
+One portability check did pass. A <code>linux/amd64</code> container and
+the Mac gave the same top 3 and the same distances to three decimals for
+all three queries, though the vector checksums differed slightly, 4.5081
+on x86_64 and 4.5064 on arm64.</p>
+<p>The lab has no pagination, no distance threshold and no
+authentication on the API route, and the Lambda role covers a single
+index.</p>
+<h2 id="full-write-up">Full write-up</h2>
+<p>The long version has the full code, the latency method and the other
+three parts of the series:</p>
+<ul>
+<li>DEV.to:
+https://dev.to/vovanduc/semantic-search-in-13-ms-with-no-aws-account-s3-vectors-on-aws-emulator-and-the-one-thing-it-4ph8</li>
+<li>Lab repo (folder <code>04-semantic-search/</code>):
+https://github.com/vovanduc/aws-emulator-labs</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>X Article — copy into x.com/compose/articles</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">X Article — copy into x.com/compose/articles</h1>
+</header>
+<h1
+id="aws-emulator-on-my-mac-49-s-to-build-80.1-fidelity-and-all-state-lost-on-stop">AWS
+Emulator on my Mac: 49 s to build, 80.1% fidelity, and all state lost on
+stop</h1>
+<p>[VIDEO: video-16x9.mp4]</p>
+<p>AWS Emulator is a program that answers AWS API calls on your own
+machine. I installed release v1.0.1344 (2026-12-20) on an Apple-silicon
+Mac today and measured it.</p>
+<p>The Docker image builds in 49 s and is 457 MB. The .deb package
+installs in about 6 s. 80.1% of its published fidelity tests pass
+(55,752 of 69,622), and Bedrock Runtime passes 62.6%. State lives in
+RAM, so when the process stops, every resource is gone.</p>
+<p>This is part 1 of the series. Part 2 builds a serverless Orders API
+on it. Part 3 breaks an event-driven version on purpose. Every command
+and log is in the lab repo.</p>
+<h2 id="what-it-is-and-where-it-differs-from-real-aws">What it is, and
+where it differs from real AWS</h2>
+<p><strong>AWS announced the emulator on 2026-11-11, and the docs say
+you need no AWS account and pay no extra service fee.</strong> The AWS
+CLI and the SDKs reach it over a local HTTPS endpoint. I checked a few
+facts myself: the GitHub API reports the license as CC0-1.0, and the
+releases API lists 214 releases between 2026-11-07 and 2026-12-21, seven
+of them on 2026-12-20.</p>
+<p><strong>Read the differences before you trust a green test.</strong>
+These are the ones I hit or confirmed:</p>
+<ul>
+<li>State sits in memory. I created a bucket, ran
+<code>docker stop</code>, started it again, and the bucket count was
+0.</li>
+<li>It does not evaluate IAM and resource policies the way AWS does. The
+docs say: do not use it to test security.</li>
+<li>There is one account, <code>000000000000</code>. It accepts any
+Region but does not keep resources apart by Region.</li>
+<li>I called Bedrock <code>Converse</code> and got a stub: "No language
+model runs in this emulator."</li>
+<li>A Python Lambda reported <code>platform.machine()</code> as
+<code>x86_64</code> on my arm64 Mac.</li>
+</ul>
+<p>Unimplemented operations return HTTP 501 <code>NotImplemented</code>,
+per the docs. Implemented ones can still return stubs, as the Bedrock
+call shows.</p>
+<h2 id="how-a-request-reaches-it">How a request reaches it</h2>
+<p><strong>Your CLI calls the container over HTTPS on 127.0.0.1, signed
+with keys that exist only for this run.</strong></p>
+<p>[IMAGE: part-1-request-path.png]</p>
+<p>The container listens on 0.0.0.0 and Docker publishes the ports only
+on 127.0.0.1. At every start the emulator writes a new set of keys and a
+new CA certificate, and a bind mount carries them to your host.
+Resources with their own endpoint, such as API Gateway, use extra ports
+and check no signature.</p>
+<p>The process has two states. Everything you create exists while it
+runs and is discarded when it stops.</p>
+<p>[IMAGE: part-1-lifecycle.png]</p>
+<h2 id="build-and-run-it-in-docker">Build and run it in Docker</h2>
+<p><strong>AWS publishes no prebuilt image, so you build one from the
+Dockerfile in its guide.</strong> On my Mac the build took 49.38 s.</p>
+<p>[CODE: dockerfile]</p>
+<pre class="dockerfile"><code>FROM public.ecr.aws/amazonlinux/amazonlinux:2023-minimal
+RUN curl -fsSL &quot;https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/latest/aws-emulator-$(uname -m).rpm&quot; \
+      -o /tmp/aws-emulator.rpm \
+    &amp;&amp; rpm -i /tmp/aws-emulator.rpm &amp;&amp; rm /tmp/aws-emulator.rpm \
+    &amp;&amp; mkdir -p /home/emulator &amp;&amp; chown 1000 /home/emulator
+USER 1000
+ENV HOME=/home/emulator EMULATOR_BIND_ADDRESS=0.0.0.0
+ENTRYPOINT [&quot;aws-emulator&quot;]</code></pre>
+<p>Run it in one terminal and leave it there:</p>
+<p>[CODE: bash]</p>
+<pre class="bash"><code>PORT=9297
+RANGE=$((PORT+1))-$((PORT+20))
+mkdir -p ~/.aws/emulator
+docker run --rm --memory=2g --memory-swap=2g \
+  -p 127.0.0.1:$PORT:$PORT -p 127.0.0.1:$RANGE:$RANGE \
+  -e EMULATOR_LISTENER_PORT_RANGE=$RANGE \
+  -e HOME=&quot;$HOME&quot; -v &quot;$HOME/.aws/emulator:$HOME/.aws/emulator&quot; \
+  aws-emulator -p $PORT --telemetry off</code></pre>
+<p><strong>The <code>127.0.0.1:</code> in each <code>-p</code> is the
+flag that matters most.</strong> Without it, the docs say Docker opens
+the emulator to your whole network, and the resource ports check no
+signature. The startup log warns about 0.0.0.0, which is expected in a
+container. The memory flags cap it at 2 GiB with no swap, and
+<code>--telemetry off</code> turns off the telemetry that is on by
+default.</p>
+<h2 id="point-the-cli-at-it">Point the CLI at it</h2>
+<p><strong>One block of environment variables does it, and the
+<code>unset</code> line is the one people skip.</strong> I source this
+in a second terminal before every lab:</p>
+<p>[CODE: bash]</p>
+<pre class="bash"><code>export AWS_ENDPOINT_URL=https://127.0.0.1:9297
+export AWS_SHARED_CREDENTIALS_FILE=~/.aws/emulator/9297/emulator_credentials
+export AWS_CONFIG_FILE=~/.aws/emulator/9297/config
+export AWS_CA_BUNDLE=~/.aws/emulator/9297/ca.pem
+export NODE_EXTRA_CA_CERTS=~/.aws/emulator/9297/ca.pem
+export AWS_EC2_METADATA_DISABLED=true
+export AWS_DISABLE_HOST_PREFIX_INJECTION=true
+export AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1
+unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_PROFILE</code></pre>
+<p>Environment credentials beat the credentials file, so leftover keys
+would sign your calls with the wrong identity. I tried it with a made-up
+key pair:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>An error occurred (InvalidClientTokenId) when calling the GetCallerIdentity operation: The security token included in the request is invalid.
+An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.</code></pre>
+<p>Then check where you are talking to:</p>
+<p>[CODE: bash]</p>
+<pre class="bash"><code>curl --cacert ~/.aws/emulator/9297/ca.pem https://127.0.0.1:9297/__admin/health
+aws sts get-caller-identity</code></pre>
+<p>I got <code>ok</code>, then account <code>000000000000</code> with
+the ARN <code>arn:aws:iam::000000000000:user/emulator</code>. If you see
+your own account ID, you are talking to AWS. Stop and fix the
+variables.</p>
+<p><strong>Use 127.0.0.1, not <code>localhost</code>.</strong> With
+<code>localhost</code>, the Node.js SDK moves the bucket name into the
+host name, and <code>CreateBucket</code> failed with
+<code>Host: node-check-1797824128603.localhost. is not in the cert's altnames</code>.
+The AWS CLI listed buckets through <code>localhost</code> without
+trouble in my run, so the problem depends on the SDK. And with
+<code>NODE_EXTRA_CA_CERTS</code> unset, both STS and S3 failed with
+<code>self-signed certificate</code>.</p>
+<h2 id="the-smoke-test">The smoke test</h2>
+<p><strong><code>smoke.sh</code> runs STS, S3, a presigned URL fetched
+with curl, and DynamoDB, and deletes only what it created.</strong> The
+run ended like this:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>$ aws s3 presign s3://smoke-1797824034/hello.txt --expires-in 60
+https://127.0.0.1:9297/smoke-1797824034/hello.txt?&lt;signature omitted&gt;
+
+$ curl --cacert &quot;$AWS_CA_BUNDLE&quot; &quot;&lt;presigned url&gt;&quot;
+hello from the emulator
+...
+SMOKE OK</code></pre>
+<p>The presigned URL points at 127.0.0.1:9297, and curl needs
+<code>--cacert</code> because of the private certificate.</p>
+<h2 id="what-fidelity-means-and-the-numbers">What "fidelity" means, and
+the numbers</h2>
+<p><strong>A fidelity test is a short SDK program, checked against real
+AWS, that passes only if the emulator matches on every call.</strong>
+That includes the status code and the exact error code. AWS publishes a
+"k of n" score per service with each release.</p>
+<p>I downloaded <code>scores.json.gz</code> from v1.0.1344 and computed
+the numbers myself. Overall, 69,723 test units: 55,752 pass, 13,870
+fail, 101 are skipped. The pass rate over pass and fail is 80.1%. For
+the services this series uses:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>dynamodb         93.7%   3,641 of 3,885
+stepfunctions    93.0%   1,665 of 1,791
+sns              92.6%     877 of   947
+events           91.8%   1,375 of 1,498
+apigatewayv2     90.4%     600 of   664
+sqs              89.1%   2,082 of 2,338
+lambda           83.7%   3,871 of 4,624
+s3               82.9%   3,790 of 4,570
+iam              82.7%   1,645 of 1,988
+bedrock-runtime  62.6%     166 of   265</code></pre>
+<p>Two cautions. On 2026-12-07 I measured v1.0.1111 at 85.8% of 53,816
+tests, which is higher than today's number. A lower percentage alone
+does not show a regression, because the docs say to compare scores only
+for the same fidelity-test version, and adding tests can lower the
+percentage. And the counting rule (pass over pass plus fail) is mine.
+Even dynamodb at 93.7% fails some tests, so check a service before you
+build on it.</p>
+<h2 id="errors-i-hit">Errors I hit</h2>
+<p><strong>Most failures were timing or a stale environment, not the
+emulator being wrong.</strong></p>
+<ul>
+<li>A function name with a dot, <code>orders.api</code>, is rejected
+with <code>ValidationException</code>, as on AWS. Use
+<code>orders-api</code>.</li>
+<li><code>put-item</code> right after <code>create-table</code> fails
+with <code>ResourceNotFoundException</code>, because the table is still
+<code>CREATING</code>. Run <code>aws dynamodb wait table-exists</code>
+first. Lambda behaves the same way: <code>invoke</code> right after
+<code>create-function</code> returns
+<code>ResourceConflictException ... Pending</code>.</li>
+<li>A second container on the same port gives
+<code>Bind for 127.0.0.1:9297 failed: port is already allocated</code>.
+Pick another port and change it in all three places.</li>
+<li>State is lost on stop, and so are the credentials and certificate
+files for that port. New ones are written at the next start. If you
+copied the certificate somewhere, such as a Java trust store, copy it
+again.</li>
+</ul>
+<h2 id="full-write-up">Full write-up</h2>
+<p>The long version has the Linux package install with a signature
+check, the Windows notes, the SDK trust table and the uninstall
+steps:</p>
+<ul>
+<li>DEV.to:
+https://dev.to/vovanduc/aws-emulator-on-my-mac-49-s-to-build-801-fidelity-and-all-state-lost-on-stop-5f3p</li>
+<li>Lab repo: https://github.com/vovanduc/aws-emulator-labs</li>
+</ul>
+<p>I ran everything on one Mac with release v1.0.1344. I did not test
+Windows, and I ran none of this on real AWS.</p>
+</body>
+</html>

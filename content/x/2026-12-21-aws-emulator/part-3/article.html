@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>X Article — copy into x.com/compose/articles</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">X Article — copy into x.com/compose/articles</h1>
+</header>
+<h1
+id="three-permission-mistakes-that-pass-the-first-call-on-aws-emulator">Three
+permission mistakes that pass the first call on AWS Emulator</h1>
+<p>[VIDEO: video-16x9.mp4]</p>
+<p>Three mistakes I made on purpose in this lab returned success on the
+call that caused them. <code>sns publish</code> printed a message ID.
+<code>events put-events</code> reported
+<code>FailedEntryCount: 0</code>.
+<code>stepfunctions create-state-machine</code> printed an ARN.</p>
+<p>In the SNS and EventBridge cases the message never arrived. SNS
+logged a warning. EventBridge logged one too, plus a
+<code>FailedInvocations</code> datapoint of 1.0. The state machine
+failed later, when an execution tried to use its role and the emulator
+refused the assume-role call.</p>
+<p>This is part 3 of a series on AWS Emulator, the official local
+emulator of the AWS APIs. Part 2 built a small Orders API on it. This
+part makes the same app event-driven and breaks it. I ran everything on
+2026-12-21 against version 1.0.1344, in the Docker image, on an
+Apple-silicon Mac.</p>
+<h2 id="what-changes-from-part-2">What changes from part 2</h2>
+<p><strong>After saving the order as PENDING, the Lambda puts an
+<code>OrderPlaced</code> event on an EventBridge bus, and a chain of
+services takes it from there.</strong> A rule sends the event to an SQS
+queue, <code>order-intake</code>. An EventBridge Pipe reads the queue
+and starts a Step Functions state machine, <code>order-workflow</code>.
+The workflow calls two Lambdas, updates the order in DynamoDB to
+CONFIRMED or REJECTED, then publishes to an SNS topic that fans out to
+two queues.</p>
+<p>[IMAGE: part-3-event-flow.png]</p>
+<p>The rules are small on purpose. The server computes
+<code>total</code> and ignores any <code>total</code> the client sends.
+<code>charge-payment</code> declines a total above 1000.
+<code>reserve-stock</code> touches no stock and only marks the step.</p>
+<p>[IMAGE: part-3-order-status.png]</p>
+<p>The two self-loops are the idempotency story, and I come back to them
+below.</p>
+<h2 id="the-limit-i-hit-three-calls-deep">The limit I hit: three calls
+deep</h2>
+<p><strong>My first design wired an EventBridge rule straight to a Step
+Functions state machine, and every task failed.</strong> I probed two
+task types, a Lambda invocation and a DynamoDB update. Both executions
+ended like this:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>{&quot;status&quot;:&quot;FAILED&quot;,&quot;error&quot;:&quot;States.Runtime&quot;,&quot;cause&quot;:&quot;the &#39;Invoke&#39; call of Lambda would be made from a chain of in-process calls already 3 deep, which is as deep as this emulator carries one, so nothing was run for it&quot;}</code></pre>
+<p>That chain started at the HTTP API: HTTP API,
+<code>orders-api</code>, <code>PutEvents</code>, rule, state machine,
+task. When I invoked <code>orders-api</code> directly with
+<code>aws lambda invoke</code>, there was one call less, and both
+executions ended SUCCEEDED. Because the DynamoDB task failed the same
+way, the limit is not about Lambda.</p>
+<p>I fetched all 15 pages of the user guide's table of contents. None
+contains "depth", "nested", "in-process" or "chain of", and I found no
+setting for it. So treat it as an observation about version 1.0.1344,
+not as documented behavior. I did not test what real AWS does here.</p>
+<p>The design that works puts a queue between the rule and the state
+machine. The Pipe reads the queue and starts the workflow. My reading is
+that the Pipe starts a fresh chain on the emulator, which is an
+inference because I did not look inside it. One side effect: the Pipe
+hands the state machine a batch, so the execution input is an array and
+the first state takes element 0.</p>
+<h2 id="run-it">Run it</h2>
+<p><strong><code>deploy.sh</code> is plain AWS CLI in eight steps, and
+<code>demo.sh</code> posts two orders.</strong></p>
+<p>[CODE: bash]</p>
+<pre class="bash"><code>cd 03-event-driven
+./deploy.sh
+./demo.sh</code></pre>
+<p>An order of 39.98 went PENDING on the first poll and CONFIRMED on the
+second. It passed through ExtractOrder, ReserveStock, ChargePayment,
+PaymentOk?, Confirm and NotifyConfirmed, and both queues got
+<code>{"orderId":"df0729ad-...","status":"CONFIRMED"}</code>. An order
+of 1501 ended REJECTED, and both queues got
+<code>"reason":"total 1501 is above the 1000 limit"</code>.</p>
+<p>These are single runs. They sketch the flow and do not measure
+latency.</p>
+<p><strong>Idempotency is a conditional update.</strong> A standard SQS
+queue delivers every message at least once, so the workflow could start
+twice for the same order. <code>Confirm</code> only updates an order
+that is still PENDING:</p>
+<p>[CODE: json]</p>
+<pre class="json"><code>&quot;UpdateExpression&quot;: &quot;SET #s = :s&quot;,
+&quot;ConditionExpression&quot;: &quot;attribute_exists(orderId) AND #s = :pending&quot;,
+&quot;Catch&quot;: [{ &quot;ErrorEquals&quot;: [&quot;DynamoDB.ConditionalCheckFailedException&quot;], &quot;Next&quot;: &quot;AlreadyProcessed&quot; }]</code></pre>
+<p>To test it, <code>demo.sh</code> starts the workflow a second time by
+hand for the confirmed order. I did not see SQS redeliver anything, so
+this tests the guard and not the redelivery:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>{&quot;status&quot;:&quot;SUCCEEDED&quot;}
+    TaskFailed: DynamoDB.ConditionalCheckFailedException
+    ended in: AlreadyProcessed
+{&quot;status&quot;:&quot;CONFIRMED&quot;}</code></pre>
+<p>The <code>Catch</code> routes the second run to
+<code>AlreadyProcessed</code> and the order stays CONFIRMED. Two
+shortcuts are in the code and the README: the ASL has no
+<code>Retry</code> blocks, and <code>orders-api</code> saves the order
+and then calls <code>PutEvents</code> without an outbox, so a failure
+between the two leaves the order PENDING.</p>
+<h2 id="break-and-fix-three-permission-mistakes">Break and fix: three
+permission mistakes</h2>
+<p><strong>Each case builds a working path with one piece of permission
+missing, shows what happens, then adds the piece.</strong>
+<code>break-and-fix.sh</code> uses its own <code>bf-*</code> resources,
+so it does not touch the deployed app.</p>
+<p><strong>Case 1: SNS to SQS.</strong> I subscribed a queue to a topic,
+published <code>before-fix</code>, and received nothing. The emulator
+log has the reason:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>the subscribed queue&#39;s policy does not allow this service to send it a message, so the notification is withheld</code></pre>
+<p>The fix is a queue policy that lets the SNS service principal send,
+limited to this topic:</p>
+<p>[CODE: bash]</p>
+<pre class="bash"><code>queue_policy() { jq -nc --arg q &quot;$1&quot; --arg s &quot;$2&quot; --arg src &quot;$3&quot; \
+  &#39;{Policy:({Version:&quot;2012-10-17&quot;,Statement:[{Effect:&quot;Allow&quot;,Principal:{Service:$s},Action:&quot;sqs:SendMessage&quot;,Resource:$q,Condition:{ArnEquals:{&quot;aws:SourceArn&quot;:$src}}}]}|tojson)}&#39;; }</code></pre>
+<p>After the fix, <code>after-fix</code> arrived.
+<code>before-fix</code> never did.</p>
+<p><strong>Case 2: the state machine role.</strong> I made a role that
+trusted <code>lambda.amazonaws.com</code> and gave it to a one-task
+state machine. Creation worked. Starting an execution failed when the
+first task needed the role:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>{&quot;status&quot;:&quot;FAILED&quot;,&quot;error&quot;:&quot;States.TaskFailed&quot;,&quot;cause&quot;:&quot;The principal states.amazonaws.com is not authorized to assume the provided role. (role: arn:aws:iam::000000000000:role/bf-sfn-role)&quot;}</code></pre>
+<p>This case is late rather than silent. The fix is
+<code>iam update-assume-role-policy</code> with
+<code>states.amazonaws.com</code> as the trusted service, after which a
+new execution returned SUCCEEDED.</p>
+<p><strong>Case 3: EventBridge to SQS.</strong> A rule on a custom bus
+targets a queue that has no policy for
+<code>events.amazonaws.com</code>. <code>PutEvents</code> returned
+<code>FailedEntryCount</code> 0, which means the bus accepted the event.
+Delivery to the target comes later, and nothing arrived. The metric
+shows it:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>$ aws cloudwatch get-metric-statistics --namespace AWS/Events --metric-name FailedInvocations ...
+[{&quot;Sum&quot;:1.0,&quot;Timestamp&quot;:&quot;2026-12-21T10:53:00+07:00&quot;}]</code></pre>
+<p>The emulator log says:
+<code>an EventBridge delivery was withheld: the queue's own policy does not allow this service to send it a message</code>.
+The fix is the same as case 1, with <code>events.amazonaws.com</code> as
+the principal and the rule's ARN as <code>aws:SourceArn</code>. The
+event sent before the fix is gone.</p>
+<p>The habit I take from these cases: add an alarm or a test on
+delivery, because the API call that creates the mistake will not tell
+you.</p>
+<h2 id="how-far-to-trust-this">How far to trust this</h2>
+<p><strong>The user guide says the emulator does not evaluate IAM and
+resource-based policies the way AWS does.</strong> The security page
+adds that a request AWS denies might succeed in the emulator and a
+request AWS allows might fail. In part 2, <code>create-function</code>
+accepted a role that did not exist.</p>
+<p>On version 1.0.1344, the SNS and EventBridge cases withheld delivery
+and logged a warning, while the state-machine case failed its execution
+with a role-assumption error. None of this shows that my policies are
+right for real AWS, because I did not run any of it there. Use the
+emulator to learn where to look, then check permissions on real AWS.</p>
+<h2 id="tests-with-bounded-polling">Tests with bounded polling</h2>
+<p><strong>The workflow is asynchronous, so a test cannot assert right
+after the POST, and a bare <code>while</code> loop would hang the job if
+the workflow broke.</strong> The wait has a deadline:</p>
+<p>[CODE: python]</p>
+<pre class="python"><code>TIMEOUT = 30  # seconds to wait for the workflow to leave PENDING
+
+def wait_for_final_status(api, order_id):
+    deadline, seen = time.time() + TIMEOUT, None
+    while time.time() &lt; deadline:
+        seen = requests.get(f&quot;{api}/orders/{order_id}&quot;, verify=CA).json()[&quot;status&quot;]
+        if seen != &quot;PENDING&quot;:
+            return seen
+        time.sleep(1)
+    pytest.fail(f&quot;order {order_id} still {seen} after {TIMEOUT}s&quot;)</code></pre>
+<p>Six tests: a small order is confirmed, an order above 1000 is
+rejected, a forged <code>total=1</code> is replaced by the server's
+1500, each queue gets exactly one message per order, and a bad body gets
+400. The run:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>$ ../.venv/bin/pytest tests -q
+......                                                                   [100%]
+6 passed in 7.52s</code></pre>
+<p>The repo also has a GitHub Actions workflow. On
+<code>ubuntu-latest</code> it installs the amd64 <code>.deb</code>,
+starts the emulator, checks that
+<code>aws sts get-caller-identity</code> returns account
+<code>000000000000</code> (any other account would mean the job is
+talking to real AWS), then runs labs 02 and 03. One run passed: the
+<code>labs</code> job took 2m12s, lab 02 reported
+<code>10 passed in 0.57s</code> and lab 03 reported
+<code>6 passed in 8.13s</code>.</p>
+<h2 id="what-this-does-not-show">What this does not show</h2>
+<p><strong>This is the emulator, not AWS.</strong> The demos ran on
+version 1.0.1344 on one Mac, and CI shows the tests passing on Linux
+x86_64. I ran none of this on real AWS. The three-deep limit and the
+permission failures are what I saw on the emulator, and I don't know how
+real AWS behaves in those spots.</p>
+<p>On the app side, <code>reserve-stock</code> is a placeholder, there
+is no <code>Retry</code>, there is no outbox between the save and
+<code>PutEvents</code>, and <code>GET /orders</code> reads one
+<code>Scan</code> page. The lab is a worked example of the wiring and it
+is not production code.</p>
+<h2 id="full-write-up">Full write-up</h2>
+<p>The long version has the full ASL, the cleanup output and the other
+two parts of the series:</p>
+<ul>
+<li>DEV.to:
+https://dev.to/vovanduc/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-16m4</li>
+<li>Lab repo (folder <code>03-event-driven/</code>):
+https://github.com/vovanduc/aws-emulator-labs</li>
+</ul>
+</body>
+</html>
