@@ -38,7 +38,7 @@
     {
       "id": "F005",
       "name": "Nộp AWS Community Builders",
-      "description": "Gom community portfolio từ evidence/ và nộp khi cửa mở (~01/2027). Hạng mục ĐÃ CHỐT: AI Engineering (phụ: Serverless/Cloud Ops nếu hồ sơ nghiêng về vận hành).",
+      "description": "Gom community portfolio từ evidence/ và nộp khi cửa mở (~01/2027). Hạng mục ĐÃ CHỐT 2026-12-21: Serverless (chính), AI Engineering (phụ; điền làm lựa chọn thứ 2 nếu form có ô này, và cân nhắc xin đổi khi gia hạn nếu nội dung 12 tháng nghiêng về AI). Trước đó (2026-07-16) chốt AI Engineering; đổi vì chưa có bài nào gọi Bedrock thật. Hồ sơ: roadmap/aws-community-builders-2027-application.md.",
       "status": "not-started",
       "evidence": "",
       "dependencies": ["F004"]
