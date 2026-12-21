@@ -1,0 +1,11 @@
+$ docker run --rm --platform linux/amd64 python:3.12-slim  (pip install fastembed numpy; embed catalog.json and the 3 test queries with embed.py, rank by cosine with numpy)
+x86_64 doc checksum 4.5081
+shoes for muddy forest paths -> [('trail-runners', 0.277), ('hiking-boots', 0.323), ('rain-boots', 0.345)]
+something to keep my drink cold on a hot day -> [('insulated-bottle', 0.28), ('humidifier', 0.353), ('gooseneck-kettle', 0.378)]
+a quiet way to listen to music on a long flight -> [('nc-headphones', 0.325), ('bt-speaker', 0.332), ('studio-mic', 0.394)]
+
+$ same script on this Mac (arm64, Python 3.13)
+arm64 doc checksum 4.5064
+shoes for muddy forest paths -> [('trail-runners', 0.277), ('hiking-boots', 0.323), ('rain-boots', 0.345)]
+something to keep my drink cold on a hot day -> [('insulated-bottle', 0.28), ('humidifier', 0.353), ('gooseneck-kettle', 0.378)]
+a quiet way to listen to music on a long flight -> [('nc-headphones', 0.325), ('bt-speaker', 0.332), ('studio-mic', 0.394)]

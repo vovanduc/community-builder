@@ -1,0 +1,31 @@
+$ ./deploy.sh (fresh emulator, port 9800)
+== 5. Embed the catalog on this machine and put the vectors
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 212.95it/s]
+model BAAI/bge-small-en-v1.5 (Qdrant/bge-small-en-v1.5-onnx-Q@aa8f8b06), 384 dimensions
+model load 0.25 s | embedded 40 items in 1716 ms (42.9 ms each) | put-vectors 151 ms
+$ aws iam put-role-policy ... Action: s3vectors:QueryVectors only
+$ python search.py "shoes for muddy forest paths" --category shoes  (QueryVectors only)
+query: 'shoes for muddy forest paths'  filter: category=shoes max-price=None
+HTTP 500 | embed 30 ms | API Gateway -> Lambda -> QueryVectors 237 ms
+{"message":"Internal Server Error"}
+$ python search.py "shoes for muddy forest paths"  (QueryVectors only, no filter, no metadata is not tested: handler always asks for metadata)
+query: 'shoes for muddy forest paths'  filter: category=None max-price=None
+HTTP 500 | embed 5 ms | API Gateway -> Lambda -> QueryVectors 137 ms
+{"message":"Internal Server Error"}
+--- emulator log lines mentioning s3vectors / unhandled
+{"timestamp":"2026-12-21T04:41:05.396354Z","level":"WARN","fields":{"message":"this route's function ended in an unhandled error, so the integration produced no response","api_id":"mp67t4dbd4","route_key":"POST /search","function_error":"Some(\"Unhandled\")"},"target":"service_com_amazonaws_apigatewayv2_apigatewayv2::service::invoke::dispatch"}
+{"timestamp":"2026-12-21T04:41:06.454887Z","level":"WARN","fields":{"message":"this route's function ended in an unhandled error, so the integration produced no response","api_id":"mp67t4dbd4","route_key":"POST /search","function_error":"Some(\"Unhandled\")"},"target":"service_com_amazonaws_apigatewayv2_apigatewayv2::service::invoke::dispatch"}
+$ aws lambda invoke search-api (role still has QueryVectors only), filtered body
+{
+    "status": 200,
+    "fn": "Unhandled"
+}
+{"errorMessage": "An error occurred (AccessDeniedException) when calling the QueryVectors operation: User: arn:aws:sts::000000000000:assumed-role/search-api-role/search-api is not authorized to perform: s3vectors:GetVectors on resource: arn:aws:s3vectors:us-east-1:000000000000:bucket/products-vectors/index/products because no identity-based policy allows the s3vectors:GetVectors action", "errorType": "AccessDeniedException", "requestId": "cfe5c735-fe1d-4b40-bf2a-14f10b037981", "stackTrace": ["  File \"/var/task/handler.py\", line 46, in handler\n    out = s3v.query_vectors(**args)\n", "  File \"/var/runtime/botocore/client.py\", line 517, in method\n    return self._call(operation_name, para
+
+$ same, no filter (handler still sets returnMetadata=True)
+{
+    "status": 200,
+    "fn": "Unhandled"
+}
+{"errorMessage": "An error occurred (AccessDeniedException) when calling the QueryVectors operation: User: arn:aws:sts::000000000000:assumed-role/search-api-role/search-api is not authorized to perform: s3vectors:GetVectors on resource: arn:aws:s3vectors:us-east-1:000000000000:bucket/products-vectors/index/products because no identity-based policy allows the s3vectors:GetVectors action", "errorType": "AccessDeniedException", "requestId": "4930f32a-23e2-4f22-a022-a7582f09301d", "stackTrace": ["  File \"/var/task/handler.py\", line 46, in handler\n    out = s3v.query_vectors(**args)\n", "  File \"/var/runtime/botocore/client.py\", line 517, in method\n    return self._call(operation_name, para
+

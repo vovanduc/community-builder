@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /Users/vovanduc/Code/aws-emulator-labs/04-semantic-search/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/vovanduc/Code/aws-emulator-labs/04-semantic-search
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, huggingface_hub-2.8.0
+collecting ... collected 8 items
+
+tests/test_search.py::test_expected_item_is_in_the_top_3[shoes for muddy forest paths-hiking-boots] PASSED [ 12%]
+tests/test_search.py::test_expected_item_is_in_the_top_3[something to keep my drink cold on a hot day-insulated-bottle] PASSED [ 25%]
+tests/test_search.py::test_expected_item_is_in_the_top_3[a quiet way to listen to music on a long flight-nc-headphones] PASSED [ 37%]
+tests/test_search.py::test_category_filter_excludes_other_categories PASSED [ 50%]
+tests/test_search.py::test_price_filter_excludes_expensive_items PASSED  [ 62%]
+tests/test_search.py::test_no_match_returns_an_empty_list PASSED         [ 75%]
+tests/test_search.py::test_bad_vector_is_rejected PASSED                 [ 87%]
+tests/test_search.py::test_filtered_query_needs_get_vectors_permission PASSED [100%]
+
+============================== 8 passed in 0.56s ===============================

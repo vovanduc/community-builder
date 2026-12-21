@@ -1,0 +1,15 @@
+$ ./deploy.sh   (model not cached yet)
+== 1. S3 Vectors: bucket products-vectors, index products (384 dimensions, cosine)
+arn:aws:s3vectors:us-east-1:000000000000:bucket/products-vectors
+arn:aws:s3vectors:us-east-1:000000000000:bucket/products-vectors/index/products
+== 2. IAM role: logs, and QueryVectors + GetVectors on this index (a filtered query needs both)
+== 3. Lambda search-api
+Pending
+== 4. HTTP API: POST /search -> Lambda
+https://127.0.0.1:9502
+== 5. Embed the catalog on this machine and put the vectors
+model BAAI/bge-small-en-v1.5 (Qdrant/bge-small-en-v1.5-onnx-Q@aa8f8b06), 384 dimensions
+model load 4.09 s | embedded 40 items in 104 ms (2.6 ms each) | put-vectors 91 ms
+real	0m10.024s
+user	0m5.727s
+sys	0m1.857s

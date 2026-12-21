@@ -1,0 +1,18 @@
+$ ./destroy.sh
+deleted: aws apigatewayv2 delete-api --api-id mp67t4dbd4
+deleted: aws lambda delete-function --function-name search-api
+deleted: aws s3vectors delete-index --vector-bucket-name products-vectors --index-name products
+deleted: aws s3vectors delete-vector-bucket --vector-bucket-name products-vectors
+deleted: aws iam delete-role-policy --role-name search-api-role --policy-name vectors
+deleted: aws iam detach-role-policy --role-name search-api-role --policy-arn arn:aws:iam::aws:policy/service-r
+deleted: aws iam delete-role --role-name search-api-role
+$ ./destroy.sh   (second run)
+skipped: aws lambda delete-function --function-name search-api
+skipped: aws s3vectors delete-index --vector-bucket-name products-vectors --index-name products
+skipped: aws s3vectors delete-vector-bucket --vector-bucket-name products-vectors
+skipped: aws iam delete-role-policy --role-name search-api-role --policy-name vectors
+skipped: aws iam detach-role-policy --role-name search-api-role --policy-arn arn:aws:iam::aws:policy/service-r
+skipped: aws iam delete-role --role-name search-api-role
+{
+    "vectorBuckets": []
+}

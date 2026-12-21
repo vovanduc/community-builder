@@ -1,0 +1,19 @@
+put 60 vectors: OK {}
+put 501 vectors: HTTP 400 ValidationException: 1 validation error detected. Value with length 501 at '/vectors' failed to satisfy constraint: Member must have length between 1 and 500, inclusive
+put wrong dimension: HTTP 400 ValidationException: Invalid record for key 'bad': vector must have length 4, but has length 3
+put same key twice (overwrite): OK {}
+k0 metadata after overwrite: {'n': 99}
+query topK=30: OK {"returned": 30}
+query topK=100: OK {"returned": 60}
+query topK=1000: OK {"returned": 60}
+query wrong dimension: HTTP 400 ValidationException: Query vector contains invalid values or is invalid for this index
+filter on non-filterable key: HTTP 400 ValidationException: Invalid filter
+filter with unknown operator: HTTP 400 ValidationException: Invalid filter
+filter $in: OK {"keys": ["k3", "k4"]}
+filter $startsWith: OK {"keys": ["k5", "k50", "k51"]}
+get_vectors with a missing key: OK {"found": ["k1"]}
+query missing index: HTTP 404 NotFoundException: The specified index could not be found
+create bucket twice: HTTP 409 ConflictException: A vector bucket with the specified name already exists
+create index with dimension 5000 (AWS max 4096): HTTP 400 ValidationException: 1 validation error detected. Value at '/dimension' failed to satisfy constraint: Member must be between 1 and 4096, inclusive
+delete bucket that still has an index: HTTP 409 ConflictException: The specified vector bucket is not empty
+cleanup done in 0.00s

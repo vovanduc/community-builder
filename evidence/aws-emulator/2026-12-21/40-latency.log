@@ -1,0 +1,5 @@
+50 runs each, 384 dimensions
+embed one query (local CPU)                                median    2.3 ms   p95    2.5 ms
+QueryVectors direct, no filter                             median    2.7 ms   p95    4.5 ms
+QueryVectors direct, category + price filter               median    4.7 ms   p95    6.7 ms
+embed + POST /search (HTTP API -> Lambda -> QueryVectors)  median   12.6 ms   p95   17.7 ms

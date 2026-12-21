@@ -1,0 +1,35 @@
+$ python bedrock_probe.py
+
+### InvokeModel amazon.titan-embed-text-v2:0 {'dimensions': 256, 'normalize': True}
+HTTP 424 | ClientError: ModelErrorException - No model runs in this Amazon Bedrock Runtime emulator, so it serves no embedding inference for amazon.titan-embed-text-v2:0.
+
+### InvokeModel amazon.titan-embed-text-v2:0 
+HTTP 424 | ClientError: ModelErrorException - No model runs in this Amazon Bedrock Runtime emulator, so it serves no embedding inference for amazon.titan-embed-text-v2:0.
+
+### InvokeModel amazon.titan-embed-text-v2:0 
+HTTP 424 | ClientError: ModelErrorException - No model runs in this Amazon Bedrock Runtime emulator, so it serves no embedding inference for amazon.titan-embed-text-v2:0.
+
+### InvokeModel amazon.titan-embed-text-v2:0 {'dimensions': 123}
+HTTP 424 | ClientError: ModelErrorException - No model runs in this Amazon Bedrock Runtime emulator, so it serves no embedding inference for amazon.titan-embed-text-v2:0.
+
+### InvokeModel titan v2, body without inputText
+HTTP 424 | ClientError: ModelErrorException - No model runs in this Amazon Bedrock Runtime emulator, so it serves no embedding inference for amazon.titan-embed-text-v2:0.
+
+### InvokeModel cohere.embed-english-v3 
+HTTP 424 | ClientError: ModelErrorException - No model runs in this Amazon Bedrock Runtime emulator, so it serves no embedding inference for cohere.embed-english-v3.
+
+### InvokeModel no.such-model:0 
+HTTP 400 | ClientError: ValidationException - The provided model identifier is invalid.
+
+### Converse amazon.nova-micro-v1:0
+HTTP 400 | ClientError: ValidationException - Invocation of model ID amazon.nova-micro-v1:0 with on-demand throughput isn’t supported. Retry your request with the ID or ARN of an inference profile that contains this model.
+
+### Converse us.amazon.nova-micro-v1:0
+HTTP 200
+text: No language model runs in this emulator. amazon.nova-micro-v1:0 generated no text for this request. The request carried 1 message(s) and 6 input token(s).
+usage: {'inputTokens': 6, 'outputTokens': 39, 'totalTokens': 45, 'cacheReadInputTokens': 0, 'cacheWriteInputTokens': 0}
+
+$ aws bedrock list-foundation-models --query length(modelSummaries)
+126
+$ aws bedrock list-foundation-models (embedding models)
+amazon.titan-embed-g1-text-02	amazon.titan-embed-image-v1	amazon.titan-embed-image-v1:0	amazon.titan-embed-text-v1	amazon.titan-embed-text-v1:2:8k	amazon.titan-embed-text-v2:0	cohere.embed-english-v3	cohere.embed-english-v3:0	cohere.embed-english-v3:0:512	cohere.embed-multilingual-v3	cohere.embed-multilingual-v3:0	cohere.embed-multilingual-v3:0:512	cohere.embed-v4:0

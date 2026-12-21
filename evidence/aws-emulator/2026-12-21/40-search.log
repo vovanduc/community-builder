@@ -1,0 +1,49 @@
+$ python search.py "shoes for muddy forest paths"
+query: 'shoes for muddy forest paths'  filter: category=None max-price=None
+HTTP 200 | embed 3 ms | API Gateway -> Lambda -> QueryVectors 155 ms
+1. Trail running shoes          shoes      89   distance 0.277
+2. Waterproof hiking boots      shoes     140   distance 0.323
+3. Rubber rain boots            shoes      55   distance 0.345
+
+$ python search.py "something to keep my drink cold on a hot day"
+query: 'something to keep my drink cold on a hot day'  filter: category=None max-price=None
+HTTP 200 | embed 3 ms | API Gateway -> Lambda -> QueryVectors 73 ms
+1. Insulated steel bottle       kitchen    25   distance 0.280
+2. Ultrasonic humidifier        home       45   distance 0.353
+3. Gooseneck kettle             kitchen    70   distance 0.378
+
+$ python search.py "a quiet way to listen to music on a long flight"
+query: 'a quiet way to listen to music on a long flight'  filter: category=None max-price=None
+HTTP 200 | embed 4 ms | API Gateway -> Lambda -> QueryVectors 84 ms
+1. Noise cancelling headphones  audio     199   distance 0.325
+2. Portable Bluetooth speaker   audio      59   distance 0.332
+3. USB studio microphone        audio     110   distance 0.394
+
+$ python search.py "shoes for muddy forest paths" --category audio
+query: 'shoes for muddy forest paths'  filter: category=audio max-price=None
+HTTP 200 | embed 3 ms | API Gateway -> Lambda -> QueryVectors 79 ms
+1. Sport earbuds                audio      79   distance 0.437
+2. Portable Bluetooth speaker   audio      59   distance 0.457
+3. Noise cancelling headphones  audio     199   distance 0.520
+
+$ python search.py "shoes for muddy forest paths" --category shoes --max-price 100
+query: 'shoes for muddy forest paths'  filter: category=shoes max-price=100.0
+HTTP 200 | embed 3 ms | API Gateway -> Lambda -> QueryVectors 77 ms
+1. Trail running shoes          shoes      89   distance 0.277
+2. Rubber rain boots            shoes      55   distance 0.345
+3. Canvas sneakers              shoes      45   distance 0.356
+
+$ python search.py "anything" --category garden
+query: 'anything'  filter: category=garden max-price=None
+HTTP 200 | embed 2 ms | API Gateway -> Lambda -> QueryVectors 79 ms
+no results
+
+$ python search.py "a present for a friend who loves making coffee" --top 5
+query: 'a present for a friend who loves making coffee'  filter: category=None max-price=None
+HTTP 200 | embed 4 ms | API Gateway -> Lambda -> QueryVectors 78 ms
+1. Glass French press           kitchen    29   distance 0.320
+2. Ceramic pour-over dripper    kitchen    32   distance 0.356
+3. Hand burr grinder            kitchen    60   distance 0.367
+4. Chef's knife                 kitchen    85   distance 0.392
+5. LED desk lamp                office     40   distance 0.394
+
