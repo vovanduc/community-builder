@@ -4,7 +4,7 @@ date: 2026-12-21
 status: draft
 lang: vi
 platform: Viblo
-source_en: ""
+source_en: "https://dev.to/vovanduc/123-drone-positions-in-9-stored-iot-core-and-location-geofences-on-aws-emulator-and-the-iot-3k6k"
 series: "AWS Emulator series, phần 5"
 tags: [aws, iot, serverless, python]
 code_rev: ""
@@ -160,7 +160,7 @@ Trên AWS mình sẽ bỏ queue và relay, rồi đặt action `location` duy nh
 
 ![Terminal: demo.sh publish 123 điểm, relay chúng vào tracker, rồi in hai incident và số cảnh báo](https://raw.githubusercontent.com/vovanduc/aws-emulator-labs/main/docs/media/05-drone-geofence.gif)
 
-*Một lần chạy `demo.sh drone-01` trên emulator mới. Quay bằng [vhs](https://github.com/charmbracelet/vhs).*
+*Một lần chạy `demo.sh drone-01` khác trên emulator mới, nên thời gian và timestamp khác output trích bên dưới. Các con số đếm thì giống. Quay bằng [vhs](https://github.com/charmbracelet/vhs).*
 
 ```mermaid
 sequenceDiagram

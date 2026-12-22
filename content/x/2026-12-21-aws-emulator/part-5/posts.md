@@ -42,7 +42,7 @@ Attach: `video-16x9.mp4`
 Full write-up, part 5: the IoT action that does nothing, why a Lambda can't call Location either, the relay workaround, and the TimeBased filter that keeps 9 of 123 positions.
 
 Article: [Article link]
-DEV.to: [DEV.to link, fill after publishing]
+DEV.to: https://dev.to/vovanduc/123-drone-positions-in-9-stored-iot-core-and-location-geofences-on-aws-emulator-and-the-iot-3k6k
 Lab repo: https://github.com/vovanduc/aws-emulator-labs
 ```
 

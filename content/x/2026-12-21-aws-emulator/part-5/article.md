@@ -161,5 +161,5 @@ The lab has no dead-letter queue, no alarms, and the relay is a script that drai
 
 The long version has the full code, the call-by-call reasoning and the doc links:
 
-- DEV.to: [PASTE DEV.TO URL, PART 5]
+- DEV.to: https://dev.to/vovanduc/123-drone-positions-in-9-stored-iot-core-and-location-geofences-on-aws-emulator-and-the-iot-3k6k
 - Lab repo (folder `05-drone-geofence/`): https://github.com/vovanduc/aws-emulator-labs

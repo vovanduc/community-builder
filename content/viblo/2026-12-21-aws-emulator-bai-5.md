@@ -140,7 +140,7 @@ Trên AWS mình sẽ bỏ queue và relay, rồi đặt action `location` duy nh
 
 ![Terminal: demo.sh publish 123 điểm, relay chúng vào tracker, rồi in hai incident và số cảnh báo](https://raw.githubusercontent.com/vovanduc/aws-emulator-labs/main/docs/media/05-drone-geofence.gif)
 
-*Một lần chạy `demo.sh drone-01` trên emulator mới. Quay bằng [vhs](https://github.com/charmbracelet/vhs).*
+*Một lần chạy `demo.sh drone-01` khác trên emulator mới, nên thời gian và timestamp khác output trích bên dưới. Các con số đếm thì giống. Quay bằng [vhs](https://github.com/charmbracelet/vhs).*
 
 ![Sơ đồ trình tự một chuyến bay: 123 điểm vào IoT Core, 12 điểm cao hơn 120 m sang SNS, relay.py sắp theo ts rồi cập nhật tracker, geofence phát ENTER và EXIT](https://raw.githubusercontent.com/vovanduc/aws-emulator-labs/main/docs/diagrams/05-flight-sequence.png)
 
@@ -212,4 +212,4 @@ Mọi con số là số của emulator. 0,8 s publish và 2,8 s relay không nó
 
 Lab không có dead-letter queue, không có logic retry cấp ứng dụng hay chính sách retry được cấu hình riêng, không có alarm, và relay là một script rút queue một lần chứ không phải một service. Nếu Lambda bị gọi hai lần cho một event thì bảng giữ một dòng còn inbox nhận hai cảnh báo.
 
-Bản tiếng Anh (DEV.to): [DÁN LINK DEV.TO PHẦN 5 SAU KHI ĐĂNG BẢN TIẾNG ANH]
+Bản tiếng Anh (DEV.to): https://dev.to/vovanduc/123-drone-positions-in-9-stored-iot-core-and-location-geofences-on-aws-emulator-and-the-iot-3k6k

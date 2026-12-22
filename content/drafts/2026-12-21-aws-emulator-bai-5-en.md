@@ -162,7 +162,7 @@ In [part 3](https://dev.to/vovanduc/three-permission-mistakes-that-pass-the-firs
 
 ![Terminal: demo.sh publishes 123 points, relays them into the tracker, then prints the two incidents and the alert counts](https://raw.githubusercontent.com/vovanduc/aws-emulator-labs/main/docs/media/05-drone-geofence.gif)
 
-*One run of `demo.sh drone-01` on a fresh emulator. Recorded with [vhs](https://github.com/charmbracelet/vhs).*
+*A separate run of `demo.sh drone-01` on a fresh emulator, so its times and timestamps differ from the output quoted below. The counts are the same. Recorded with [vhs](https://github.com/charmbracelet/vhs).*
 
 ```mermaid
 sequenceDiagram

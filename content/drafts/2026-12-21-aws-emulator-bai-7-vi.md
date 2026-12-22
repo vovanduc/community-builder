@@ -4,7 +4,7 @@ date: 2026-12-21
 status: draft
 lang: vi
 platform: Viblo
-source_en: ""
+source_en: "https://dev.to/vovanduc/one-event-from-61-kinesis-records-still-one-after-two-replays-a-pipeline-with-locked-evidence-and-4c2a"
 series: "AWS Emulator series, phần 7"
 tags: [aws, serverless, python, devops]
 code_rev: ""
@@ -18,7 +18,7 @@ Lab này nói về chuyện tin được kết quả của một pipeline, và m
 
 ![Terminal: camera_sim.py gửi 61 bản ghi, sự kiện hiện ra ở trạng thái PENDING, review.py duyệt, sự kiện thành CONFIRMED kèm chi phí, và lệnh xóa phiên bản bằng chứng bị từ chối](https://raw.githubusercontent.com/vovanduc/aws-emulator-labs/main/docs/media/07-evidence-pipeline.gif)
 
-*Một sự kiện từ lúc gửi đến lúc lệnh xóa bị từ chối. Quay bằng [vhs](https://github.com/charmbracelet/vhs) trên một emulator mới.*
+*Một sự kiện từ lúc gửi đến lúc lệnh xóa bị từ chối, quay bằng [vhs](https://github.com/charmbracelet/vhs) ở một lần chạy khác trên emulator mới. Mã sự kiện và key của clip khác output trích bên dưới.*
 
 Mình chạy mọi thứ ngày 2026-12-21 trên AWS Emulator `1.0.1348`, trong Docker image, trên một Mac Apple silicon. Code nằm ở [vovanduc/aws-emulator-labs](https://github.com/vovanduc/aws-emulator-labs), thư mục `07-evidence-pipeline/`. Không cần tài khoản AWS.
 

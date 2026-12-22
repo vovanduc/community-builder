@@ -151,5 +151,5 @@ With `maximumPerMinute: 2` the walk-v3 schedule would stretch over a few minutes
 
 The long version has the full code, the doc links and the other parts of the series:
 
-- DEV.to: [PASTE DEV.TO URL, PART 6]
+- DEV.to: https://dev.to/vovanduc/a-job-abort-cancels-only-the-robot-that-hadnt-started-an-ota-rollout-to-5-robots-with-iot-jobs-on-6g0
 - Lab repo (folder `06-robot-fleet-ota/`): https://github.com/vovanduc/aws-emulator-labs

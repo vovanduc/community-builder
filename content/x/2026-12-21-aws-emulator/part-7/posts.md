@@ -42,7 +42,7 @@ Attach: `video-16x9.mp4`
 Full write-up, part 7: derived event IDs, a DynamoDB transaction, a Step Functions workflow that waits for a task token, S3 Object Lock, and what the emulator did when I forced the replays.
 
 Article: [Article link]
-DEV.to: [DEV.to link, fill after publishing]
+DEV.to: https://dev.to/vovanduc/one-event-from-61-kinesis-records-still-one-after-two-replays-a-pipeline-with-locked-evidence-and-4c2a
 Lab repo: https://github.com/vovanduc/aws-emulator-labs
 ```
 

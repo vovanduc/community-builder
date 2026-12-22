@@ -21,7 +21,7 @@ Trong bảng này có ba điều dễ hiểu sai. Abort chỉ hủy đúng một
 
 ![Terminal: fleet_table.py trước và sau rollout walk-v2, rồi rollout walk-v3 bị hủy](https://raw.githubusercontent.com/vovanduc/aws-emulator-labs/main/docs/media/06-robot-fleet-ota.gif)
 
-*Cả hai rollout trong bài, quay bằng [vhs](https://github.com/charmbracelet/vhs) trên một emulator mới.*
+*Cả hai rollout trong bài, quay bằng [vhs](https://github.com/charmbracelet/vhs) ở một lần chạy khác trên emulator mới, nên tên job khác các bảng trong bài.*
 
 Mình chạy mọi thứ vào ngày 2026-12-21 trên AWS Emulator `1.0.1348`, trong Docker image, trên một chiếc Mac chip Apple. Code nằm ở [vovanduc/aws-emulator-labs](https://github.com/vovanduc/aws-emulator-labs), thư mục `06-robot-fleet-ota/`. Mấy con robot là script Python, lấy cảm hứng từ các robot hai chân mã nguồn mở cỡ nhỏ chạy policy ONNX để đi bộ và giữ lại bản cũ khi bản mới không boot được. Các file `.onnx` chỉ là vài byte giả như `FAKE-ONNX walk-v2`. Bài này không nói gì về một con robot hay một sản phẩm thật nào.
 
@@ -182,4 +182,4 @@ Mấy con robot là script, và chúng nói chuyện với HTTP data plane (`iot
 
 Với `maximumPerMinute: 2`, lịch walk-v3 sẽ kéo dài vài phút trên một service thật sự áp tốc độ, nên mình chưa chứng minh được cùng test đó pass trên AWS. Các con số abort đúng với cả hai cách đọc tài liệu, nhưng mình chỉ chạy chúng ở đây.
 
-Bản tiếng Anh (DEV.to): [DÁN LINK DEV.TO PHẦN 6 SAU KHI ĐĂNG BẢN TIẾNG ANH]
+Bản tiếng Anh (DEV.to): https://dev.to/vovanduc/a-job-abort-cancels-only-the-robot-that-hadnt-started-an-ota-rollout-to-5-robots-with-iot-jobs-on-6g0

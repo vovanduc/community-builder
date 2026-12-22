@@ -3,13 +3,15 @@
 **Last Updated:** 2026-12-22
 
 ## Current Verified State (2026-10-06)
-- **Phần 5–7 series AWS Emulator: nội dung đã làm sẵn, chưa đăng (2026-12-22).** Anh Đức duyệt nháp rồi phát hành từ máy công ty, nơi giữ key API. Ba bài:
+- **Phần 5–7 series AWS Emulator đã đăng trên DEV.to sáng 2026-12-22; Viblo và X chưa đăng.** Link: [phần 5](https://dev.to/vovanduc/123-drone-positions-in-9-stored-iot-core-and-location-geofences-on-aws-emulator-and-the-iot-3k6k), [phần 6](https://dev.to/vovanduc/a-job-abort-cancels-only-the-robot-that-hadnt-started-an-ota-rollout-to-5-robots-with-iot-jobs-on-6g0), [phần 7](https://dev.to/vovanduc/one-event-from-61-kinesis-records-still-one-after-two-replays-a-pipeline-with-locked-evidence-and-4c2a). Bằng chứng: [evidence/blog/2026-12-22-aws-emulator-parts-5-7-devto.md](evidence/blog/2026-12-22-aws-emulator-parts-5-7-devto.md). Link DEV.to đã điền vào bản Viblo, gói X và `source_en` của bản VI. Việc kế: đăng Viblo, điền link Viblo vào `posts.md`, rồi đăng X theo lịch. Ba bài:
   - Phần 5: flycam giả lập bay qua geofence demo (IoT Core, Amazon Location, EventBridge, Lambda, DynamoDB, SNS, SQS).
   - Phần 6: cập nhật policy cho 5 robot giả lập (Device Shadow, IoT Jobs có ngưỡng abort, S3).
   - Phần 7: đường ống sự kiện có bằng chứng bị khóa và người duyệt (Kinesis, Lambda, DynamoDB transaction và Streams, S3 Object Lock, Step Functions `waitForTaskToken`).
   - Lab ở `aws-emulator-labs` thư mục `05-`, `06-`, `07-`. Mình chạy lại trên emulator sạch: lab 05 `4 passed`, lab 06 `7 passed`. Reviewer chạy lại lab 07: `9 passed in 68.43s`. Cả ba `destroy.sh` dọn sạch.
   - Nháp: `content/drafts/2026-12-21-aws-emulator-bai-{5,6,7}-{en,vi}.md`. Reviewer GPT-6.1 Sol đã soát cả ba bài và không thấy số liệu nào lệch log. Các chỗ viết quá tay đã sửa. Bản EN qua `ai_tells.py`; bản VI không còn cờ P0 của `vi_scan.py`.
-  - Gói phát hành: Viblo ở `content/viblo/2026-12-21-aws-emulator-bai-{5,6,7}.md`, X ở `content/x/2026-12-21-aws-emulator/part-{5,6,7}/`. Các chỗ cần link DEV.to có ghi rõ "dán sau khi đăng".
+  - Gói phát hành: Viblo ở `content/viblo/2026-12-21-aws-emulator-bai-{5,6,7}.md`, X ở `content/x/2026-12-21-aws-emulator/part-{5,6,7}/`. Link DEV.to đã điền; link Viblo (`[Viblo link, …]`) và link Article (`[Article link]`) trong `posts.md` điền sau khi đăng.
+  - DEV.to id: phần 5 `5333612`, phần 6 `5333613`, phần 7 `5333614`, series "AWS Emulator hands-on" (nay 7 phần). Mỗi trang công khai trả HTTP 200 và có đủ sơ đồ mermaid (2, 2, 3) cùng 1 clip GIF.
+  - Clip terminal quay từ một lần chạy khác lần trích trong bài. Chú thích dưới clip (EN, VI, Viblo) nay ghi rõ điều đó, nên không cần quay lại clip.
   - Spec: [docs/specs/2026-12-21-aws-emulator-labs-5-7-design.md](docs/specs/2026-12-21-aws-emulator-labs-5-7-design.md). Plan có review: [docs/plans/2026-12-21-aws-emulator-labs-5-7.md](docs/plans/2026-12-21-aws-emulator-labs-5-7.md). Log: `evidence/aws-emulator/2026-12-21/lab-05/`, `lab-06/`, `lab-07/`, `spike-iot-geo-data/`.
 - **Series 3 bài AWS Emulator đã đăng trên DEV.to (2026-12-21):**
   - [bài 1](https://dev.to/vovanduc/aws-emulator-on-my-mac-49-s-to-build-801-fidelity-and-all-state-lost-on-stop-5f3p) cài và đo emulator.

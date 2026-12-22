@@ -11,7 +11,7 @@ Lab này nói về chuyện tin được kết quả của một pipeline, và m
 
 ![Terminal: camera_sim.py gửi 61 bản ghi, sự kiện hiện ra ở trạng thái PENDING, review.py duyệt, sự kiện thành CONFIRMED kèm chi phí, và lệnh xóa phiên bản bằng chứng bị từ chối](https://raw.githubusercontent.com/vovanduc/aws-emulator-labs/main/docs/media/07-evidence-pipeline.gif)
 
-*Một sự kiện từ lúc gửi đến lúc lệnh xóa bị từ chối. Quay bằng [vhs](https://github.com/charmbracelet/vhs) trên một emulator mới.*
+*Một sự kiện từ lúc gửi đến lúc lệnh xóa bị từ chối, quay bằng [vhs](https://github.com/charmbracelet/vhs) ở một lần chạy khác trên emulator mới. Mã sự kiện và key của clip khác output trích bên dưới.*
 
 Mình chạy mọi thứ ngày 2026-12-21 trên AWS Emulator `1.0.1348`, trong Docker image, trên một Mac Apple silicon. Code nằm ở [vovanduc/aws-emulator-labs](https://github.com/vovanduc/aws-emulator-labs), thư mục `07-evidence-pipeline/`. Không cần tài khoản AWS.
 
@@ -180,4 +180,4 @@ Mình phát lại phía Kinesis bằng mapping mới. Mình không phát lại s
 
 Chi phí ước tính là giả định của lab, và cái khóa chỉ giữ cho một phiên bản của một file tổng hợp không bị xóa trong một khoảng thời gian đặt trước. Nó không nói gì về việc clip có thật hay không, và không phần nào ở đây là tư vấn pháp lý. Camera là script và clip là video thử, nên lab không nói gì về việc nhận diện thứ gì trong cảnh quay thật. Không con số thời gian nào (deploy 13,4 giây, gửi 0,488 giây, 4 giây tới bản ghi phát lại đầu tiên) dự đoán được điều gì về AWS.
 
-Bản tiếng Anh (DEV.to): [DÁN LINK DEV.TO PHẦN 7 SAU KHI ĐĂNG BẢN TIẾNG ANH]
+Bản tiếng Anh (DEV.to): https://dev.to/vovanduc/one-event-from-61-kinesis-records-still-one-after-two-replays-a-pipeline-with-locked-evidence-and-4c2a

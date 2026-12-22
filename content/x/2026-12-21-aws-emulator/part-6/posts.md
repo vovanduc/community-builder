@@ -42,7 +42,7 @@ Attach: `video-16x9.mp4`
 Full write-up, part 6: the shadow delta, the SHA-256 check, the restore job, and four places where the emulator differs from the docs.
 
 Article: [Article link]
-DEV.to: [DEV.to link, fill after publishing]
+DEV.to: https://dev.to/vovanduc/a-job-abort-cancels-only-the-robot-that-hadnt-started-an-ota-rollout-to-5-robots-with-iot-jobs-on-6g0
 Lab repo: https://github.com/vovanduc/aws-emulator-labs
 ```
 

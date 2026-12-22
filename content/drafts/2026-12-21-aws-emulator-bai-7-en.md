@@ -20,7 +20,7 @@ The lab is about trust in a pipeline's output, and I mean three narrow things. N
 
 ![Terminal: camera_sim.py sends 61 records, the event appears as PENDING, review.py approves it, the event becomes CONFIRMED with a cost, and deleting its evidence version is denied](https://raw.githubusercontent.com/vovanduc/aws-emulator-labs/main/docs/media/07-evidence-pipeline.gif)
 
-*One event from send to a denied delete. Recorded with [vhs](https://github.com/charmbracelet/vhs) on a fresh emulator.*
+*One event from send to a denied delete, recorded with [vhs](https://github.com/charmbracelet/vhs) in a separate run on a fresh emulator. The event ID and clip key differ from the output quoted below.*
 
 I ran everything on 2026-12-21 against AWS Emulator `1.0.1348`, in the Docker image, on an Apple-silicon Mac. The code is in [vovanduc/aws-emulator-labs](https://github.com/vovanduc/aws-emulator-labs), folder `07-evidence-pipeline/`. No AWS account is involved.
 

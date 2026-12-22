@@ -30,7 +30,7 @@ Three things in that table are easy to get wrong. The abort canceled exactly one
 
 ![Terminal: fleet_table.py before a walk-v2 rollout, after it, then the walk-v3 rollout that gets canceled](https://raw.githubusercontent.com/vovanduc/aws-emulator-labs/main/docs/media/06-robot-fleet-ota.gif)
 
-*Both rollouts from this post, recorded with [vhs](https://github.com/charmbracelet/vhs) on a fresh emulator.*
+*Both rollouts from this post, recorded with [vhs](https://github.com/charmbracelet/vhs) in a separate run on a fresh emulator, so the job names differ from the tables in the text.*
 
 I ran everything on 2026-12-21 against AWS Emulator `1.0.1348`, in the Docker image on an Apple-silicon Mac. The code is in [vovanduc/aws-emulator-labs](https://github.com/vovanduc/aws-emulator-labs), folder `06-robot-fleet-ota/`. The robots are Python scripts inspired by small open-source biped robots that run an ONNX walking policy and keep the old release when a new one fails to boot. The `.onnx` files are a few fake bytes such as `FAKE-ONNX walk-v2`. Nothing here says anything about a real robot or a real product.
 

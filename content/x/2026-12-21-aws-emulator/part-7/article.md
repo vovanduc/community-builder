@@ -163,5 +163,5 @@ The estimated cost is a lab assumption, and the lock only keeps one version of o
 
 The long version has the full code, the state machine and the doc links:
 
-- DEV.to: [PASTE DEV.TO URL, PART 7]
+- DEV.to: https://dev.to/vovanduc/one-event-from-61-kinesis-records-still-one-after-two-replays-a-pipeline-with-locked-evidence-and-4c2a
 - Lab repo (folder `07-evidence-pipeline/`): https://github.com/vovanduc/aws-emulator-labs
