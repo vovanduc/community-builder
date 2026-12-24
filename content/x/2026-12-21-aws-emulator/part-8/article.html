@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>X Article — copy into x.com/compose/articles</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">X Article — copy into x.com/compose/articles</h1>
+</header>
+<h1
+id="good-payments-hit-the-dead-letter-queue-without-running-once-sqs-batches-on-aws-emulator">6
+good payments hit the dead-letter queue without running once: SQS
+batches on AWS Emulator</h1>
+<p>[VIDEO: video-16x9.mp4]</p>
+<p>I queued ten payment webhooks and made the fourth one point at an
+order that doesn't exist. The worker raised on it. Fine. Then all ten
+messages showed up in the dead-letter queue. Six of them, the ones
+behind the bad record, had never run at all, and their customer's points
+were never written. Of 9 points owed, 3 arrived.</p>
+<p>This lab is about an Orders app that receives "order paid" webhooks
+and credits loyalty points, 1 point for every 10,000 VND. Duplicates
+reach it from three places. The gateway sends again. SQS hands a batch
+back. Or two runs ask "have I seen this?" at the same moment. I measured
+each one twice, once with a broken worker and once with a fixed one, on
+the same emulator and with the same inputs.</p>
+<p>This is part 8 of a series on AWS Emulator, the official local
+emulator of the AWS APIs. Everything ran on 2026-12-24 against AWS
+Emulator <code>1.0.1344</code> in Docker on my Mac. The gateway is a
+script. Orders and customers are made up, and there's no AWS account.
+<code>./deploy.sh</code> took 17.4 s, and the 20 tests passed in 242.32
+s.</p>
+<p>The terminal part of the video was recorded in a separate run on a
+fresh emulator, so its payment ids differ from the output quoted below.
+The batch run spends about two and a half minutes waiting for
+redeliveries, and the recording cuts that wait.</p>
+<h2 id="the-path-of-one-webhook">The path of one webhook</h2>
+<p><strong>The receiver does very little.</strong></p>
+<p>[IMAGE: part-8-architecture.png]</p>
+<p>It checks the signature and the body, sends the message to SQS and
+answers 202, so the gateway isn't left waiting while somebody's points
+get added up. If <code>SendMessage</code> fails, the exception escapes
+and the function returns an error, which the Lambda docs say API Gateway
+answers with a 502, so the gateway has a reason to try again. I didn't
+make the queue fail in this lab, so that path is the documented
+behavior, not something I ran.</p>
+<p>The signature is an HMAC-SHA256 with a shared key, computed over the
+raw bytes of the body. Parsing the JSON and serializing it again would
+change spacing or escape Vietnamese names, and a valid request would
+fail. API Gateway may hand the body over as base64, so the receiver
+decodes first:</p>
+<p>[CODE: python]</p>
+<pre class="python"><code>    raw = event.get(&quot;body&quot;) or &quot;&quot;
+    raw = base64.b64decode(raw) if event.get(&quot;isBase64Encoded&quot;) else raw.encode()
+    # The HMAC is over the bytes as received, never over re-serialized JSON.
+    expected = &quot;sha256=&quot; + hmac.new(SECRET, raw, hashlib.sha256).hexdigest()
+    given = (event.get(&quot;headers&quot;) or {}).get(&quot;x-signature&quot;, &quot;&quot;)
+    if not hmac.compare_digest(given.encode(), expected.encode()):
+        return reply(401, message=&quot;bad signature&quot;)</code></pre>
+<p>Add one space to a signed body: 401.</p>
+<h2 id="source-1-the-gateway-sends-again">Source 1: the gateway sends
+again</h2>
+<p><strong>Sending the same payment again did not break either
+worker.</strong> I sent one 120,000 VND payment three times in a row.
+The naive worker ran three times and credited 12 points once. So did the
+fixed one.</p>
+<p>So "check, then write" survives polite retries. It reads
+<code>SEEN#&lt;paymentId&gt;</code>, and if nothing is there it adds to
+a balance and writes the marker. Copies that arrive one after another
+find the marker. That's how the bug gets past a manual test.</p>
+<h2 id="source-2-one-bad-message-sends-the-batch-back">Source 2: one bad
+message sends the batch back</h2>
+<p><strong>By default, a function error makes all messages in the batch
+visible again.</strong> The worker is fed by an event source mapping
+with batch size 10. The queue allows 3 receives before moving a message
+to the dead-letter queue. Here is what each message did in naive
+mode:</p>
+<p>[CODE: text]</p>
+<pre class="text"><code>paymentId        runs  receiveCount  credited  in DLQ
+b-0-n1203a5         3             3       yes     yes
+b-1-n1203a5         3             3       yes     yes
+b-2-n1203a5         3             3       yes     yes
+b-3-n1203a5         3             3        no     yes  &lt;- order o-404
+b-4-n1203a5         0             0        no     yes
+b-5-n1203a5         0             0        no     yes
+b-6-n1203a5         0             0        no     yes
+b-7-n1203a5         0             0        no     yes
+b-8-n1203a5         0             0        no     yes
+b-9-n1203a5         0             0        no     yes</code></pre>
+<p>No points were doubled, because the reruns of <code>b-0</code> to
+<code>b-2</code> hit the <code>SEEN#</code> marker. The damage is
+elsewhere. <code>b-4</code> to <code>b-9</code> are good payments that
+the loop never reached, because it died at <code>b-3</code> every time,
+and after the third receive SQS moved them out. A
+<code>receiveCount</code> of 0 in the table means the message never got
+a run, so there was nothing to read it from.</p>
+<p>These run counts come from a table where the worker writes one row
+per message before doing anything else. I didn't count log lines. A
+missing line proves nothing. The exact pattern also isn't a promise: the
+SQS docs say a standard queue can deliver more than once and out of
+order. A second test invokes the worker directly with a fixed order of
+ten records, and there the first 3 are credited and the other 7
+aren't.</p>
+<p>The fix is partial batch response. Turn on
+<code>ReportBatchItemFailures</code> on the mapping, catch errors per
+record, and return the failed ones:</p>
+<p>[CODE: python]</p>
+<pre class="python"><code>    failed = []
+    for position, record in enumerate(records):
+        try:
+            process(record, position, context.aws_request_id)
+        except Exception as e:
+            if MODE == &quot;naive&quot;:
+                raise  # the whole batch goes back to the queue
+            print(f&quot;failed paymentId={peek_id(record)} {type(e).__name__}&quot;)
+            failed.append({&quot;itemIdentifier&quot;: record[&quot;messageId&quot;]})  # the SQS messageId, not the paymentId
+    return {&quot;batchItemFailures&quot;: failed}</code></pre>
+<p><code>itemIdentifier</code> is the SQS <code>messageId</code>. An
+escaped exception still fails the whole batch. With the fix, the nine
+good messages ran once each, all 9 points arrived, <code>b-3</code> ran
+3 times and was the only message in the dead-letter queue. Both modes
+made 12 message runs. The naive one credited 3 of the 9 points.</p>
+<p>I set <code>maxReceiveCount</code> to 3. Shorter wait. The Lambda
+docs recommend at least 5. The visibility timeout is 19 s: six times the
+3 s function timeout, plus the 1 s batch window, as the same page
+suggests.</p>
+<p>Messages in a DLQ can go back with
+<code>aws sqs start-message-move-task --source-arn &lt;dlq-arn&gt;</code>.
+On the emulator it moved my test message to its source queue and
+reported <code>COMPLETED</code>. Fix the cause first, and keep the
+worker safe to run again, because the DLQ from the naive run holds three
+payments that were already credited.</p>
+<h2 id="source-3-check-then-write">Source 3: check, then write</h2>
+<p><strong>Both runs read "not seen". Then both write.</strong></p>
+<p>[IMAGE: part-8-race-sequence.png]</p>
+<p>The read is strongly consistent. No stale data here, only timing.</p>
+<p>It didn't happen on its own. I sent one payment 20 times in parallel
+through the API, three attempts, and each time it was credited once: the
+mapping gathered the copies into 2 or 3 invocations, which mostly work
+through them one by one. So the lab adds a stop point. With
+<code>RACE_BARRIER=2</code>, a run that has passed its check waits until
+a second run of the same payment gets there too. Then I invoke the
+worker twice in parallel with the same SQS-shaped event. This imitates
+two pollers holding the same message. On AWS the gap is real but you
+don't get to choose when it opens.</p>
+<p>Naive mode credited 20 points for a 10 point payment, in every test
+run I made.</p>
+<p>The fix drops the read. Each credit is one ledger item, and the
+condition is part of the write:</p>
+<p>[CODE: python]</p>
+<pre class="python"><code>    try:
+        ddb.put_item(TableName=&quot;wh-points&quot;, ConditionExpression=&quot;attribute_not_exists(entryId)&quot;,
+                     Item={&quot;customerId&quot;: s(customer), &quot;entryId&quot;: s(f&quot;PAY#{payment_id}&quot;),
+                           &quot;points&quot;: {&quot;N&quot;: str(points)}, &quot;orderId&quot;: s(order_id)})
+    except ddb.exceptions.ConditionalCheckFailedException:
+        print(f&quot;duplicate payment skipped paymentId={payment_id}&quot;)</code></pre>
+<p>The customer's balance is the sum of the <code>PAY#</code> items.
+With the same barrier and the same two parallel calls, the result is 10
+points and one "duplicate payment skipped" line. Two payment ids for one
+order still count twice. Someone paid twice.</p>
+<h2 id="where-the-fix-stops">Where the fix stops</h2>
+<p><strong>Marking the order <code>PAID</code> and writing the ledger
+item are two separate writes.</strong> I added a switch that raises once
+between them. The order was <code>PAID</code> without points until SQS
+delivered the message again, and then the points were written exactly
+once. That is recovery through retry, with the dead-letter queue behind
+it. If the two must always change together, use
+<code>TransactWriteItems</code>, as in part 7.</p>
+<p>The ledger has a blind spot. Same <code>paymentId</code>, different
+amount: it won't notice.</p>
+<h2 id="what-the-emulator-did">What the emulator did</h2>
+<p><strong><code>./behavior-checks.sh</code> reproduces all of
+these.</strong> Creating a mapping for a 3 s function on a queue with a
+2 s visibility timeout failed with
+<code>Queue visibility timeout: 2 seconds is less than Function timeout: 3 seconds</code>,
+which matches the validation the Lambda docs describe. Switching
+<code>ReportBatchItemFailures</code> off and on with
+<code>update-event-source-mapping</code> took effect without recreating
+the mapping.</p>
+<p>Be careful with concurrency. With batch size 1, 20 waiting messages
+and a function that sleeps 1 s, up to 18 runs overlapped. With batch
+size 10: 2. AWS says Lambda starts with five concurrent batches and adds
+up to 300 per minute, so the 18 tells you nothing about a real account.
+The same goes for timing: my tests wait up to 15 s for a single webhook
+here, while on AWS the Lambda docs say a low-traffic queue can take up
+to 20 s to invoke.</p>
+<p>The emulator is for development. Don't test security on it, and treat
+the HMAC check as application code that happens to run there.</p>
+<p>To try it, start the emulator, run <code>./deploy.sh</code> and then
+<code>./scenarios.sh</code>. The last table it prints has both modes
+next to the expected values.</p>
+<h2 id="full-write-up">Full write-up</h2>
+<p>The long version has the full code and the doc links:</p>
+<ul>
+<li>DEV.to:
+https://dev.to/vovanduc/6-good-payments-hit-the-dead-letter-queue-without-running-once-sqs-batches-on-aws-emulator-3jho</li>
+<li>Lab repo (folder <code>08-payment-webhook/</code>):
+https://github.com/vovanduc/aws-emulator-labs</li>
+</ul>
+</body>
+</html>
