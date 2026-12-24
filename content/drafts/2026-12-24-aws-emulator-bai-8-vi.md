@@ -1,10 +1,10 @@
 ---
 title: "6 thanh toán hợp lệ rơi vào DLQ mà chưa chạy lần nào: batch SQS trên AWS Emulator"
 date: 2026-12-24
-status: draft
+status: published
 lang: vi
 platform: Viblo
-source_en: ""
+source_en: "https://dev.to/vovanduc/6-good-payments-hit-the-dead-letter-queue-without-running-once-sqs-batches-on-aws-emulator-3jho"
 series: "AWS Emulator series, phần 8"
 tags: [aws, serverless, python, testing]
 code_rev: "84108f5"

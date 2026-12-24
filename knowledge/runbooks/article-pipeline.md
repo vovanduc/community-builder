@@ -27,7 +27,7 @@ Anh Đức yêu cầu ngày 2026-12-21: mọi bài sau làm đúng như series A
    - Trích vài khung hình ra xem tận mắt trước khi đăng, để chắc không lộ đường dẫn hay key.
 9. **Đăng DEV.to qua API.** Key nằm trong Keychain service `devto`; kiểm bằng `GET /api/users/me`. Tạo nháp `published: false`, bỏ frontmatter, H1 và mọi HTML comment, gom vào một `series`. Anh duyệt preview rồi mới `PUT published: true`, theo thứ tự các phần. Sau mỗi phần, thay chữ "Part N" ở phần sau bằng link thật.
 10. **Phân phối và ghi bằng chứng.**
-    - Viblo (VI): sơ đồ phải là ảnh PNG, cuối bài link về bản DEV.to.
+    - Viblo (VI): sơ đồ phải là ảnh PNG, cuối bài link về bản DEV.to. Trình soạn (`viblo.asia/publish/post`): ô `input[placeholder="Tiêu đề"]`; nội dung đặt bằng `document.querySelector('.CodeMirror').CodeMirror.setValue(body)`; tag gõ từng cái vào `input[placeholder^="Gắn thẻ"]` rồi Enter, xóa ô trước mỗi tag (chữ còn sót sẽ dính vào tag sau, vd. `pythontesting`). Bảng "Xuất bản bài viết" chọn sẵn **Chỉ mình tôi**: phải bấm "Công khai" trước khi bấm "Xuất bản". (2026-12-24, phần 8)
     - X: Article với ảnh bìa 5:2, cùng video và thread theo [x-publish](x-publish.md).
     - AWS Builder Center: đăng tay cho các bài AWS.
     - Ghi URL vào `evidence/blog/`, `evidence/index.md`, `content/index.md`, `progress.md` và `feature_list.json`. Chạy `./init.sh` rồi commit.

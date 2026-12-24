@@ -328,4 +328,56 @@ export const P = {
   card: { kind: 'numbers', dur: 7.2, cap: 'Emulator figures, release 1.0.1348. The cost rate is a number I made up.',
     items: [['1 row', 'for the event after 61 records and two replays'], ['240000', 'VND, added only after a person confirmed'], ['9 tests', 'passed in 67.89 s'], ['488ms', 'to send 61 records and upload the clip']] },
 },
+8: {
+  n: 8, slug: 'part-8', release: 'v1.0.1344', date: '2026\u201112\u201124', // non-breaking hyphens, the 9:16 end card wrapped inside the date
+  title: '6 good payments hit the dead-letter queue without running once',
+  coverTitle: '6 good payments hit the dead-letter queue without running once',
+  sub: 'SQS batches on AWS Emulator: payment webhooks and a points ledger',
+  vsub: 'SQS batches on AWS Emulator. One bad message sent all ten to the dead-letter queue.',
+  stat: '3 of 9', statLabel: 'points arrived with the naive worker', statSize: 150, vStatSize: 170,
+  next: 'Every command and log is in the repo',
+  diagram: {
+    L: `flowchart TB
+  subgraph In["Receive"]
+    direction LR
+    G["gateway.py"] -->|"POST + x-signature"| API["HTTP API"] --> R["Lambda<br/>wh-receiver"]
+  end
+  subgraph Work["Process"]
+    direction LR
+    Q["SQS<br/>wh-payments"] -->|"batch of 10"| W["Lambda<br/>wh-worker"]
+    Q -->|"after 3 receives"| D["SQS<br/>DLQ"]
+    W --> O[("wh-orders")]
+    W --> P[("wh-points")]
+  end
+  In -->|"202 after SendMessage"| Work`,
+    P: `flowchart TB
+  G["gateway.py"] -->|"POST + x-signature"| API["HTTP API"]
+  API --> R["Lambda wh-receiver"]
+  R -->|"202 after SendMessage"| Q["SQS wh-payments"]
+  Q -->|"batch of 10"| W["Lambda wh-worker"]
+  Q -->|"after 3 receives"| D["SQS DLQ"]
+  W --> O[("wh-orders")]
+  W --> P[("wh-points")]`,
+  },
+  stages: [
+    { show: ['G', 'API', 'In'], cap: 'A gateway script posts a signed "order paid" webhook to an HTTP API' },
+    { show: ['R'], cap: 'The receiver checks the signature and the body, sends the message to SQS and answers 202' },
+    { show: ['Q', 'W', 'Work'], cap: 'A worker Lambda reads the queue in batches of 10' },
+    { show: ['O', 'P'], cap: 'It marks the order PAID and credits 1 point for every 10,000 VND' },
+    { show: ['D'], cap: 'After 3 receives, SQS moves a message to the dead-letter queue' },
+  ],
+  term: {
+    clips: ['08-payment-webhook'],
+    crop: '920:770:0:28',
+    steps: ['Race, naive', 'Race, fixed', 'Batch, naive', 'Batch, fixed'],
+    ranges: [
+      { src: 0, a: 7.4, b: 11.6, step: 0, cap: 'Two runs of one 10 point payment at once. The naive worker credits 20 points.' },
+      { src: 0, a: 14.8, b: 19.0, step: 1, cap: 'The fixed worker puts the check inside the write. Same two runs: 10 points.' },
+      { src: 0, a: 26.6, b: 30.9, step: 2, cap: 'Batch of 10, one for a missing order. Naive: 3 of 9 points, 10 messages in the DLQ.' },
+      { src: 0, a: 30.9, b: 34.7, step: 3, cap: 'Partial batch response: 9 of 9 points, and only the bad message in the DLQ.' },
+    ],
+  },
+  card: { kind: 'numbers', dur: 7.2, cap: 'Emulator figures, release 1.0.1344. They say nothing about AWS.',
+    items: [['3→9', 'points of 9 from the batch, naive then fixed'], ['10→1', 'messages in the DLQ, naive then fixed'], ['20→10', 'points for one payment in the forced race'], ['12', 'points after 3 sends of one payment, both modes']] },
+},
 };

@@ -74,7 +74,7 @@ export function endScene(part, o) {
   const body = `${tagHTML(part)}
 <div class="k in" style="--d:.2s">CODE, SCRIPTS AND LOGS</div>
 <div class="repo in" style="--d:.4s">github.com/vovanduc/${L ? '' : '<br>'}<span>aws-emulator-labs</span></div>
-<div class="det in" style="--d:1.0s"><b>${esc(d.next)}</b><br>Release ${esc(d.release || 'v1.0.1344')}, Apple-silicon Mac, 2026-12-21. Full write-up on DEV.to.</div>${veils(dur)}`;
+<div class="det in" style="--d:1.0s"><b>${esc(d.next)}</b><br>Release ${esc(d.release || 'v1.0.1344')}, Apple-silicon Mac, ${esc(d.date || '2026-12-21')}. Full write-up on DEV.to.</div>${veils(dur)}`;
   return { html: page(o, css, body), dur };
 }
 

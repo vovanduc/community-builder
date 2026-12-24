@@ -2,7 +2,7 @@
 title: "6 good payments hit the dead-letter queue without running once: SQS batches on AWS Emulator"
 date: 2026-12-24
 topic: Serverless × AWS Emulator — signed payment webhook through HTTP API, SQS, Lambda and DynamoDB, with partial batch response, a points ledger and a forced race
-status: draft
+status: published
 serves: [aws-cb]
 canonical_hub: DEV.to
 series: "AWS Emulator series, part 8"
