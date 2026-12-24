@@ -38,6 +38,14 @@ Log nằm ở `evidence/aws-emulator/2026-12-21/lab-05/`, `lab-06/`, `lab-07/` v
 - **Giới hạn chuỗi gọi 3 tầng** không chặn lab 05 (tracker → EventBridge → Lambda → DynamoDB/SNS → SQS) và lab 07. Chưa biết bước nào reset bộ đếm.
 - **Không dùng được cho lab:** Rekognition trả nhãn giả ("Face/Person 66%" cho một ảnh trừu tượng). MediaConvert báo `COMPLETE` nhưng bỏ qua lệnh cắt đoạn. Timestream báo `AmbiguousService`.
 
+# Hành vi đo trên v1.0.1344 (2026-12-24, spike và lab 08)
+Log: [evidence/aws-emulator/2026-12-24/spike/](../../evidence/aws-emulator/2026-12-24/spike/README.md) và `evidence/aws-emulator/2026-12-24/lab-08/`.
+- **WebSocket API chạy như AWS:** `$connect`/`$disconnect`/`$default` gọi Lambda; `post_to_connection` từ trong Lambda (endpoint `https://<domainName>/<stage>`) và từ máy đều tới client; sau khi client đóng thì `GoneException` 410; id bịa thì 400. Lambda `$connect` lỗi thì handshake trả HTTP 500 và log emulator ghi "the connection request's integration produced no reply".
+- **Không dừng vòng lặp đệ quy:** Lambda → SQS → chính Lambda đó chạy mãi (15.444 lần trong 60 giây) dù `get_function_recursion_config` trả `Terminate`. AWS dừng sau khoảng 16 lần ([docs](https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html)). Bài về vòng lặp chỉ dẫn được docs cho con số 16, không chiếu được trên emulator.
+- **SQS → Lambda khớp docs:** lỗi trong hàm làm cả batch hiện lại; `ReportBatchItemFailures` chỉ trả message hỏng; DLQ sau `maxReceiveCount`; tạo mapping khi timeout hàm lớn hơn visibility timeout bị từ chối; đổi `FunctionResponseTypes` bằng `update-event-source-mapping` có hiệu lực ngay; `start-message-move-task` chuyển message từ DLQ về queue gốc.
+- **Concurrency không giống AWS:** batch size 1, 20 message, hàm ngủ 1 giây → tối đa 18 lượt chồng nhau; batch size 10 → 2. AWS bắt đầu với 5 batch đồng thời ([docs](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html)). 20 lần gửi trùng song song qua API được gom vào 2–3 lần gọi, nên cuộc đua kiểm-rồi-ghi không tự xảy ra; lab 08 phải ép bằng điểm dừng `RACE_BARRIER`.
+- Tên biến môi trường Lambda 1 ký tự (`Q`) bị từ chối, giống AWS.
+
 # Hành vi cần nhớ khi viết bài lab
 - **Bedrock không chạy mô hình.** `Converse` và `InvokeModel` trả về đúng khung câu trả lời và đếm token, nhưng text là "No language model runs in this emulator". Bài AI cần inference thật thì phải dùng Bedrock thật hoặc một mô hình chạy local.
 - **Lambda chạy code thật** (python, nodejs, java, dotnet, ruby), ngay trong tiến trình emulator. Ghi chú này đo trên v1.0.1111. Trên v1.0.1344 bản Docker, các lệnh đọc file của máy chủ trả `Errno 38` (xem mục ở trên). Trang security vẫn ghi rằng code không được cô lập.

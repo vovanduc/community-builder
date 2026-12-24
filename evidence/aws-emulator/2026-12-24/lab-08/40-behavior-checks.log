@@ -1,0 +1,58 @@
+$ ./behavior-checks.sh
+
+== 1. Mapping a 3 s function to a queue with a 2 s visibility timeout
+$ aws lambda get-function-configuration --function-name wh-worker --query Timeout
+3
+$ aws lambda create-event-source-mapping --function-name wh-worker --event-source-arn arn:aws:sqs:us-east-1:000000000000:wh-bc-short --query State --output text
+
+aws: [ERROR]: An error occurred (InvalidParameterValueException) when calling the CreateEventSourceMapping operation: Queue visibility timeout: 2 seconds is less than Function timeout: 3 seconds
+
+Additional error details:
+Type: User
+
+== 2. FunctionResponseTypes changes through update-event-source-mapping
+$ aws lambda update-event-source-mapping --uuid ac90fcc3-510d-4265-815c-4a7e67a25d68 --function-response-types [] --query FunctionResponseTypes --output json
+[]
+$ aws lambda get-event-source-mapping --uuid ac90fcc3-510d-4265-815c-4a7e67a25d68 --query FunctionResponseTypes --output json
+[]
+$ aws lambda update-event-source-mapping --uuid ac90fcc3-510d-4265-815c-4a7e67a25d68 --function-response-types ReportBatchItemFailures --query FunctionResponseTypes --output json
+[
+    "ReportBatchItemFailures"
+]
+$ aws lambda get-event-source-mapping --uuid ac90fcc3-510d-4265-815c-4a7e67a25d68 --query FunctionResponseTypes --output json
+[
+    "ReportBatchItemFailures"
+]
+(that the change takes effect is what scenarios.sh shows: the same bad message in both settings)
+
+== 3 and 4. Overlapping runs: 20 messages through a mapping, then one payment sent 20 times at once
+batch size 1, each run sleeps 1 s: 20 runs, sizes [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], at most 18 at the same time, 3.0 s from first start to last end
+batch size 10, each run sleeps 1 s: 2 runs, sizes [10, 10], at most 2 at the same time, 1.0 s from first start to last end
+
+One payment sent 20 times in parallel through the API, MODE=naive, no barrier:
+  attempt 1: 20 runs in 3 invocations, credited 1 time(s)
+  attempt 2: 20 runs in 2 invocations, credited 1 time(s)
+  attempt 3: 20 runs in 2 invocations, credited 1 time(s)
+
+== 5. Moving messages from a DLQ back with start-message-move-task
+$ take https://127.0.0.1:9520/000000000000/wh-bc-src
+[
+    "redrive-me"
+]
+$ take https://127.0.0.1:9520/000000000000/wh-bc-src
+null
+$ aws sqs start-message-move-task --source-arn arn:aws:sqs:us-east-1:000000000000:wh-bc-dlq
+{
+    "TaskHandle": "eyJ0YXNrSWQiOiIzMzA4OTZhNS1kYjI5LTRjODctOTI5Ny1kNWE5OWFkMmNjNjQiLCJzb3VyY2VBcm4iOiJhcm46YXdzOnNxczp1cy1lYXN0LTE6MDAwMDAwMDAwMDAwOndoLWJjLWRscSJ9"
+}
+$ aws sqs list-message-move-tasks --source-arn arn:aws:sqs:us-east-1:000000000000:wh-bc-dlq --query Results[].{status:Status,moved:ApproximateNumberOfMessagesMoved} --output json
+[
+    {
+        "status": "COMPLETED",
+        "moved": 1
+    }
+]
+$ take https://127.0.0.1:9520/000000000000/wh-bc-src
+[
+    "redrive-me"
+]

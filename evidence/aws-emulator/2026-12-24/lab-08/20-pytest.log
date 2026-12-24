@@ -1,0 +1,62 @@
+$ .venv/bin/pytest 08-payment-webhook/tests -v -rP
+============================= test session starts ==============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/vovanduc/Code/aws-emulator-labs/.venv/bin/python3.15
+cachedir: .pytest_cache
+rootdir: /Users/vovanduc/Code/aws-emulator-labs/08-payment-webhook
+collecting ... collected 20 items
+
+tests/test_webhook.py::test_missing_signature_401 PASSED                 [  5%]
+tests/test_webhook.py::test_wrong_signature_401 PASSED                   [ 10%]
+tests/test_webhook.py::test_tampered_body_401 PASSED                     [ 15%]
+tests/test_webhook.py::test_bad_body_400[body0] PASSED                   [ 20%]
+tests/test_webhook.py::test_bad_body_400[body1] PASSED                   [ 25%]
+tests/test_webhook.py::test_bad_body_400[body2] PASSED                   [ 30%]
+tests/test_webhook.py::test_unicode_body_signed_on_raw_bytes_202 PASSED  [ 35%]
+tests/test_webhook.py::test_receiver_accepts_plain_and_base64_events PASSED [ 40%]
+tests/test_webhook.py::test_paid_and_points_credited PASSED              [ 45%]
+tests/test_webhook.py::test_two_payments_same_order_credit_twice PASSED  [ 50%]
+tests/test_webhook.py::test_gateway_retry[naive] PASSED                  [ 55%]
+tests/test_webhook.py::test_gateway_retry[fixed] PASSED                  [ 60%]
+tests/test_webhook.py::test_late_retry_fixed PASSED                      [ 65%]
+tests/test_webhook.py::test_batch_naive PASSED                           [ 70%]
+tests/test_webhook.py::test_batch_fixed PASSED                           [ 75%]
+tests/test_webhook.py::test_handler_with_the_bad_record_fourth[naive] PASSED [ 80%]
+tests/test_webhook.py::test_handler_with_the_bad_record_fourth[fixed] PASSED [ 85%]
+tests/test_webhook.py::test_race_naive PASSED                            [ 90%]
+tests/test_webhook.py::test_race_fixed PASSED                            [ 95%]
+tests/test_webhook.py::test_crash_between_writes_fixed PASSED            [100%]
+
+==================================== PASSES ====================================
+__________________________ test_gateway_retry[naive] ___________________________
+----------------------------- Captured stdout call -----------------------------
+naive {'payment_id': 'p-3-fbb5f03a', 'sends': 3, 'runs': 3, 'points': 12}
+__________________________ test_gateway_retry[fixed] ___________________________
+----------------------------- Captured stdout call -----------------------------
+fixed {'payment_id': 'p-3-5caa8dcd', 'sends': 3, 'runs': 3, 'points': 12}
+_______________________________ test_batch_naive _______________________________
+----------------------------- Captured stdout call -----------------------------
+paymentId        runs  receiveCount  credited  in DLQ
+b-0-7e4f99b8        3             3       yes     yes
+b-1-7e4f99b8        3             3       yes     yes
+b-2-7e4f99b8        3             3       yes     yes
+b-3-7e4f99b8        3             3        no     yes  <- order o-404
+b-4-7e4f99b8        0             0        no     yes
+b-5-7e4f99b8        0             0        no     yes
+b-6-7e4f99b8        0             0        no     yes
+b-7-7e4f99b8        0             0        no     yes
+b-8-7e4f99b8        0             0        no     yes
+b-9-7e4f99b8        0             0        no     yes
+_______________________________ test_batch_fixed _______________________________
+----------------------------- Captured stdout call -----------------------------
+paymentId        runs  receiveCount  credited  in DLQ
+b-0-6cea2185        1             1       yes      no
+b-1-6cea2185        1             1       yes      no
+b-2-6cea2185        1             1       yes      no
+b-3-6cea2185        3             3        no     yes  <- order o-404
+b-4-6cea2185        1             1       yes      no
+b-5-6cea2185        1             1       yes      no
+b-6-6cea2185        1             1       yes      no
+b-7-6cea2185        1             1       yes      no
+b-8-6cea2185        1             1       yes      no
+b-9-6cea2185        1             1       yes      no
+======================== 20 passed in 242.32s (0:04:02) ========================

@@ -1,0 +1,17 @@
+boto3 1.45.8
+tables: {'ws-conns': 'ACTIVE', 'loop-count': 'ACTIVE'}
+
+=== 2. Lambda -> SQS -> same Lambda loop ===
+recursion config: Terminate
+  t=   5s invocations=832
+  t=  10s invocations=2342
+  t=  15s invocations=3788
+  t=  20s invocations=5133
+  t=  25s invocations=6446
+  t=  30s invocations=7724
+  t=  35s invocations=9024
+  t=  40s invocations=10260
+  t=  45s invocations=11605
+  t=  50s invocations=12920
+  t=  55s invocations=14207
+  t=  60s invocations=15444

@@ -1,0 +1,27 @@
+boto3 1.45.8
+tables: {'ws-conns': 'ACTIVE', 'loop-count': 'ACTIVE'}
+
+=== 1. WebSocket ===
+ApiEndpoint wss://127.0.0.1:9412
+connect url wss://127.0.0.1:9412/prod
+conns in DynamoDB after connect: ['EzCyjTUad5sClZ0=']
+client got (lambda push): {"from": "lambda", "echo": "{\"action\": \"hello\", \"msg\": \"hi\"}"}
+host post ok; client got: {"from":"host"}
+get_connection: {'ConnectedAt': '2026-12-24 04:44:20.064422+00:00', 'Identity': "{'SourceIp': '127.0.0.1', 'UserAgent': 'Python/3.15 websockets/17.4'}", 'LastActiveAt': '2026-12-24 04:44:21.116751+00:00'}
+conns in DynamoDB after close: []
+post after close : GoneException 410 An error occurred (GoneException) when calling the PostToConnection operation: 
+post to made-up id : ClientError 400 An error occurred (BadRequestException) when calling the PostToConnection operation: Invalid connectionId: AAAAAAAAAAAAAAA=
+  log: INIT_START Runtime Version: python:3.12.v12	Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:42f2b28d8258c41a63374ac4365007738900f66a9b62a7eb1a2041a2e091d41b
+  log: START RequestId: b3f0c9cd-5e6f-4153-adce-c471f68f9092 Version: $LATEST
+  log: route $connect cid EzCyjTUad5sClZ0= domain 127.0.0.1:9412 stage prod
+  log: END RequestId: b3f0c9cd-5e6f-4153-adce-c471f68f9092
+  log: REPORT RequestId: b3f0c9cd-5e6f-4153-adce-c471f68f9092	Duration: 102.52 ms	Billed Duration: 103 ms	Memory Size: 128 MB	Max Memory Used: 7 MB	Init Duration: 84.88 ms
+  log: START RequestId: 43942307-b298-4334-9d9a-517014103c4f Version: $LATEST
+  log: route $default cid EzCyjTUad5sClZ0= domain 127.0.0.1:9412 stage prod
+  log: lambda post ok https://127.0.0.1:9412/prod
+  log: END RequestId: 43942307-b298-4334-9d9a-517014103c4f
+  log: REPORT RequestId: 43942307-b298-4334-9d9a-517014103c4f	Duration: 10.79 ms	Billed Duration: 11 ms	Memory Size: 128 MB	Max Memory Used: 1 MB
+  log: START RequestId: 231f62fa-41cf-4b7e-acdb-d549d27abe89 Version: $LATEST
+  log: route $disconnect cid EzCyjTUad5sClZ0= domain 127.0.0.1:9412 stage prod
+  log: END RequestId: 231f62fa-41cf-4b7e-acdb-d549d27abe89
+  log: REPORT RequestId: 231f62fa-41cf-4b7e-acdb-d549d27abe89	Duration: 5.55 ms	Billed Duration: 6 ms	Memory Size: 128 MB	Max Memory Used: 1 MB

@@ -1,0 +1,28 @@
+Thu Dec 24 05:11:01 UTC 2026
+ok
+Version: 1.0.1344
+Release date: 2026.12.20
+Commit: 9561e0825f9f5417d1781b919ac3f0d4862f9285
+aws-cli/2.42.6 Python/3.15.2 Darwin/27.2.0 source/arm64
+$ ./deploy.sh
+== 1. IAM roles
+== 2. DynamoDB: wh-orders, wh-points, wh-runs
+CREATING
+CREATING
+CREATING
+== 3. SQS: wh-payments (visibility 19 s) -> wh-payments-dlq after 3 receives
+https://127.0.0.1:9520/000000000000/wh-payments
+== 4. Lambda functions (python3.12)
+arn:aws:lambda:us-east-1:000000000000:function:wh-receiver
+arn:aws:lambda:us-east-1:000000000000:function:wh-worker
+== 5. Event source mapping wh-payments -> wh-worker (batch 10, window 1 s, partial batch response)
+ready: mapping Enabled
+== 6. HTTP API wh-api
+POST /payments/webhook
+$default
+
+Done. Webhook: https://127.0.0.1:9522/payments/webhook
+
+real	0m17.398s
+user	0m7.267s
+sys	0m3.080s

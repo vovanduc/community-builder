@@ -1,0 +1,28 @@
+$ ./destroy.sh
+deleted: aws apigatewayv2 delete-api --api-id mp67t4dbd4
+deleted: aws lambda delete-event-source-mapping --uuid ac90fcc3-510d-4265-815c-4a7e67a25d68
+deleted: aws lambda delete-function --function-name wh-receiver
+deleted: aws logs delete-log-group --log-group-name /aws/lambda/wh-receiver
+deleted: aws lambda delete-function --function-name wh-worker
+deleted: aws logs delete-log-group --log-group-name /aws/lambda/wh-worker
+deleted: aws sqs delete-queue --queue-url https://127.0.0.1:9520/000000000000/wh-payments
+deleted: aws sqs delete-queue --queue-url https://127.0.0.1:9520/000000000000/wh-payments-dlq
+deleted: aws dynamodb delete-table --table-name wh-orders
+deleted: aws dynamodb delete-table --table-name wh-points
+deleted: aws dynamodb delete-table --table-name wh-runs
+deleted: aws iam delete-role-policy --role-name wh-receiver-role --policy-name inline
+deleted: aws iam delete-role --role-name wh-receiver-role
+deleted: aws iam delete-role-policy --role-name wh-worker-role --policy-name inline
+deleted: aws iam delete-role --role-name wh-worker-role
+skipped: aws lambda delete-function --function-name wh-receiver
+skipped: aws logs delete-log-group --log-group-name /aws/lambda/wh-receiver
+skipped: aws lambda delete-function --function-name wh-worker
+skipped: aws logs delete-log-group --log-group-name /aws/lambda/wh-worker
+skipped: aws dynamodb delete-table --table-name wh-orders
+skipped: aws dynamodb delete-table --table-name wh-points
+skipped: aws dynamodb delete-table --table-name wh-runs
+skipped: aws iam delete-role-policy --role-name wh-receiver-role --policy-name inline
+skipped: aws iam delete-role --role-name wh-receiver-role
+skipped: aws iam delete-role-policy --role-name wh-worker-role --policy-name inline
+skipped: aws iam delete-role --role-name wh-worker-role
+None

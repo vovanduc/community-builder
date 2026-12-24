@@ -1,0 +1,44 @@
+$ ./scenarios.sh
+
+################ MODE=naive
+gateway sends one payment 3 times: 3 runs, +12 points
+batch of 10 with one webhook for a missing order:
+paymentId        runs  receiveCount  credited  in DLQ
+b-0-n1203a5         3             3       yes     yes
+b-1-n1203a5         3             3       yes     yes
+b-2-n1203a5         3             3       yes     yes
+b-3-n1203a5         3             3        no     yes  <- order o-404
+b-4-n1203a5         0             0        no     yes
+b-5-n1203a5         0             0        no     yes
+b-6-n1203a5         0             0        no     yes
+b-7-n1203a5         0             0        no     yes
+b-8-n1203a5         0             0        no     yes
+b-9-n1203a5         0             0        no     yes
++3 points of 9, 10 messages in the DLQ
+two runs of one payment at once: +20 points (10 expected)
+
+################ MODE=fixed
+gateway sends one payment 3 times: 3 runs, +12 points
+batch of 10 with one webhook for a missing order:
+paymentId        runs  receiveCount  credited  in DLQ
+b-0-f1203a5         1             1       yes      no
+b-1-f1203a5         1             1       yes      no
+b-2-f1203a5         1             1       yes      no
+b-3-f1203a5         3             3        no     yes  <- order o-404
+b-4-f1203a5         1             1       yes      no
+b-5-f1203a5         1             1       yes      no
+b-6-f1203a5         1             1       yes      no
+b-7-f1203a5         1             1       yes      no
+b-8-f1203a5         1             1       yes      no
+b-9-f1203a5         1             1       yes      no
++9 points of 9, 1 messages in the DLQ
+two runs of one payment at once: +10 points (10 expected)
+
+                                             expected  naive  fixed
+points after 3 sends of one payment                12     12     12
+batch: points credited (9 good payments)            9      3      9
+batch: messages in the DLQ (1 bad message)          1     10      1
+batch: message runs in total                       12     12     12
+race: points for one payment                       10     20     10
+
+scenarios took 174 s

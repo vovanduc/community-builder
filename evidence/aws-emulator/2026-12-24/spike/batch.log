@@ -1,0 +1,11 @@
+boto3 1.45.8
+tables: {'ws-conns': 'ACTIVE', 'loop-count': 'ACTIVE'}
+
+=== 3. SQS batch: one bad message in a batch of 10 ===
+whole mapping FunctionResponseTypes: []
+partial mapping FunctionResponseTypes: ['ReportBatchItemFailures']
+whole: runs per message {'m0': 3, 'm1': 3, 'm2': 3, 'm3': 3}; total 12; DLQ 10
+partial: runs per message {'m0': 1, 'm1': 1, 'm2': 1, 'm3': 3, 'm4': 1, 'm5': 1, 'm6': 1, 'm7': 1, 'm8': 1, 'm9': 1}; total 12; DLQ 1
+
+=== 4. Concurrency: 20 parallel invokes, each sleeps 1 s ===
+20 invokes x 1 s: wall 3.1 s, peak overlap 18
