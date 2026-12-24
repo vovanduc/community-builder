@@ -45,11 +45,10 @@ Mọi selector và đoạn JS bên dưới là **DOM thuần**: chạy được 
 | **omp** (đã dùng 2026-10-24) | đoạn code dưới đây |
 
 ```js
-// omp eval (JS)
-const tab = await browser.open({ name: "xpost", url: "https://x.com/login", persist: true, timeout: 90, headed: true,
-  app: { path: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", relay: false, tern: false } });
+// omp eval (JS), đã dùng 2026-12-24 khi máy không còn Google Chrome
+const tab = await browser.open({ name: "xpost", url: "https://x.com/compose/articles", app: "chromium", headed: true, persist: true, timeout: 90 });
 ```
-- Riêng omp: không truyền `app.path` thì nó mở tab **headless**, không có cửa sổ cho user đăng nhập. Relay vào Chrome của user thì timeout. Đây là lỗi đã gặp.
+- Riêng omp: phải có `headed: true`, nếu không tab chạy ngầm và user không có cửa sổ để đăng nhập. Relay vào Chrome của user thì timeout. Cả hai lỗi đều đã gặp. Bản cũ dùng `app: { path: "/Applications/Google Chrome.app/…" }`; máy này đã gỡ Chrome nên `app: "chromium"` thay thế.
 - Trình duyệt của agent thường dùng profile riêng. User đăng nhập một lần; lần sau có thể vẫn còn phiên. Kiểm bằng `goto("https://x.com/compose/articles")`: nếu URL nhảy về `/i/jf/onboarding` nghĩa là chưa đăng nhập.
 - Agent không bao giờ gõ mật khẩu; user tự đăng nhập.
 
@@ -69,6 +68,7 @@ Ký hiệu selector: `text/Write`, `role/button[name="Apply"]` là cú pháp Pup
 6b. **Nội dung có U+2060 thì trình soạn thảo không nạp lại được.** Sau khi tải lại trang, editor hiện "0 words" và nút Publish bị khoá, dù máy chủ đã lưu đủ (trang `/edit/<id>/preview` vẫn hiện đúng thân bài và không còn link sai). Vì vậy phải bấm Publish **ngay trong phiên vừa soạn, không tải lại trang**. Bản nháp lỡ bị tải lại thì xoá (More → Delete Article → "Yes, delete") rồi dựng lại.
 6c. **Chuỗi `/etc/passwd` làm X ngừng lưu bản nháp mà không báo lỗi** (đã kiểm 2026-12-21). Dòng "Last saved just now" vẫn hiện, nhưng máy chủ giữ bản lưu cuối cùng trước khi chuỗi đó xuất hiện. Article đăng ra vì thế bị cụt ở giữa: phần 2 của series AWS Emulator mất 2 khối code cuối, đoạn kết và link. Đây gần như chắc là tường lửa web chặn mẫu tấn công đường dẫn. Bản nháp thử cho thấy `../.venv/bin/pytest` vẫn lưu được. Trước khi dán, grep `article.md` tìm `/etc/passwd`, `/etc/shadow`, `<script`, `union select`, rồi viết lại câu đó (ví dụ "an `open()` of the host's password file").
 6d. **Kiểm bài đã đăng bằng nội dung máy chủ, đừng tin trình soạn thảo.** Gọi `https://api.fxtwitter.com/leebin89/status/<id>`, rồi so `tweet.article.content`: số khối `MARKDOWN` phải bằng số khối code, và chữ cuối của khối cuối phải khớp câu cuối của `article.md`. Trình soạn thảo cho thấy đủ 11 khối code, nhưng bản đăng chỉ có 9.
+6e. **Giới hạn độ dài** (đã gặp 2026-12-24, series AWS Emulator phần 5–7). Tiêu đề Article tối đa 100 ký tự. Khi tài khoản không có Premium đang hoạt động, mỗi post tối đa 280 ký tự. Lúc đó nút Post bị khóa và X không báo lỗi; chỉ bộ đếm cạnh nút hiện số âm (ví dụ `-61`). Cách X đếm: mỗi URL tính 23 ký tự, kể cả chữ giống tên miền mà X tự biến thành link như `DEV.to`. Chữ tiếng Việt có dấu tính 2 ký tự. Hàm `xLen` trong `tools/x-media/omp-x-helpers.js` đếm theo cách này, và `xPostsAfterArticle` dừng trước khi đăng nếu post nào dài quá. Thông báo của X sau khi đăng thường không có link tới post, nên `xFindMine` tìm post trên trang cá nhân. Không bao giờ đăng lại khi chưa kiểm trang cá nhân.
 7. **Kiểm trước khi Preview:** không còn `**` trong `innerText`, không có `<a>` nào bắt đầu bằng `@`, danh sách `a[href]` khớp link mong muốn; đếm `video`/`img`.
 8. Bấm `role/link[name="Preview"]` → **dừng, user xem trong cửa sổ Chrome**.
 9. User nói "đăng" → mở lại URL edit → bấm `Publish` → hộp "Publish Article" (Audience Everyone, caption để trống) → bấm nút `Publish` trong hộp. Sau đó xuất hiện popup **Boost** (quảng cáo trả phí) → bấm `text/Maybe Later`.

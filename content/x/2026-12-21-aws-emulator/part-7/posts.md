@@ -1,6 +1,6 @@
 ---
 channel: X (@leebin89)
-status: draft, nothing published. Dates are proposals. DEV.to and Viblo links do not exist yet and are filled in after publishing
+status: posted 2026-12-24 (Article, Post A, reply 1, VI quote, Viblo reply; Post A, reply 1 and the VI post shortened to fit 280 characters); Post B and Thread C pending — see evidence/blog/2026-12-24-aws-emulator-parts-5-7-x.md
 assets: article.md, article.html, cover.png, video-16x9.mp4, video-9x16.mp4, part-7-architecture.png, part-7-event-states.png, part-7-review-sequence.png
 ---
 
@@ -24,14 +24,14 @@ Before publishing: pick a thumbnail frame for each video in Media Studio.
 
 ## 1 · Article
 
-Title: `One event from 61 Kinesis records, still one after two replays: locked evidence and human review on AWS Emulator`. Cover: `cover.png`. Body: `article.md` (paste `article.html`, insert images, the video and code blocks at the markers). The DEV.to title is "One event from 61 Kinesis records, still one after two replays: a pipeline with locked evidence and human review on AWS Emulator". Use it here too if you want the series titles to match.
+Title: `61 Kinesis records, two replays, still one event: locked evidence and human review on AWS Emulator` (98 characters; X caps Article titles at 100). Cover: `cover.png`. Body: `article.md` (paste `article.html`, insert images, the video and code blocks at the markers). The DEV.to title is "One event from 61 Kinesis records, still one after two replays: a pipeline with locked evidence and human review on AWS Emulator".
 
 ## 2 · Post A: 16:9 video (pin the Article)
 
 ```
-I sent 61 Kinesis records, then the same 61 again, then replayed the whole stream from TRIM_HORIZON on the AWS Emulator.
+61 Kinesis records, then the same 61 again, then the whole stream replayed from TRIM_HORIZON on AWS Emulator.
 
-One event row at the end. A person had confirmed it (240,000 VND estimated cost), and neither replay reset that. The clip behind it could not be deleted while its retention ran. 42 s walkthrough 👇
+Still one event. A person had confirmed it (240,000 VND estimated cost) and no replay reset that. Its clip could not be deleted under retention. 42 s 👇
 ```
 
 Attach: `video-16x9.mp4`
@@ -39,7 +39,7 @@ Attach: `video-16x9.mp4`
 **Reply 1 (right after):**
 
 ```
-Full write-up, part 7: derived event IDs, a DynamoDB transaction, a Step Functions workflow that waits for a task token, S3 Object Lock, and what the emulator did when I forced the replays.
+Full write-up, part 7: derived event IDs, a DynamoDB transaction, a Step Functions task token, S3 Object Lock, and forced replays.
 
 Article: [Article link]
 DEV.to: https://dev.to/vovanduc/one-event-from-61-kinesis-records-still-one-after-two-replays-a-pipeline-with-locked-evidence-and-4c2a
@@ -49,11 +49,9 @@ Lab repo: https://github.com/vovanduc/aws-emulator-labs
 ## 3 · Vietnamese post quoting Post A
 
 ```
-Mình gửi 61 bản ghi Kinesis, rồi gửi lại đúng 61 bản đó, rồi phát lại cả stream từ TRIM_HORIZON trên AWS Emulator.
+61 bản ghi Kinesis, gửi lại lần hai, rồi phát lại cả stream trên AWS Emulator: vẫn chỉ một sự kiện, và trạng thái đã duyệt không bị đặt lại.
 
-Cuối cùng vẫn chỉ có một dòng event. Một người đã xác nhận nó (chi phí ước tính 240.000 VND) và cả hai lần phát lại đều không đặt lại trạng thái đó. Clip làm bằng chứng không xóa được trong lúc còn thời hạn lưu.
-
-Bài tiếng Việt đầy đủ trên Viblo, link ở reply 👇
+Bài trên Viblo, link ở reply 👇
 ```
 
 **Reply:** `https://viblo.asia/p/61-ban-ghi-kinesis-ra-1-su-kien-phat-lai-hai-lan-van-chi-1-pipeline-co-clip-bi-khoa-va-nguoi-duyet-tren-aws-emulator-1j4lQl6MJwl`

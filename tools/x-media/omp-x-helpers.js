@@ -177,15 +177,38 @@ export async function setup(browser) {
     const s2 = sec("2 ·"), s3 = sec("3 ·");
     return { postA: blocks(s2)[0], reply1: blocks(s2)[1], vi: blocks(s3)[0], viblo: s3.match(/\*\*Reply:\*\* `([^`]+)`/)[1] };
   };
-  G.xPostsAfterArticle = async (part, article) => {
+  // X weighted length: a URL or bare domain (DEV.to) counts 23, Vietnamese letters with diacritics count 2.
+  // Without an active Premium the limit is 280 and the Post button stays disabled with no error (2026-12-24).
+  G.xLen = (t) => {
+    t = t.replace(/https?:\/\/\S+/g, "x".repeat(23)).replace(/(?<![\/\w.:@\u2060-])[A-Za-z0-9-]+\.(to|com|io|dev|sh|py|ai|co)\b/g, "x".repeat(23));
+    let n = 0; for (const ch of t) { const c = ch.codePointAt(0); n += (c <= 4351 || (c >= 8192 && c <= 8205) || (c >= 8208 && c <= 8223) || (c >= 8242 && c <= 8247)) ? 1 : 2; }
+    return n;
+  };
+  // The toast often has no status link, so find the new post on the profile by its opening words.
+  G.xFindMine = async (text, page = "with_replies") => {
+    const want = text.replace(/\u2060/g, "").replace(/\s+/g, " ").slice(0, 50);
+    for (let k = 0; k < 4; k++) {
+      await tab.goto(`https://x.com/leebin89/${page}`); await sleep(7000);
+      const hit = await tab.evaluate((want) => { for (const a of document.querySelectorAll("article")) { if (a.innerText.replace(/\u2060/g, "").replace(/\s+/g, " ").includes(want)) return [...a.querySelectorAll("a[href]")].map(x => x.href).find(h => /\/leebin89\/status\/\d+$/.test(h)) || null; } return null; }, want);
+      if (hit) return hit;
+    }
+    return null;
+  };
+  G.xPostsAfterArticle = async (part, article, maxLen = 280) => {
     const sp = await G.xPostsSpec(part); const out = { article, articleStatus: article.replace("/article/", "/status/") };
+    const postA = G.xSafe(sp.postA), reply1 = G.xSafe(sp.reply1.replace("[Article link]", article)), vi = G.xSafe(sp.vi);
+    for (const [k, v] of Object.entries({ postA, reply1, vi })) if (G.xLen(v) > maxLen) throw new Error(`${part} ${k} is ${G.xLen(v)} > ${maxLen}; shorten it in posts.md`);
     await tab.goto("https://x.com/compose/post"); await sleep(4000);
-    await G.xCompose(G.xSafe(sp.postA), ROOT + part + "/video-16x9.mp4", "video/mp4");
-    out.postA = await G.xSend(); await sleep(3000);
-    out.reply1 = await G.xReply(out.postA, sp.reply1.replace("[Article link]", article));
+    await G.xCompose(postA, ROOT + part + "/video-16x9.mp4", "video/mp4");
+    out.postA = await G.xSend() || await G.xFindMine(postA, "");
+    if (!out.postA) throw new Error("Post A not found; check the profile before retrying");
+    await sleep(3000);
+    out.reply1 = await G.xReply(out.postA, reply1) || await G.xFindMine(reply1);
     out.pinned = await G.xPin(out.articleStatus);
-    out.vi = await G.xQuote(out.postA, G.xSafe(sp.vi)); await sleep(2000);
-    out.viblo = await G.xReply(out.vi, sp.viblo);
+    out.vi = await G.xQuote(out.postA, vi) || await G.xFindMine(vi, "");
+    if (!out.vi) throw new Error("Vietnamese post not found; check the profile before retrying");
+    await sleep(2000);
+    out.viblo = await G.xReply(out.vi, sp.viblo) || await G.xFindMine(sp.viblo.slice(8, 60));
     return out;
   };
   return Object.keys(G).filter(k => /^x[A-Z]/.test(k));

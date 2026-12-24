@@ -1,6 +1,6 @@
 ---
 channel: X (@leebin89)
-status: draft, nothing published. Dates are proposals. DEV.to and Viblo links do not exist yet and are filled in after publishing
+status: posted 2026-12-24 (Article, Post A, reply 1, VI quote, Viblo reply; Post A and the VI post shortened to fit 280 characters); Post B and Thread C pending — see evidence/blog/2026-12-24-aws-emulator-parts-5-7-x.md
 assets: article.md, article.html, cover.png, video-16x9.mp4, video-9x16.mp4, part-6-architecture.png, part-6-abort-sequence.png
 ---
 
@@ -29,9 +29,9 @@ Title: `A job abort cancels only the robot that hadn't started: an OTA rollout w
 ## 2 · Post A: 16:9 video (pin the Article)
 
 ```
-I rolled an over-the-air update out to 5 simulated robots with IoT Jobs on the AWS Emulator, and made it go wrong on purpose: two succeed, two fail, and one never starts.
+I sent an OTA update to 5 simulated robots with IoT Jobs on AWS Emulator and broke it on purpose: two succeed, two fail, one never starts.
 
-The abort canceled exactly one execution, the robot that was still QUEUED. The two that had succeeded kept the new version. 52 s walkthrough 👇
+The abort canceled only the robot still QUEUED. The two that succeeded kept the new version. 52 s walkthrough 👇
 ```
 
 Attach: `video-16x9.mp4`
@@ -49,11 +49,9 @@ Lab repo: https://github.com/vovanduc/aws-emulator-labs
 ## 3 · Vietnamese post quoting Post A
 
 ```
-Mình đẩy một bản cập nhật OTA xuống 5 con robot giả lập bằng IoT Jobs trên AWS Emulator, và cố ý làm nó hỏng giữa chừng: hai con thành công, hai con thất bại, một con chưa kịp chạy.
+OTA cho 5 robot giả lập bằng IoT Jobs trên AWS Emulator: hai con thành công, hai con hỏng, một con chưa chạy.
 
-Abort chỉ hủy đúng một execution, của con robot còn QUEUED. Hai con đã thành công vẫn giữ bản mới, nên abort không phải rollback.
-
-Bài tiếng Việt đầy đủ trên Viblo, link ở reply 👇
+Abort chỉ hủy con còn QUEUED. Hai con đã xong vẫn giữ bản mới. Bài trên Viblo, link ở reply 👇
 ```
 
 **Reply:** `https://viblo.asia/p/abort-mot-job-chi-huy-con-robot-chua-kip-chay-ota-cho-5-robot-bang-iot-jobs-tren-aws-emulator-va-bon-cho-no-khac-tai-lieu-AWVpXpMaV05`

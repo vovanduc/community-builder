@@ -1,6 +1,6 @@
 ---
 channel: X (@leebin89)
-status: draft, nothing published. Dates are proposals. DEV.to and Viblo links do not exist yet and are filled in after publishing
+status: posted 2026-12-24 (Article, Post A, reply 1, VI quote, Viblo reply; Post A and the VI post shortened to fit 280 characters); Post B and Thread C pending — see evidence/blog/2026-12-24-aws-emulator-parts-5-7-x.md
 assets: article.md, article.html, cover.png, video-16x9.mp4, video-9x16.mp4, part-5-flight-map.png, part-5-architecture.png, part-5-flight-sequence.png
 ---
 
@@ -29,9 +29,9 @@ Title: `123 drone positions in, 9 stored: IoT Core and Location geofences on AWS
 ## 2 · Post A: 16:9 video (pin the Article)
 
 ```
-I pointed an IoT Core rule at an Amazon Location tracker with the location action. The AWS Emulator accepted the rule, 123 drone positions went in, and the tracker stored none of them.
+I pointed an IoT Core rule at an Amazon Location tracker with the location action. AWS Emulator accepted it, 123 drone positions went in, and the tracker stored none.
 
-A queue and a small relay script fixed it. Then the geofence fired one ENTER and one EXIT, and the tracker kept 9 of the 123 positions. 40 s walkthrough 👇
+A queue and a relay script fixed it: one ENTER, one EXIT, and 9 of 123 positions kept. 40 s walkthrough 👇
 ```
 
 Attach: `video-16x9.mp4`
@@ -49,11 +49,9 @@ Lab repo: https://github.com/vovanduc/aws-emulator-labs
 ## 3 · Vietnamese post quoting Post A
 
 ```
-Mình nối một rule IoT Core với tracker của Amazon Location bằng action location. AWS Emulator nhận rule, 123 vị trí drone đi vào, và tracker không lưu cái nào.
+Rule IoT Core nối thẳng vào tracker của Amazon Location: AWS Emulator nhận rule, 123 vị trí drone đi vào, tracker không lưu cái nào.
 
-Mình đưa vị trí qua một queue và một script relay. Sau đó geofence bắn một ENTER và một EXIT, còn tracker giữ 9 trong 123 vị trí.
-
-Bài tiếng Việt đầy đủ trên Viblo, link ở reply 👇
+Đi vòng qua queue và script relay thì chạy. Bài tiếng Việt trên Viblo, link ở reply 👇
 ```
 
 **Reply:** `https://viblo.asia/p/gui-vao-123-vi-tri-drone-chi-9-duoc-luu-iot-core-va-geofence-cua-location-tren-aws-emulator-va-action-iot-chang-lam-gi-ca-1QLxnZwx4Aw`

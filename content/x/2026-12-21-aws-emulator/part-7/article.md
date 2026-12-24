@@ -5,7 +5,7 @@ cover: cover.png (1500x600)
 status: draft
 ---
 
-# One event from 61 Kinesis records, still one after two replays: locked evidence and human review on AWS Emulator
+# 61 Kinesis records, two replays, still one event: locked evidence and human review on AWS Emulator
 
 [VIDEO: video-16x9.mp4]
 
