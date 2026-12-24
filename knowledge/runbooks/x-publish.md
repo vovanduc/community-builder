@@ -96,6 +96,7 @@ Các hàm đăng tự động cho omp nằm ở `tools/x-media/omp-x-helpers.js`
 # 6. Sau khi đăng
 - Ghi mọi URL vào `evidence/blog/<date>-<slug>-x-article.md`; cập nhật `status` trong `posts.md`, `content/index.md`, `progress.md`.
 - Sau 48h: X Analytics (impressions, profile visits, link clicks).
+- Tương tác mọi bài trên X, Viblo, DEV.to: `DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/engagement-stats.py` (khoảng 90 giây). Script lấy views, like, repost, quote, bookmark, reply qua `api.fxtwitter.com` (không cần đăng nhập), Viblo qua `viblo.asia/api/p/<id>` và DEV.to qua API. Nó ghi snapshot theo ngày vào `engagement-stats.csv` và in bình luận **mới** của người khác (đã thấy thì lưu ở `engagement-comments.csv`). Danh sách bài lấy từ link trong `evidence/` + `content/`, nên link post phải được ghi vào evidence. Reply vào post không có trong repo và mention thì xem ở `x.com/notifications`. Viblo chỉ báo số bình luận tăng, vì chưa thấy mẫu bình luận nào để đọc nội dung. `devto-stats.py` vẫn là nguồn cho bảng README.
 - Lịch các bài tiếp theo trong `posts.md`: video dọc ngày 2, thread ngày 4.
 
 # Thời gian thực tế (bài #1)
