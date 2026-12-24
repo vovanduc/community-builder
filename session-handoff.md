@@ -1,11 +1,12 @@
 # Session Handoff
 
-**Last Updated:** 2026-12-22
+**Last Updated:** 2026-12-24
 
-## Việc dở cho sáng 2026-12-22
-Nội dung phần 5–7 series AWS Emulator đã làm sẵn, chưa đăng gì. Anh Đức duyệt rồi đăng từ máy công ty, nơi giữ key DEV.to. Trạng thái chi tiết, đường dẫn từng file và thứ tự đăng: đầu `progress.md`.
-- Repo lab `aws-emulator-labs` đã push lên `main` (commit `69b071d`) kèm lab 05–07, clip, PNG sơ đồ và CI mới. CI xanh: [run 50854350868](https://github.com/vovanduc/aws-emulator-labs/actions/runs/50854350868), cả 6 bước lab 02–07 `success`.
-- Rủi ro: clip terminal khác bài ở thời gian, timestamp và event ID (cùng số đếm và trạng thái). Video 9:16 của phần 6 và 7 có chữ terminal nhỏ (khoảng 17 px).
+## Chốt phiên 2026-12-24
+Series AWS Emulator phần 1–7 và bài Cloudflare Drop phần 1 đã đăng đủ trên DEV.to, Viblo và X, gồm cả Post B (video 9:16) và Thread C. X không còn post nào chờ lịch cho hai series này. Link và bằng chứng: đầu `progress.md`; danh sách ID trong `evidence/blog/2026-12-22-aws-emulator-parts-5-7-devto.md`, `…-2026-12-24-aws-emulator-parts-5-7-viblo.md`, `…-2026-12-24-aws-emulator-parts-5-7-x.md`, `…-2026-12-24-x-post-b-thread-c.md`.
+- **Gói X Premium đã hết hạn** (anh Đức xác nhận 2026-12-24). Mỗi post tối đa 280 ký tự; đo bằng `xLen` trong `tools/x-media/omp-x-helpers.js` trước khi đăng. Chưa biết tài khoản còn đăng được Article mới hay không: thử trên bài kế tiếp trước khi lên kế hoạch dựa vào Article.
+- Máy này không còn Google Chrome. Đăng Viblo và X bằng `browser.open({ app: "chromium", headed: true, persist: true })`; phiên đăng nhập X và Viblo nằm trong profile Chromium của omp ([x-publish](knowledge/runbooks/x-publish.md) mục 2).
+- Việc kế: sau 48 giờ ghi số liệu X Analytics và DEV.to; các việc khác trong mục «Recommended Next Step» của `progress.md` (bài Lambda gọi Bedrock chờ tài khoản AWS, việc trước khi đơn AWS CB mở, duyệt cách host lab).
 - Mỗi chỗ "emulator khác AWS" trong bài chỉ được đối chiếu với docs AWS, chưa thử trên AWS thật. Bài đã ghi rõ điều này.
 
 ## Current Objective
