@@ -56,7 +56,7 @@ Mình đưa vị trí qua một queue và một script relay. Sau đó geofence 
 Bài tiếng Việt đầy đủ trên Viblo, link ở reply 👇
 ```
 
-**Reply:** `[Viblo link, fill after publishing part 5 on Viblo]`
+**Reply:** `https://viblo.asia/p/gui-vao-123-vi-tri-drone-chi-9-duoc-luu-iot-core-va-geofence-cua-location-tren-aws-emulator-va-action-iot-chang-lam-gi-ca-1QLxnZwx4Aw`
 
 ## 4 · Post B: 9:16 video (Day 18)
 

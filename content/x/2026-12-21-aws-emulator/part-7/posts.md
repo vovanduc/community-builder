@@ -56,7 +56,7 @@ Cuối cùng vẫn chỉ có một dòng event. Một người đã xác nhận 
 Bài tiếng Việt đầy đủ trên Viblo, link ở reply 👇
 ```
 
-**Reply:** `[Viblo link, fill after publishing part 7 on Viblo]`
+**Reply:** `https://viblo.asia/p/61-ban-ghi-kinesis-ra-1-su-kien-phat-lai-hai-lan-van-chi-1-pipeline-co-clip-bi-khoa-va-nguoi-duyet-tren-aws-emulator-1j4lQl6MJwl`
 
 ## 4 · Post B: 9:16 video (Day 32)
 

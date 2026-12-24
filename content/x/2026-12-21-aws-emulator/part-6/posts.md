@@ -56,7 +56,7 @@ Abort chỉ hủy đúng một execution, của con robot còn QUEUED. Hai con �
 Bài tiếng Việt đầy đủ trên Viblo, link ở reply 👇
 ```
 
-**Reply:** `[Viblo link, fill after publishing part 6 on Viblo]`
+**Reply:** `https://viblo.asia/p/abort-mot-job-chi-huy-con-robot-chua-kip-chay-ota-cho-5-robot-bang-iot-jobs-tren-aws-emulator-va-bon-cho-no-khac-tai-lieu-AWVpXpMaV05`
 
 ## 4 · Post B: 9:16 video (Day 25)
 
