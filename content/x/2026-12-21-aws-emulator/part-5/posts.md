@@ -1,6 +1,6 @@
 ---
 channel: X (@leebin89)
-status: posted 2026-12-24 (Article, Post A, reply 1, VI quote, Viblo reply; Post A and the VI post shortened to fit 280 characters); Post B and Thread C pending — see evidence/blog/2026-12-24-aws-emulator-parts-5-7-x.md
+status: posted 2026-12-24 (Article, Post A, reply 1, VI quote, Viblo reply; Post A and the VI post shortened to fit 280 characters); Post B and Thread C posted 2026-12-24 (evidence/blog/2026-12-24-x-post-b-thread-c.md) — see evidence/blog/2026-12-24-aws-emulator-parts-5-7-x.md
 assets: article.md, article.html, cover.png, video-16x9.mp4, video-9x16.mp4, part-5-flight-map.png, part-5-architecture.png, part-5-flight-sequence.png
 ---
 

@@ -1,6 +1,6 @@
 ---
 channel: X (@leebin89)
-status: posted 2026-12-21 (Article, Post A, reply 1, VI quote, Viblo reply); Post B and Thread C pending — see evidence/blog/2026-12-21-aws-emulator-parts-2-4-x.md
+status: posted 2026-12-21 (Article, Post A, reply 1, VI quote, Viblo reply); Post B and Thread C posted 2026-12-24 (evidence/blog/2026-12-24-x-post-b-thread-c.md) — see evidence/blog/2026-12-21-aws-emulator-parts-2-4-x.md
 assets: article.md, article.html, cover.png, video-16x9.mp4, video-9x16.mp4, part-4-architecture.png, part-4-search-sequence.png
 ---
 

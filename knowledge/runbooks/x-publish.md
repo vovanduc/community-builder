@@ -91,7 +91,7 @@ Ký hiệu selector: `text/Write`, `role/button[name="Apply"]` là cú pháp Pup
 # 5b. Ảnh bìa và video cho series
 Bộ sinh ảnh bìa 1500×600 và video 16:9 / 9:16 có phụ đề nằm ở [tools/x-media/](../../tools/x-media/README.md): `node build.mjs cover <phần>` và `node build.mjs video <phần> L|P`. Nội dung từng phần nằm trong `content.mjs`. Bộ này đã dùng cho gói X phần 1–4 của series AWS Emulator (2026-12-21).
 
-Các hàm đăng tự động cho omp nằm ở `tools/x-media/omp-x-helpers.js`. Chúng dựng Article từ `article.md`, chờ X tự lưu, đăng, kiểm bài qua fxtwitter, rồi đăng chuỗi Post A, reply, ghim, quote tiếng Việt và reply Viblo theo `posts.md`. Hằng `ROOT` trong file trỏ tới thư mục của series; đổi hằng này khi làm series mới.
+Các hàm đăng tự động cho omp nằm ở `tools/x-media/omp-x-helpers.js`. Chúng dựng Article từ `article.md`, chờ X tự lưu, đăng, kiểm bài qua fxtwitter, rồi đăng chuỗi Post A, reply, ghim, quote tiếng Việt và reply Viblo theo `posts.md`. `xPostB(part, articleUrl, label)` đăng Post B (video 9:16, mục "4 ·") kèm reply link Article. `xThreadC(part)` đăng Thread C (mục "5 ·", các khối `**Cn**`, ảnh theo `(attach \`file\`)`) thành chuỗi reply. Cả hai đo độ dài trước khi đăng và giãn cách 20 giây giữa các post (đã đăng 63 post ngày 2026-12-24, không trùng). `part` là tên thư mục trong `ROOT`, hoặc một đường dẫn tuyệt đối cho gói nằm ngoài series. Hằng `ROOT` trỏ tới thư mục của series; đổi hằng này khi làm series mới.
 
 # 6. Sau khi đăng
 - Ghi mọi URL vào `evidence/blog/<date>-<slug>-x-article.md`; cập nhật `status` trong `posts.md`, `content/index.md`, `progress.md`.

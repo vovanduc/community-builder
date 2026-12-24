@@ -1,6 +1,6 @@
 ---
 channel: X (@leebin89)
-status: day 0 published 2026-10-24 (Article, Post A, Reply 1, VI quote + Viblo reply) — evidence/blog/2026-10-24-stage-drop-part-1-x-article.md; day 2 (Post B) and day 4 (Thread C) pending
+status: day 0 published 2026-10-24 (Article, Post A, Reply 1, VI quote + Viblo reply) — evidence/blog/2026-10-24-stage-drop-part-1-x-article.md; Post B and Thread C posted 2026-12-24 — evidence/blog/2026-12-24-x-post-b-thread-c.md
 assets: video-16x9.mp4, video-9x16.mp4, video-thumbnail.png, cover.png, stage-drop-part-1-*.png
 ---
 
@@ -118,9 +118,11 @@ Not included: malware scan, phishing detection, CAPTCHA. Pretending a weekend cl
 ```
 **C5**
 ```
-Part 2 goes deep on Workers + R2 + KV. Part 3 runs the same thing on AWS and compares cost, latency, and DX.
+The same core runs on Cloudflare (R2 + KV) and could run on AWS (S3 + DynamoDB TTL).
 
 Which one do you expect to be cheaper at 1M deploys/month?
+
+Code: github.com/vovanduc/stage-drop
 ```
 
 ---

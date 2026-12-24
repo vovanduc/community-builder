@@ -148,12 +148,19 @@ export async function setup(browser) {
     for (let i = 0; i < 30; i++) { await sleep(1000); const a = await tab.evaluate(() => [...document.querySelectorAll('[data-testid="toast"] a')].map(a => a.href)); if (a.length) return a.find(h => /status\/\d+$/.test(h)) || a[0]; }
     return null;
   };
-  G.xReply = async (statusUrl, text) => {
+  G.xReply = async (statusUrl, text, imagePath) => {
     await tab.goto(statusUrl); await sleep(5000);
     const ta = '[data-testid="tweetTextarea_0"]';
     await tab.waitForSelector(ta, { timeout: 20000 }); await tab.click(ta); await sleep(600);
     await tab.evaluate(([sel, t]) => { const el = document.querySelector(sel); el.focus(); const dt = new DataTransfer(); dt.setData("text/plain", t); el.dispatchEvent(new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true })); }, [ta, text]);
-    await sleep(2500); await tab.click('[data-testid="tweetButtonInline"]');
+    await sleep(2500);
+    if (imagePath) {
+      await G.xInject('input[data-testid="fileInput"]', imagePath, "image/png");
+      for (let i = 0; i < 60; i++) { await sleep(1000); if (await tab.evaluate(() => { const b = document.querySelector('[data-testid="tweetButtonInline"]'); return b && b.getAttribute("aria-disabled") !== "true" && !!document.querySelector('[data-testid="attachments"] img'); })) break; }
+    }
+    // An attached image pushes the button below the fold, where a pointer click times out.
+    await tab.evaluate(() => document.querySelector('[data-testid="tweetButtonInline"]').scrollIntoView({ block: "center" })); await sleep(800);
+    await tab.click('[data-testid="tweetButtonInline"]');
     for (let i = 0; i < 20; i++) { await sleep(1000); const a = await tab.evaluate(() => [...document.querySelectorAll('[data-testid="toast"] a')].map(a => a.href)); if (a.length) return a.find(h => /status\/\d+$/.test(h)) || a[0]; }
     return null;
   };
@@ -186,13 +193,50 @@ export async function setup(browser) {
   };
   // The toast often has no status link, so find the new post on the profile by its opening words.
   G.xFindMine = async (text, page = "with_replies") => {
-    const want = text.replace(/\u2060/g, "").replace(/\s+/g, " ").slice(0, 50);
+    // X renders links differently from the typed URL, so match only the words before the first link.
+    const want = text.split(/https?:\/\//)[0].replace(/\u2060/g, "").replace(/\s+/g, " ").trim().slice(0, 50);
     for (let k = 0; k < 4; k++) {
       await tab.goto(`https://x.com/leebin89/${page}`); await sleep(7000);
       const hit = await tab.evaluate((want) => { for (const a of document.querySelectorAll("article")) { if (a.innerText.replace(/\u2060/g, "").replace(/\s+/g, " ").includes(want)) return [...a.querySelectorAll("a[href]")].map(x => x.href).find(h => /\/leebin89\/status\/\d+$/.test(h)) || null; } return null; }, want);
       if (hit) return hit;
     }
     return null;
+  };
+  // Day 2 and day 4 of a posting plan: section "4 ·" is Post B (9:16 video), section "5 ·" is Thread C (**Cn** blocks, optional attach).
+  const dirOf = (part) => part.startsWith("/") ? part.replace(/\/?$/, "/") : ROOT + part + "/";
+  G.xLaterSpec = async (part) => {
+    const md = await Bun.file(dirOf(part) + "posts.md").text();
+    const sec = (h) => md.split(/\n## /).find(s => s.startsWith(h));
+    const postB = sec("4 ·").match(/```\n([\s\S]*?)\n```/)[1];
+    const thread = [...sec("5 ·").matchAll(/\*\*C(\d+)\*\*(?: \(attach `([^`]+)`\))?\s*\n```\n([\s\S]*?)\n```/g)].map(m => ({ n: +m[1], img: m[2] || null, text: G.xSafe(m[3]) }));
+    return { postB: G.xSafe(postB), thread };
+  };
+  G.xPostB = async (part, article, label, gapMs = 20000) => {
+    const dir = dirOf(part), sp = await G.xLaterSpec(part);
+    const reply = `Full write-up${label ? ", " + label : ""} (X Article): ${article}`;
+    for (const [k, v] of Object.entries({ postB: sp.postB, reply })) if (G.xLen(v) > 280) throw new Error(`${part} ${k} is ${G.xLen(v)} > 280`);
+    await tab.goto("https://x.com/compose/post"); await sleep(4000);
+    await G.xCompose(sp.postB, dir + "video-9x16.mp4", "video/mp4");
+    const postB = await G.xSend() || await G.xFindMine(sp.postB, "");
+    if (!postB) throw new Error("Post B not found; check the profile before retrying");
+    await sleep(gapMs);
+    return { postB, reply: await G.xReply(postB, reply) || await G.xFindMine(reply) };
+  };
+  G.xThreadC = async (part, gapMs = 20000) => {
+    const dir = dirOf(part), { thread } = await G.xLaterSpec(part);
+    for (const t of thread) if (G.xLen(t.text) > 280) throw new Error(`${part} C${t.n} is ${G.xLen(t.text)} > 280`);
+    const out = [];
+    await tab.goto("https://x.com/compose/post"); await sleep(4000);
+    await G.xCompose(thread[0].text, thread[0].img && dir + thread[0].img, "image/png");
+    out.push(await G.xSend() || await G.xFindMine(thread[0].text, ""));
+    if (!out[0]) throw new Error("C1 not found; check the profile before retrying");
+    for (const t of thread.slice(1)) {
+      await sleep(gapMs);
+      const id = await G.xReply(out.at(-1), t.text, t.img && dir + t.img) || await G.xFindMine(t.text);
+      if (!id) throw new Error(`C${t.n} not found after ${JSON.stringify(out)}; check the thread before retrying`);
+      out.push(id);
+    }
+    return out;
   };
   G.xPostsAfterArticle = async (part, article, maxLen = 280) => {
     const sp = await G.xPostsSpec(part); const out = { article, articleStatus: article.replace("/article/", "/status/") };
