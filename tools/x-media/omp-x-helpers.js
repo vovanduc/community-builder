@@ -180,7 +180,7 @@ export async function setup(browser) {
   // X weighted length: a URL or bare domain (DEV.to) counts 23, Vietnamese letters with diacritics count 2.
   // Without an active Premium the limit is 280 and the Post button stays disabled with no error (2026-12-24).
   G.xLen = (t) => {
-    t = t.replace(/https?:\/\/\S+/g, "x".repeat(23)).replace(/(?<![\/\w.:@\u2060-])[A-Za-z0-9-]+\.(to|com|io|dev|sh|py|ai|co)\b/g, "x".repeat(23));
+    t = t.replace(/https?:\/\/\S+/g, "x".repeat(23)).replace(/(?<![\/\w.:@\u2060-])[A-Za-z0-9-]+\.(to|com|io|dev|sh|py|ai|co)\b(\/\S*)?/g, "x".repeat(23));
     let n = 0; for (const ch of t) { const c = ch.codePointAt(0); n += (c <= 4351 || (c >= 8192 && c <= 8205) || (c >= 8208 && c <= 8223) || (c >= 8242 && c <= 8247)) ? 1 : 2; }
     return n;
   };

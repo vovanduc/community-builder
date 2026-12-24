@@ -59,11 +59,11 @@ Bài trên Viblo, link ở reply 👇
 ## 4 · Post B: 9:16 video (Day 32)
 
 ```
-The review step is one Step Functions state. It sends a message with a task token to SQS and waits.
+The review step is one Step Functions state: it sends a task token to SQS and waits.
 
-The reviewer script reads the queue, puts back every message that isn't its own, calls SendTaskSuccess, and deletes the message only after that call worked. A confirmed event then gets a cost: 1 hour x 3 workers x 80,000 = 240,000 VND.
+The reviewer skips other events' messages, calls SendTaskSuccess, and deletes the message only after that works. Confirmed: 1 h x 3 workers x 80,000 = 240,000 VND.
 
-Synthetic data and a rate I made up. 42 s 👇
+Made-up rate. 42 s 👇
 ```
 
 Attach: `video-9x16.mp4`. Reply: link to the Article.
@@ -89,7 +89,7 @@ Kinesis delivers at least once. The ID is a hash of site, zone, resource and the
 ```
 2/ Close a span in one transaction.
 
-TransactWriteItems puts the event with attribute_not_exists and resets the span state together. On a replay the condition fails and the whole transaction is cancelled. That is the expected outcome, so the handler logs "already exists" and moves on. Any other cancellation reason is re-raised.
+TransactWriteItems puts the event with attribute_not_exists and resets the span together. On a replay the condition fails and the whole transaction is cancelled, as expected: the handler logs "already exists". Other reasons are re-raised.
 ```
 
 **C4** (attach `part-7-event-states.png`)
@@ -113,7 +113,7 @@ Before I forced replays I saw zero duplicate-event conflicts. I forced two: the 
 ```
 5/ A locked bucket slows teardown.
 
-With a COMPLIANCE retention of 60 s, destroy took 60.7 s in total, almost all of it waiting. Deleting the locked version returned AccessDenied. The Object Lock page says no user, root included, can delete a version under COMPLIANCE before the date. I ran none of this on real AWS.
+With 60 s COMPLIANCE retention, destroy took 60.7 s, almost all waiting. Deleting the locked version gave AccessDenied; the Object Lock docs say not even root can delete it early. Not run on real AWS.
 
 Code and logs: github.com/vovanduc/aws-emulator-labs
 ```

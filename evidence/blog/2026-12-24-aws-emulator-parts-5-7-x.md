@@ -20,5 +20,5 @@ Phần 5, 6 và 7 của series AWS Emulator đã đăng trên X ngày 2026-12-24
 - Thông báo của X sau khi đăng thường không có link tới post, nên script lấy link bằng cách tìm post trên trang cá nhân theo đoạn chữ đầu. Các cách xử lý trên đã đưa vào `tools/x-media/omp-x-helpers.js` và [x-publish](../../knowledge/runbooks/x-publish.md) mục 6e.
 
 ## Việc còn lại
-- Post B (video 9:16) và Thread C của từng phần, theo lịch trong `content/x/2026-12-21-aws-emulator/part-*/posts.md`. Nếu giới hạn 280 ký tự vẫn còn, có 14 post của phần 4–7 phải rút gọn trước khi đăng.
+- Post B (video 9:16) và Thread C của từng phần, theo lịch trong `content/x/2026-12-21-aws-emulator/part-*/posts.md`. Anh Đức xác nhận gói Premium đã hết hạn. 14 post còn chờ của phần 4–7 đã được rút gọn cùng ngày; cả 55 post còn chờ đều dưới 280 ký tự theo `xLen`.
 - Sau 48 giờ, ghi số liệu X Analytics.

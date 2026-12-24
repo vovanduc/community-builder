@@ -61,9 +61,9 @@ Abort chỉ hủy con còn QUEUED. Hai con đã xong vẫn giữ bản mới. B�
 ```
 After the abort, desired was still walk-v3 on all five robots.
 
-The three that never installed it showed walk-v3 as their delta, and I left it that way on purpose. One restore command then put the fleet back to walk-v2, with a second job for only the two robots that had taken v3.
+The three that never installed it kept walk-v3 as their delta, on purpose. One restore command put the fleet back to walk-v2, with a second job for only the two robots on v3.
 
-The emulator numbers only. 52 s 👇
+Emulator numbers only. 52 s 👇
 ```
 
 Attach: `video-9x16.mp4`. Reply: link to the Article.
@@ -89,7 +89,7 @@ The rule: cancel when FAILED reaches 35%, once at least 4 robots have executed. 
 ```
 2/ Two readings of the denominator.
 
-One docs page counts things that "receive job execution notifications", another counts completed executions. With 35% the first failure is 33% of 3 and the second is 50% of 4, so both readings give the same result here. This lab can't tell them apart.
+One docs page counts things that "receive job execution notifications", another counts completed executions. At 35%, the first failure is 33% of 3 and the second 50% of 4, so both readings agree here. The lab can't tell them apart.
 ```
 
 **C4**
@@ -103,9 +103,9 @@ The job knows nothing about it. My robot script writes the new version into its 
 **C5**
 
 ```
-4/ The emulator differs from the docs in four places.
+4/ Four places the emulator differs from the docs.
 
-The presigned-URL placeholder in a job document is not replaced. describe-job returns {} for the rollout config I set. Rules on shadow topics don't fire. A job canceled by an abort has reasonCode null and comment null. Each one has a command in the repo.
+The presigned-URL placeholder is not replaced. describe-job returns {} for my rollout config. Rules on shadow topics don't fire. An aborted job has reasonCode and comment null. Each has a command in the repo.
 ```
 
 **C6**
@@ -113,7 +113,7 @@ The presigned-URL placeholder in a job document is not replaced. describe-job re
 ```
 5/ A signed URL in a status message is a leak.
 
-My first robot copied the exception text into the job execution's status details, and that text held the whole signed URL with credentials and signature. It now reports only HTTP 403. I ran none of this on real AWS.
+My first robot copied the exception text, with the full signed URL, credentials and signature, into the job execution's status details. It now reports only HTTP 403. Not run on real AWS.
 
 Code and logs: github.com/vovanduc/aws-emulator-labs
 ```

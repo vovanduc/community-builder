@@ -59,11 +59,11 @@ Rule IoT Core nối thẳng vào tracker của Amazon Location: AWS Emulator nh�
 ## 4 · Post B: 9:16 video (Day 18)
 
 ```
-A synthetic drone crossed a rectangle I drew over Ho Chi Minh City. 123 positions in, one ENTER, one EXIT, and 12 altitude alerts for the 12 points above 120 m.
+A synthetic drone crossed a rectangle I drew over Ho Chi Minh City: 123 positions, one ENTER, one EXIT, 12 alerts for the 12 points above 120 m.
 
-Then I asked the tracker what it kept: 9 positions, exactly 30 seconds apart. The geofence had still fired on samples that are not in that history.
+The tracker kept 9 positions, 30 s apart. The geofence still fired on samples not in that history.
 
-The emulator numbers only. 40 s 👇
+Emulator numbers only. 40 s 👇
 ```
 
 Attach: `video-9x16.mp4`. Reply: link to the Article.
@@ -81,7 +81,7 @@ Five things from a drone and geofence lab on AWS Emulator (IoT Core, Amazon Loca
 ```
 1/ The IoT location rule action is accepted and stores nothing.
 
-One rule with three actions on one topic: the SQS control delivered 1 message, the location action with templates stored 0 positions, and with fixed values it stored 0. I found nothing in the emulator log. I did not test real AWS.
+One rule, three actions, one topic: the SQS control delivered 1 message, the location action stored 0 positions with templates and 0 with fixed values. Nothing in the emulator log. Not tested on real AWS.
 ```
 
 **C3**
@@ -97,7 +97,7 @@ The boto3 inside the emulator's Lambda raised "UnknownServiceError: Unknown serv
 ```
 3/ Sort before you relay.
 
-The SQS rule action docs say no FIFO support and no ordering guarantee, and a geofence decides ENTER or EXIT by comparing a position with the previous one. So the relay script sorts by timestamp before it calls BatchUpdateDevicePosition. I did not test whether the emulator reorders messages.
+The SQS rule action has no FIFO support and no ordering guarantee, and a geofence decides ENTER or EXIT from the previous position. So the relay sorts by timestamp before BatchUpdateDevicePosition. I did not test whether the emulator reorders.
 ```
 
 **C5** (attach `part-5-flight-map.png`)
@@ -105,15 +105,15 @@ The SQS rule action docs say no FIFO support and no ordering guarantee, and a ge
 ```
 4/ TimeBased filtering keeps 9 of 123.
 
-Updates faster than every 30 s are checked against the geofence but stored once per 30 s per device. My drone sent one every 2 s. ENTER (94 s) and EXIT (152 s) fired on samples that are not in the history. A map drawn from the history would show 9 dots.
+Updates faster than every 30 s are checked against the geofence but stored once per 30 s. My drone sent one every 2 s. ENTER (94 s) and EXIT (152 s) fired on samples not in the history. A map of the history shows 9 dots.
 ```
 
 **C6**
 
 ```
-5/ Call depth was not the problem this time.
+5/ Call depth was no problem this time.
 
-In part 3 the emulator cut nested in-process calls after 3 levels. Here the longest chain (tracker, geofence, EventBridge, Lambda, then DynamoDB and SNS to SQS) ran end to end with no queue in between. I can't say why. I ran none of this on real AWS.
+In part 3 the emulator cut nested calls after 3 levels. Here the longest chain (tracker, geofence, EventBridge, Lambda, DynamoDB, SNS, SQS) ran with no queue in between. Not run on real AWS.
 
 Code and logs: github.com/vovanduc/aws-emulator-labs
 ```

@@ -109,15 +109,15 @@ Dimension, distance metric and the non-filterable keys. I marked description non
 ```
 4/ A filter narrows the candidates, it doesn't judge them.
 
---category audio on the muddy-paths query returned earbuds, a speaker and headphones at distances 0.437 to 0.520. A category that doesn't exist returned an empty list with HTTP 200. Nothing in the handler cuts off far results.
+--category audio on the muddy-paths query returned earbuds, a speaker and headphones (distances 0.437 to 0.520). An unknown category returned an empty list with HTTP 200. The handler cuts off nothing.
 ```
 
 **C6**
 
 ```
-5/ The permission mistake: QueryVectors alone is not enough.
+5/ QueryVectors alone is not enough.
 
-With returnMetadata or a filter you also need s3vectors:GetVectors. Without it the API answered a bare 500, and the cause showed up only when I invoked the Lambda directly. I ran none of this on real AWS.
+With returnMetadata or a filter you also need s3vectors:GetVectors. Without it the API gave a bare 500, and the cause showed only when I invoked the Lambda directly. None of this ran on real AWS.
 
 Code and logs: github.com/vovanduc/aws-emulator-labs
 ```
