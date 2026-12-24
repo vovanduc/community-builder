@@ -2,6 +2,11 @@
 
 **Last Updated:** 2026-12-24
 
+## Chốt phiên 2026-12-24 (tối)
+- **Phần 8 chưa đăng:** lab 08 đã push (`aws-emulator-labs` `84108f5`, CI run `51519940977` xanh), nháp EN + VI đã soát. Nháp DEV.to id `5355064` chờ anh Đức duyệt; không tự đăng. Bằng chứng: `evidence/blog/2026-12-24-aws-emulator-part-8-devto-draft.md`.
+- **Tool tương tác mới:** `evidence/blog/engagement-stats.py` (cách chạy ở [x-publish](knowledge/runbooks/x-publish.md) mục 6). Giới hạn: chỉ quét post có link trong `evidence/`/`content/` (hồ sơ X 127 post, repo ghi 103); reply vào post người khác và mention vẫn xem ở `x.com/notifications`; Viblo chỉ báo số bình luận tăng.
+- Rủi ro: emulator không dừng vòng lặp Lambda → SQS → Lambda như AWS (evidence/aws-emulator/2026-12-24/spike/README.md); bài nào dựa vào hành vi đó phải nói rõ.
+
 ## Chốt phiên 2026-12-24
 Series AWS Emulator phần 1–7 và bài Cloudflare Drop phần 1 đã đăng đủ trên DEV.to, Viblo và X, gồm cả Post B (video 9:16) và Thread C. X không còn post nào chờ lịch cho hai series này. Link và bằng chứng: đầu `progress.md`; danh sách ID trong `evidence/blog/2026-12-22-aws-emulator-parts-5-7-devto.md`, `…-2026-12-24-aws-emulator-parts-5-7-viblo.md`, `…-2026-12-24-aws-emulator-parts-5-7-x.md`, `…-2026-12-24-x-post-b-thread-c.md`.
 - **Gói X Premium đã hết hạn** (anh Đức xác nhận 2026-12-24). Mỗi post tối đa 280 ký tự; đo bằng `xLen` trong `tools/x-media/omp-x-helpers.js` trước khi đăng. Chưa biết tài khoản còn đăng được Article mới hay không: thử trên bài kế tiếp trước khi lên kế hoạch dựa vào Article.
