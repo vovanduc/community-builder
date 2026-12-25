@@ -21,7 +21,8 @@ Role `WSParticipantRole` có 3 policy: `IAMReadOnlyAccess` (AWS quản lý), `ws
 - Bị từ chối với lý do "because no identity-based policy allows": `lambda:ListFunctions`, `dynamodb:ListTables`, `sqs:ListQueues`, `states:ListStateMachines`, `apigateway` (HTTP API), `cloudformation:ListStacks`, `ec2:DescribeVpcs`, `events:ListRules`, cả ở `us-east-1` lẫn `us-west-2`.
 - Được phép: `s3:ListAllMyBuckets` (0 bucket), `iam:ListRoles` (18 role, gồm `WSParticipantRole`, `WSOpsRole`, `WSReaperRole`, `WSRestrictedActionsRole`, `WSLambdaCurtailerRole`).
 - `iam_policy-0` chỉ mở những gì workshop cần: QuickSight (đọc mọi thứ, tạo hoặc sửa tài nguyên tên `workshop*`), DynamoDB và S3 trên tài nguyên tên `Workshop*`/`workshop*`, Secrets Manager `workshop/*`, Cognito, CloudWatch Logs, `signin:AuthorizeOAuth2Access` và `signin:CreateOAuth2Token` (để đăng nhập AWS MCP Server), và `bedrock:InvokeModel`, `bedrock:InvokeModelWithResponseStream` trên mọi foundation model và inference profile.
-- `ws-default-policy` có câu `DenyAllOutsideAllowedRegions` (Deny với `NotAction` là danh sách dịch vụ toàn cầu như IAM, STS, S3, CloudFront, Route 53): ngoài `us-east-1`, mọi lệnh khác bị chặn.
+- `ws-default-policy` có câu `DenyAllOutsideAllowedRegions`: Deny khi `aws:RequestedRegion` khác `us-east-1`, với `NotAction` gồm 49 action được loại trừ (IAM, STS, S3, CloudFront, Route 53… và cả `bedrock:Invoke*`). Câu này không chặn các action được loại trừ ở region khác; nó cũng không tự cấp quyền, quyền vẫn phải đến từ câu Allow. Chưa thử gọi Bedrock ở region khác. (Sửa sau góp ý của GPT-6.1 Sol và Fable, 2026-12-25; bản trước ghi sai là "ngoài `us-east-1`, mọi lệnh khác bị chặn".)
+- Các dòng "bị từ chối" ở trên là kết quả của đúng operation đã gọi, không chứng minh mọi operation của dịch vụ đó đều bị chặn.
 
 ## Bedrock chạy thật (~15:26, từ máy local bằng credential sandbox)
 - `bedrock-runtime invoke-model`, model `amazon.titan-embed-text-v2:0`, input "insulated water bottle", `dimensions: 256`: trả vector 256 chiều, `inputTextTokenCount` 5. Đây là model mà phần 4 của series nhận lỗi 424 trên emulator.
@@ -47,7 +48,7 @@ Script `aws-emulator-labs/04-semantic-search/bedrock_compare.py`. Emulator 1.0.1
 |---|---|---|
 | Sản phẩm mong đợi nằm trong top 3 | 8/8 | 8/8 |
 | Sản phẩm mong đợi đứng thứ nhất | 6/8 | 7/8 |
-| Embedding cho câu hỏi, trung vị | 13 ms (lần 1), 15 ms (lần 2) | 372 ms, 356 ms (từ máy ở Việt Nam tới `us-east-1`) |
+| Embedding cho câu hỏi, giá trị thứ 5 trong 8 (script dùng `sorted(...)[n // 2]`, chưa phải trung vị chuẩn; sẽ đo lại) | 13 ms (lần 1), 15 ms (lần 2) | 372 ms, 356 ms (từ máy ở Việt Nam tới `us-east-1`, gồm cả đường mạng) |
 | Embedding 40 sản phẩm | 126 ms lúc deploy | 16.448 ms, 15.630 ms (mỗi sản phẩm một lần `InvokeModel`, gọi tuần tự) |
 | Token | không tính | 876 cho danh mục, 953 tổng cả 8 câu hỏi |
 
