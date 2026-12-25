@@ -1,9 +1,15 @@
 # Session Handoff
 
-**Last Updated:** 2026-12-24
+**Last Updated:** 2026-12-25
+
+## Chốt phiên 2026-12-25
+Việc đang dở là bài về sandbox AWS miễn phí. Phần đo và phần điều khoản đã xong; phiên sau làm tiếp từ Task 3 (README lab 04) của [plan](docs/plans/2026-12-25-aws-sandbox-bedrock-embeddings.md). Tóm tắt và việc còn lại nằm ở mục «Recommended Next Step» của `progress.md`.
+- **Cần anh Đức:** ảnh gốc `raw-shots/` chỉ có ở máy đã chụp; link "Terms and Conditions" trên trang "Review and join" chưa được so với bản công khai ([terms.md](evidence/aws-sandbox/2026-12-25/terms.md), mục «Chưa có nguồn»); duyệt preview trước khi đăng.
+- **Rủi ro:** không chép nội dung workshop và không viết như thể AWS bảo trợ bài. Mọi ảnh phải che email và số tài khoản.
+- Trước khi làm lab ở máy khác: `git pull` repo `aws-emulator-labs`. Script so sánh nằm ở commit `f8b2ef4`.
 
 ## Chốt phiên 2026-12-24 (tối)
-- **Phần 8 đã đăng 2026-12-24** trên DEV.to (`5355064`), Viblo (`Nj4vgjvvJ6r`) và X (Article `2136006725434302539` đang ghim, đủ Post A, post tiếng Việt, Post B, Thread C). AWS Builder Center chưa đăng phần nào: chờ anh Đức đăng nhập Builder ID. Bằng chứng: `evidence/blog/2026-12-24-aws-emulator-part-8.md`.
+- **Phần 8 đã đăng 2026-12-24** trên DEV.to (`5355064`), Viblo (`Nj4vgjvvJ6r`) và X (Article `2136006725434302539` đang ghim, đủ Post A, post tiếng Việt, Post B, Thread C). AWS Builder Center: cả 8 phần đã đăng ngày 2026-12-25. Bằng chứng: `evidence/blog/2026-12-24-aws-emulator-part-8.md`.
 - **Tool tương tác mới:** `evidence/blog/engagement-stats.py` (cách chạy ở [x-publish](knowledge/runbooks/x-publish.md) mục 6). Giới hạn: chỉ quét post có link trong `evidence/`/`content/` (hồ sơ X 127 post, repo ghi 103); reply vào post người khác và mention vẫn xem ở `x.com/notifications`; Viblo chỉ báo số bình luận tăng.
 - Rủi ro: emulator không dừng vòng lặp Lambda → SQS → Lambda như AWS (evidence/aws-emulator/2026-12-24/spike/README.md); bài nào dựa vào hành vi đó phải nói rõ.
 

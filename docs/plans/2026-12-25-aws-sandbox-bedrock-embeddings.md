@@ -34,9 +34,9 @@
 
 ### Task 2: Điều khoản và nguồn gốc (cổng 1 của spec)
 **Files:** tạo `evidence/aws-sandbox/2026-12-25/terms.md`.
-- [ ] Đọc AWS Event Terms and Conditions (link trên trang "Review and join" của Workshop Studio) và trang https://builder.aws.com/faq#workshops. Chép nguyên văn các câu về: mục đích sử dụng tài khoản sự kiện, chi phí, xóa tài nguyên, giới hạn mỗi tuần, "no credit card". Ghi URL và ngày đọc.
-- [ ] Kết luận một trong hai: (a) điều khoản không cấm dùng tài khoản cho thí nghiệm ngoài nội dung workshop → bài được hướng dẫn người đọc làm theo; (b) có giới hạn → bài chỉ kể việc đã làm, kèm lưu ý, và báo anh Đức trước khi viết tiếp.
-- [ ] Đối chiếu `bedrock:ListFoundationModels` trên trang Service Authorization Reference của Bedrock: action này nhận resource gì. Ghi kết quả vào `terms.md`; nếu không xác định được, bài giữ câu "có thể do…".
+- [x] Đọc AWS Event Terms and Conditions (link trên trang "Review and join" của Workshop Studio) và trang https://builder.aws.com/faq#workshops. Chép nguyên văn các câu về: mục đích sử dụng tài khoản sự kiện, chi phí, xóa tài nguyên, giới hạn mỗi tuần, "no credit card". Ghi URL và ngày đọc.
+- [x] **Kết luận: (a)**, có ràng buộc ghi ở [terms.md](../../evidence/aws-sandbox/2026-12-25/terms.md); còn phải so link trên trang "Review and join", vì trang đó cần đăng nhập. Đề bài gốc: kết luận một trong hai: (a) điều khoản không cấm dùng tài khoản cho thí nghiệm ngoài nội dung workshop → bài được hướng dẫn người đọc làm theo; (b) có giới hạn → bài chỉ kể việc đã làm, kèm lưu ý, và báo anh Đức trước khi viết tiếp.
+- [x] Đối chiếu `bedrock:ListFoundationModels` trên trang Service Authorization Reference của Bedrock: action này nhận resource gì. Ghi kết quả vào `terms.md`; nếu không xác định được, bài giữ câu "có thể do…".
 
 ### Task 3: README lab 04
 **Files:** sửa `aws-emulator-labs/04-semantic-search/README.md`.

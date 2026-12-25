@@ -28,7 +28,7 @@ Role `WSParticipantRole` có 3 policy: `IAMReadOnlyAccess` (AWS quản lý), `ws
 ## Bedrock chạy thật (~15:26, từ máy local bằng credential sandbox)
 - `bedrock-runtime invoke-model`, model `amazon.titan-embed-text-v2:0`, input "insulated water bottle", `dimensions: 256`: trả vector 256 chiều, `inputTextTokenCount` 5. Đây là model mà phần 4 của series nhận lỗi 424 trên emulator.
 - `bedrock-runtime converse`, model `us.amazon.nova-micro-v1:0`, `maxTokens` 10: trả "sandbox ok", 6 token vào, 3 token ra, `latencyMs` 293.
-- `bedrock list-foundation-models` bị từ chối, dù policy có `bedrock:ListFoundationModels`. Lý do: policy chỉ cho phép trên ARN `foundation-model/*`, còn lệnh liệt kê cần `Resource: "*"` (suy luận từ policy, chưa kiểm thêm).
+- `bedrock list-foundation-models` bị từ chối, dù policy có `bedrock:ListFoundationModels`. Lý do: action này không nhận resource nên phải cấp trên `"*"`, còn policy chỉ cấp trên ARN `foundation-model/*` và `inference-profile/*`. Đã đối chiếu Service Authorization Reference ngày 2026-12-25 ([terms.md](terms.md), N5).
 
 ## Connector AWS MCP Server trong AWS Quick (15:29–15:33)
 Làm theo module "Connecting to the AWS MCP Server" của workshop.
