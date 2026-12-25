@@ -30,5 +30,13 @@ Anh Đức chốt ngày 2026-12-21. Lý do: hai bài mạnh nhất (AWS Emulator
 - when: chọn hạng mục. Thư mục thành viên (3.027 thẻ, đếm 2026-12-21): Serverless 553, AI Engineering 413, Containers 391, Dev Tools 390, Security 355, Cloud Operations 326, Networking 227, Data 216, ML 155. Việt Nam: ≥26 người ghi địa điểm (1.157 thẻ không ghi). Nguồn: https://builder.aws.com/community/community-builders.
 - when: soạn câu trả lời form. Người của AWS nói không dùng generative AI để viết câu trả lời; tỷ lệ đỗ thường dưới 15%; 2,6k thành viên/112 nước; link mạng xã hội không tính là đóng góp (Shafraz Rahim, AWS, 2025-11-18: https://builder.aws.com/content/35c9eBOBVhurX9sjp3YEyMtbOxU/future-aws-community-builder-step-by-step-guide). Hồ sơ đầy đủ: [roadmap/aws-community-builders-2027-application.md](../../roadmap/aws-community-builders-2027-application.md).
 
+# Sandbox AWS miễn phí trong Builder Center Workshops (đọc 2026-12-25)
+- when: cần chạy thật trên AWS mà không dùng tài khoản cá nhân (ví dụ Bedrock, thứ emulator không giả được). Nguồn: https://builder.aws.com/faq#workshops và trang https://builder.aws.com/build/workshops.
+- Sandbox là "a free, pre-provisioned, time-limited AWS account", không cần thẻ. Mỗi lần dùng được 8 giờ, tính từ email báo sẵn sàng (chuẩn bị khoảng 15 phút, có khi tới 1 giờ), hết giờ thì tài khoản và mọi tài nguyên bị xóa. Giới hạn: mỗi lúc 1 sandbox, mỗi tuần 1 sandbox, tính lại vào Chủ nhật. Nếu tạo sandbox lỗi thì không mất lượt.
+- Mỗi sandbox gắn với một workshop. Ngày 2026-12-25, 12 trong 214 workshop có sandbox: Strands Agents SDK, AWS Quick for Energy & Utilities, AWS Transform custom, Claude Code on Amazon Bedrock, Once Upon Agentic AI (Strands), Getting started with AgentCore, Storytelling with AWS Quick, Amazon Redshift, The AWS Step Functions Workshop, Building with Amazon Bedrock (Claude Code, Kiro, AgentCore, Strands), Amazon Connect, Building and scaling Agentic AI workflows (Lambda + Bedrock + Step Functions).
+- Vào sandbox qua Workshop Studio (`catalog.us-east-1.prod.workshops.aws/join?access-code=...`); người dùng phải tự tick đồng ý Terms and Conditions rồi bấm "Join event". Agent không tick thay.
+- Chưa biết: quyền IAM trong sandbox có bị giới hạn theo dịch vụ của workshop không. Phải kiểm bằng lệnh chỉ đọc (`aws sts get-caller-identity`, `aws bedrock list-foundation-models`…) sau khi join.
+- Lượt tuần 2026-12-21 đã dùng cho "AWS Quick for Energy & Utilities" (hết hạn khoảng 23:00 ngày 2026-12-25 giờ VN). Workshop gần nhất với bài "Lambda gọi Bedrock" là "Building and scaling Agentic AI workflows".
+
 # Liên quan
 [Landscape](community-builder-landscape.md) · [ADR 0001 — AWS-first](../decisions/0001-aws-first.md) · [Lịch mở đơn](../../roadmap/application-calendar.md)
