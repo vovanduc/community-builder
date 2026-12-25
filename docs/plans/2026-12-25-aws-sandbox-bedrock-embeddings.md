@@ -24,13 +24,13 @@
 
 ### Task 1: Đo lại sạch trước khi sandbox hết hạn (gấp)
 **Files:** sửa `aws-emulator-labs/04-semantic-search/bedrock_compare.py`; log vào `~/Code/community-builder/evidence/aws-sandbox/2026-12-25/bge-vs-titan-run3.txt` (và `run4.txt`).
-- [ ] Đổi phép tính độ trễ sang `statistics.median`. In thêm độ trễ của từng câu hỏi cho cả hai model, giá trị nhỏ nhất và lớn nhất.
-- [ ] In đầu ra: phiên bản emulator (`/__admin/health` hoặc ghi tay từ image), commit của repo lab (`git rev-parse --short HEAD`), sha256 của `catalog.json`, model id và tham số Titan (`dimensions` 1024, `normalize` true), hostname endpoint Bedrock (Review Focus 2).
-- [ ] Bắt `ExpiredTokenException` / `UnrecognizedClientException` từ Bedrock: in một dòng hướng dẫn lấy lại credential rồi thoát mã khác 0 (Review Focus 1).
-- [ ] Lưu một request và response Titan hoàn chỉnh cho một câu hỏi (body gửi đi, `inputTextTokenCount`, độ dài vector, 5 số đầu), không có header ký.
-- [ ] Chạy 2 lần trên emulator mới, lưu `run3`, `run4`. Kiểm hai lần cho cùng thứ hạng.
-- [ ] Chụp Event dashboard (dòng "Event ends in…") vào `raw-shots/`, ghi giờ hết hạn chính xác vào `log.md`.
-- [ ] Cập nhật bảng số liệu trong `log.md` bằng số của `run3`/`run4`, bỏ chú thích "chưa phải trung vị chuẩn".
+- [x] Đổi phép tính độ trễ sang `statistics.median`. In thêm độ trễ của từng câu hỏi cho cả hai model, giá trị nhỏ nhất và lớn nhất.
+- [x] In đầu ra: phiên bản emulator (`/__admin/health` hoặc ghi tay từ image), commit của repo lab (`git rev-parse --short HEAD`), sha256 của `catalog.json`, model id và tham số Titan (`dimensions` 1024, `normalize` true), hostname endpoint Bedrock (Review Focus 2).
+- [x] Bắt `ExpiredTokenException` / `UnrecognizedClientException` từ Bedrock: in một dòng hướng dẫn lấy lại credential rồi thoát mã khác 0 (Review Focus 1).
+- [x] Lưu một request và response Titan hoàn chỉnh cho một câu hỏi (body gửi đi, `inputTextTokenCount`, độ dài vector, 5 số đầu), không có header ký.
+- [x] Chạy 2 lần trên emulator mới, lưu `run3`, `run4`. Kiểm hai lần cho cùng thứ hạng.
+- [x] Chụp Event dashboard (dòng "Event ends in…") vào `raw-shots/`, ghi giờ hết hạn chính xác vào `log.md`.
+- [x] Cập nhật bảng số liệu trong `log.md` bằng số của `run3`/`run4`, bỏ chú thích "chưa phải trung vị chuẩn".
 
 ### Task 2: Điều khoản và nguồn gốc (cổng 1 của spec)
 **Files:** tạo `evidence/aws-sandbox/2026-12-25/terms.md`.

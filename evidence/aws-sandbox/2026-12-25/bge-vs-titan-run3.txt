@@ -1,0 +1,45 @@
+emulator health: ok
+lab commit f8b2ef4 (plus local changes if any) | catalog.json sha256 53991054c7ff6488… | BGE Qdrant/bge-small-en-v1.5-onnx-Q@aa8f8b06
+Titan amazon.titan-embed-text-v2:0, dimensions 1024, normalize true | Bedrock endpoint https://bedrock-runtime.us-east-1.amazonaws.com | S3 Vectors endpoint https://127.0.0.1:9341
+Titan v2 (1024 dims): embedded 40 items in 16198 ms (405 ms each, one InvokeModel per item), 876 input tokens
+sample InvokeModel amazon.titan-embed-text-v2:0: request {"inputText": "shoes for muddy forest paths", "dimensions": 1024, "normalize": true}
+  response keys ['embedding', 'embeddingsByType', 'inputTextTokenCount'], inputTextTokenCount 7, embedding length 1024, first 5 [-0.07627, -0.03111, -0.03561, 0.05416, 0.01815]
+
+'shoes for muddy forest paths'  expected one of ['hiking-boots']
+  BGE      4 ms hit  trail-runners 0.277, hiking-boots 0.323, rain-boots 0.345
+  Titan  363 ms hit  hiking-boots 0.556, rain-boots 0.619, trail-runners 0.624
+
+'something to keep my drink cold on a hot day'  expected one of ['insulated-bottle']
+  BGE     23 ms hit  insulated-bottle 0.280, humidifier 0.353, gooseneck-kettle 0.378
+  Titan  388 ms hit  insulated-bottle 0.765, humidifier 0.818, pour-over-dripper 0.836
+
+'a quiet way to listen to music on a long flight'  expected one of ['nc-headphones']
+  BGE     18 ms hit  nc-headphones 0.325, bt-speaker 0.332, studio-mic 0.394
+  Titan  376 ms hit  nc-headphones 0.782, bt-speaker 0.846, air-purifier 0.848
+
+'gift for someone who wants better morning brews'  expected one of ['burr-grinder', 'french-press', 'gooseneck-kettle', 'pour-over-dripper']
+  BGE     18 ms hit  pour-over-dripper 0.352, french-press 0.354, gooseneck-kettle 0.356
+  Titan  369 ms hit  pour-over-dripper 0.828, french-press 0.844, insulated-bottle 0.864
+
+'light to see the trail at night'  expected one of ['headlamp']
+  BGE      8 ms hit  headlamp 0.348, desk-lamp 0.407, daypack 0.426
+  Titan  357 ms hit  trail-runners 0.718, headlamp 0.750, running-watch 0.822
+
+'my back hurts after long hours at the computer'  expected one of ['ergonomic-chair', 'standing-desk']
+  BGE     17 ms hit  ergonomic-chair 0.341, foam-roller 0.414, standing-desk 0.438
+  Titan  360 ms hit  ergonomic-chair 0.671, monitor-arm 0.849, laptop-backpack 0.851
+
+'stay dry walking to work in a downpour'  expected one of ['rain-boots']
+  BGE      6 ms hit  rain-boots 0.305, daypack 0.382, hiking-boots 0.385
+  Titan  359 ms hit  rain-boots 0.577, hiking-boots 0.651, sport-earbuds 0.865
+
+'sleep warm under the stars in the mountains'  expected one of ['sleeping-bag']
+  BGE     16 ms hit  throw-blanket 0.391, sleeping-bag 0.403, two-person-tent 0.427
+  Titan  358 ms hit  sleeping-bag 0.797, headlamp 0.869, nc-headphones 0.878
+
+hits in top 3: BGE 8/8, Titan 8/8
+expected item ranked first: BGE 6/8, Titan 7/8
+distances are cosine on each model's own vectors; compare ranks, not numbers across models
+query embedding BGE: median 16 ms, min 4, max 23 (local CPU)
+query embedding Titan: median 362 ms, min 357, max 388 (round trip from this machine to us-east-1)
+Titan input tokens in total: 953

@@ -13,7 +13,8 @@ Mục đích: lấy bằng chứng cho bài "8 giờ AWS thật, không cần th
 | 15:27–15:28 | Mở AWS Console từ trang sự kiện, gõ "Quick" vào ô tìm kiếm | Console Home `us-east-1`; mục "AWS Quick" dẫn tới `quicksight.aws.amazon.com`, tài khoản Quick có sẵn tên `QuickSight-Workshop-<acct>-us-east-1-…` (ảnh 02–05) |
 | 15:29–15:33 | Tạo connector AWS MCP Server trong AWS Quick | Xem mục dưới (ảnh 06–21) |
 | 15:33–15:37 | Hai câu hỏi trong chat Quick | Xem mục dưới (ảnh 22–26) |
-| 15:52–15:56 | Phần 4 chạy lại với embedding Titan v2 thật | Xem mục cuối (`bge-vs-titan-run1.txt`, `bge-vs-titan-run2.txt`) |
+| 15:52–15:56 | Phần 4 chạy lại với embedding Titan v2 thật | Xem mục so sánh (`bge-vs-titan-run1.txt`, `bge-vs-titan-run2.txt`) |
+| 16:36–16:38 | Đo lại sạch theo plan Task 1, chụp đồng hồ hết hạn | `bge-vs-titan-run3.txt`, `run4.txt`; lúc 16:37:51 trang ghi "Event ends in 6 hours 18 minutes" (ảnh `27-event-dashboard-expiry.png`), tức hết hạn khoảng 22:55 = 14:55 + 8 giờ |
 
 ## Quyền của role trong sandbox (lệnh chỉ đọc, `probe-readonly.txt`)
 Role `WSParticipantRole` có 3 policy: `IAMReadOnlyAccess` (AWS quản lý), `ws-default-policy` và `iam_policy-0` (policy riêng của workshop; nội dung đã che số tài khoản ở `policy-ws-default.json`, `policy-workshop.json`).
@@ -44,13 +45,23 @@ Script `aws-emulator-labs/04-semantic-search/bedrock_compare.py`. Emulator 1.0.1
 
 8 câu hỏi và đáp án mong đợi được viết trong script trước lần chạy đầu: 3 câu của test phần 4, cộng 5 câu mới.
 
+Số dưới đây lấy từ lần đo lại sạch (lần 3 trên emulator mới, lần 4 chạy lại trên cùng emulator khi index `products-titan` đã có). Lần 1–2 dùng `sorted(...)[n // 2]` thay cho trung vị (giá trị thứ 5 trong 8), nên chỉ giữ làm tham khảo.
+
 | Đo | BGE small (local CPU) | Titan v2 (Bedrock thật) |
 |---|---|---|
-| Sản phẩm mong đợi nằm trong top 3 | 8/8 | 8/8 |
-| Sản phẩm mong đợi đứng thứ nhất | 6/8 | 7/8 |
-| Embedding cho câu hỏi, giá trị thứ 5 trong 8 (script dùng `sorted(...)[n // 2]`, chưa phải trung vị chuẩn; sẽ đo lại) | 13 ms (lần 1), 15 ms (lần 2) | 372 ms, 356 ms (từ máy ở Việt Nam tới `us-east-1`, gồm cả đường mạng) |
-| Embedding 40 sản phẩm | 126 ms lúc deploy | 16.448 ms, 15.630 ms (mỗi sản phẩm một lần `InvokeModel`, gọi tuần tự) |
+| Sản phẩm mong đợi nằm trong top 3 | 8/8 (cả 4 lần) | 8/8 (cả 4 lần) |
+| Sản phẩm mong đợi đứng thứ nhất | 6/8 (cả 4 lần) | 7/8 (cả 4 lần) |
+| Embedding một câu hỏi, trung vị (min–max) | 16 ms (4–23) lần 3; 15 ms (4–23) lần 4 | 362 ms (357–388) lần 3; 365 ms (361–373) lần 4; đo từ máy ở Việt Nam tới `us-east-1`, gồm cả đường mạng |
+| Embedding 40 sản phẩm | 117 ms lúc deploy (lần 3) | 16.198 ms lần 3, 15.841 ms lần 4 (một `InvokeModel` mỗi sản phẩm, gọi tuần tự) |
 | Token | không tính | 876 cho danh mục, 953 tổng cả 8 câu hỏi |
+
+Thông tin tái lập in ở đầu `run3`/`run4`: emulator 1.0.1344 (`docker exec aws-emulator-9341 aws-emulator --version`, health trả `ok`), lab commit `f8b2ef4`, sha256 của `catalog.json` bắt đầu bằng `53991054c7ff6488`, BGE `Qdrant/bge-small-en-v1.5-onnx-Q@aa8f8b06`, Titan `dimensions` 1024 và `normalize` true, endpoint Bedrock `https://bedrock-runtime.us-east-1.amazonaws.com`, endpoint S3 Vectors `https://127.0.0.1:9341`.
+
+Một lời gọi Titan mẫu (câu "shoes for muddy forest paths"): request `{"inputText": "shoes for muddy forest paths", "dimensions": 1024, "normalize": true}`; response có các khóa `embedding`, `embeddingsByType`, `inputTextTokenCount`; 7 token; vector dài 1024; 5 số đầu `-0.07627, -0.03111, -0.03561, 0.05416, 0.01815` (giống nhau ở lần 3 và 4).
+
+Kiểm thêm:
+- Thứ hạng top 3 của lần 3 trùng lần 1; lần 3 và lần 4 trùng nhau cả khoảng cách.
+- Credential sai: script in "Bedrock: UnrecognizedClientException. The temporary credentials expired or are wrong; get new ones…" và thoát mã 1, không so tiếp.
 
 - Chỗ khác nhau: "shoes for muddy forest paths": BGE xếp `trail-runners` trước `hiking-boots`, Titan xếp `hiking-boots` thứ nhất. "sleep warm under the stars in the mountains": BGE xếp `throw-blanket` trước `sleeping-bag`, Titan xếp `sleeping-bag` thứ nhất. "light to see the trail at night": BGE xếp `headlamp` thứ nhất, Titan xếp `trail-runners` trước `headlamp`.
 - Khoảng cách cosine của hai model không so với nhau được (BGE 0,28–0,44; Titan 0,56–0,88); chỉ so thứ hạng.
