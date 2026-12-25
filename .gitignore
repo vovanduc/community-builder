@@ -3,3 +3,6 @@
 .qoder/
 __pycache__/
 node_modules/
+
+# raw screenshots may show email, account IDs or credentials; commit only redacted copies
+evidence/**/raw-shots/

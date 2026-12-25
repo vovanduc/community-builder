@@ -1,0 +1,14 @@
+{"Account":"4480********","Arn":"arn:aws:sts::<acct>:assumed-role/WSParticipantRole/Participant"}
+us-east-1 | lambda list-functions |  aws: [ERROR]: An error occurred (AccessDeniedException) when calling the ListFunctions operation: User: arn:aws:sts::<acct>:assumed-role/WSParticipantRole/Participant is not authorized to perform: la
+us-east-1 | s3api list-buckets | 0 
+us-east-1 | dynamodb list-tables |  aws: [ERROR]: An error occurred (AccessDeniedException) when calling the ListTables operation: User: arn:aws:sts::<acct>:assumed-role/WSParticipantRole/Participant is not authorized to perform: dynam
+us-east-1 | bedrock list-foundation-models |  aws: [ERROR]: An error occurred (AccessDeniedException) when calling the ListFoundationModels operation: User: arn:aws:sts::<acct>:assumed-role/WSParticipantRole/Participant is not authorized to perf
+us-east-1 | sqs list-queues |  aws: [ERROR]: An error occurred (AccessDenied) when calling the ListQueues operation: User: arn:aws:sts::<acct>:assumed-role/WSParticipantRole/Participant is not authorized to perform: sqs:listqueues
+us-east-1 | stepfunctions list-state-machines |  aws: [ERROR]: An error occurred (AccessDeniedException) when calling the ListStateMachines operation: User: arn:aws:sts::<acct>:assumed-role/WSParticipantRole/Participant is not authorized to perform
+us-east-1 | apigatewayv2 get-apis |  aws: [ERROR]: An error occurred (AccessDeniedException) when calling the GetApis operation: User: arn:aws:sts::<acct>:assumed-role/WSParticipantRole/Participant is not authorized to perform: apigatew
+us-east-1 | iam list-roles | 18 
+us-east-1 | cloudformation list-stacks |  aws: [ERROR]: An error occurred (AccessDenied) when calling the ListStacks operation: User: arn:aws:sts::<acct>:assumed-role/WSParticipantRole/Participant is not authorized to perform: cloudformation
+us-east-1 | ec2 describe-vpcs |  aws: [ERROR]: An error occurred (UnauthorizedOperation) when calling the DescribeVpcs operation: You are not authorized to perform this operation. User: arn:aws:sts::<acct>:assumed-role/WSParticipant
+us-east-1 | events list-rules |  aws: [ERROR]: An error occurred (AccessDeniedException) when calling the ListRules operation: User: arn:aws:sts::<acct>:assumed-role/WSParticipantRole/Participant is not authorized to perform: events
+us-west-2 | lambda list-functions |  aws: [ERROR]: An error occurred (AccessDeniedException) when calling the ListFunctions operation: User: arn:aws:sts::<acct>:assumed-role/WSParticipantRole/Participant is not authorized to perform: la
+us-west-2 | dynamodb list-tables |  aws: [ERROR]: An error occurred (AccessDeniedException) when calling the ListTables operation: User: arn:aws:sts::<acct>:assumed-role/WSParticipantRole/Participant is not authorized to perform: dynam

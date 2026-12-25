@@ -1,0 +1,263 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "QuickSightWorkshopReadAccess",
+            "Effect": "Allow",
+            "Action": [
+                "quicksight:Describe*",
+                "quicksight:List*",
+                "quicksight:Get*",
+                "quicksight:Search*"
+            ],
+            "Resource": [
+                "*"
+            ]
+        },
+        {
+            "Sid": "QuickSightWorkshopWriteAccess",
+            "Effect": "Allow",
+            "Action": [
+                "quicksight:CreateAnalysis",
+                "quicksight:UpdateAnalysis",
+                "quicksight:DeleteAnalysis",
+                "quicksight:CreateDashboard",
+                "quicksight:UpdateDashboard",
+                "quicksight:DeleteDashboard",
+                "quicksight:CreateDataSet",
+                "quicksight:UpdateDataSet",
+                "quicksight:DeleteDataSet",
+                "quicksight:CreateDataSource",
+                "quicksight:UpdateDataSource",
+                "quicksight:DeleteDataSource",
+                "quicksight:CreateTopic",
+                "quicksight:UpdateTopic",
+                "quicksight:DeleteTopic",
+                "quicksight:CreateFolder",
+                "quicksight:UpdateFolder",
+                "quicksight:DeleteFolder",
+                "quicksight:PassDataSet",
+                "quicksight:PassDataSource",
+                "quicksight:TagResource",
+                "quicksight:UntagResource"
+            ],
+            "Resource": [
+                "arn:aws:quicksight:*:*:analysis/workshop*",
+                "arn:aws:quicksight:*:*:dashboard/workshop*",
+                "arn:aws:quicksight:*:*:dataset/workshop*",
+                "arn:aws:quicksight:*:*:datasource/workshop*",
+                "arn:aws:quicksight:*:*:topic/workshop*",
+                "arn:aws:quicksight:*:*:folder/workshop*"
+            ]
+        },
+        {
+            "Sid": "SecretsManagerReadWorkshopSecret",
+            "Effect": "Allow",
+            "Action": [
+                "secretsmanager:GetSecretValue",
+                "secretsmanager:DescribeSecret"
+            ],
+            "Resource": [
+                "arn:aws:secretsmanager:*:*:secret:workshop/*"
+            ]
+        },
+        {
+            "Sid": "SecretsManagerListAccess",
+            "Effect": "Allow",
+            "Action": [
+                "secretsmanager:ListSecrets"
+            ],
+            "Resource": [
+                "*"
+            ]
+        },
+        {
+            "Sid": "WorkshopDynamoDBAccess",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:GetItem",
+                "dynamodb:BatchGetItem",
+                "dynamodb:Query",
+                "dynamodb:Scan",
+                "dynamodb:PutItem",
+                "dynamodb:BatchWriteItem",
+                "dynamodb:UpdateItem",
+                "dynamodb:DeleteItem",
+                "dynamodb:DescribeTable"
+            ],
+            "Resource": [
+                "arn:aws:dynamodb:*:*:table/Workshop*"
+            ]
+        },
+        {
+            "Sid": "CognitoUserPoolAccess",
+            "Effect": "Allow",
+            "Action": [
+                "cognito-idp:DescribeUserPool",
+                "cognito-idp:ListUserPools",
+                "cognito-idp:DescribeUserPoolClient",
+                "cognito-idp:ListUserPoolClients",
+                "cognito-idp:InitiateAuth",
+                "cognito-idp:RespondToAuthChallenge",
+                "cognito-idp:GetUser"
+            ],
+            "Resource": [
+                "arn:aws:cognito-idp:*:*:userpool/*"
+            ]
+        },
+        {
+            "Sid": "BedrockWorkshopAccess",
+            "Effect": "Allow",
+            "Action": [
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream",
+                "bedrock:ListFoundationModels",
+                "bedrock:GetFoundationModel"
+            ],
+            "Resource": [
+                "arn:aws:bedrock:*::foundation-model/*",
+                "arn:aws:bedrock:*:*:inference-profile/*"
+            ]
+        },
+        {
+            "Sid": "S3ListAllBuckets",
+            "Effect": "Allow",
+            "Action": [
+                "s3:ListAllMyBuckets"
+            ],
+            "Resource": [
+                "*"
+            ]
+        },
+        {
+            "Sid": "S3AccessForWorkshopBuckets",
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject",
+                "s3:ListBucket",
+                "s3:GetBucketLocation",
+                "s3:CreateBucket"
+            ],
+            "Resource": [
+                "arn:aws:s3:::workshop*",
+                "arn:aws:s3:::quicksight-workshop*",
+                "arn:aws:s3:::aws-quicksight-*"
+            ]
+        },
+        {
+            "Sid": "IAMRoleManagementForQuickSight",
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetRole",
+                "iam:ListRoles",
+                "iam:GetPolicy",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListPolicies",
+                "iam:GetPolicyVersion",
+                "iam:ListPolicyVersions"
+            ],
+            "Resource": [
+                "arn:aws:iam::*:role/aws-quicksight-*",
+                "arn:aws:iam::*:role/service-role/aws-quicksight-*",
+                "arn:aws:iam::*:role/QuickSight*",
+                "arn:aws:iam::*:policy/QuickSight*",
+                "arn:aws:iam::*:policy/service-role/QuickSight*",
+                "arn:aws:iam::*:policy/AWSQuickSightS3Policy",
+                "arn:aws:iam::*:policy/service-role/AWSQuickSight*"
+            ]
+        },
+        {
+            "Sid": "PassRoleToQuickSight",
+            "Effect": "Allow",
+            "Action": [
+                "iam:PassRole"
+            ],
+            "Resource": [
+                "arn:aws:iam::*:role/aws-quicksight-*",
+                "arn:aws:iam::*:role/service-role/aws-quicksight-*",
+                "arn:aws:iam::*:role/QuickSight*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "iam:PassedToService": "quicksight.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "CloudWatchLogsWriteAccess",
+            "Effect": "Allow",
+            "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:DescribeLogStreams"
+            ],
+            "Resource": [
+                "arn:aws:logs:*:*:log-group:/aws/quicksight/*",
+                "arn:aws:logs:*:*:log-group:/workshop/*"
+            ]
+        },
+        {
+            "Sid": "CloudWatchReadAccess",
+            "Effect": "Allow",
+            "Action": [
+                "logs:DescribeLogGroups",
+                "cloudwatch:GetMetricData"
+            ],
+            "Resource": [
+                "*"
+            ]
+        },
+        {
+            "Sid": "AWSMCPServerOAuthSignIn",
+            "Effect": "Allow",
+            "Action": [
+                "signin:AuthorizeOAuth2Access",
+                "signin:CreateOAuth2Token"
+            ],
+            "Resource": [
+                "*"
+            ]
+        },
+        {
+            "Sid": "KMSReadAccess",
+            "Effect": "Allow",
+            "Action": [
+                "kms:DescribeKey",
+                "kms:ListKeys",
+                "kms:ListAliases"
+            ],
+            "Resource": [
+                "*"
+            ]
+        },
+        {
+            "Sid": "KMSDecryptWorkshopManagedKeys",
+            "Effect": "Allow",
+            "Action": [
+                "kms:Decrypt"
+            ],
+            "Resource": [
+                "*"
+            ],
+            "Condition": {
+                "ForAnyValue:StringLike": {
+                    "kms:ResourceAliases": [
+                        "alias/aws/secretsmanager",
+                        "alias/aws/s3",
+                        "alias/aws/dynamodb"
+                    ]
+                },
+                "StringLike": {
+                    "kms:ViaService": [
+                        "secretsmanager.*.amazonaws.com",
+                        "s3.*.amazonaws.com",
+                        "dynamodb.*.amazonaws.com"
+                    ]
+                }
+            }
+        }
+    ]
+}

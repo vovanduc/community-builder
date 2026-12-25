@@ -9,13 +9,17 @@ Ngày 2026-12-25, anh Đức yêu cầu đăng series lên AWS Builder Center ("
 | 3 | [Three permission mistakes](https://builder.aws.com/content/3NxKtuLdqpuyyWFsdJ7Isf2E8lV/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-eventbridge-step-functions-and-sns) |
 | 4 | [Semantic search in 13 ms](https://builder.aws.com/content/3NxL76cZHXy16sVWrnMrgOFkmsz/semantic-search-in-13-ms-with-no-aws-account-s3-vectors-on-aws-emulator-and-the-one-thing-it-cant-fake-bedrock-embeddings) |
 | 5 | [123 drone positions in, 9 stored](https://builder.aws.com/content/3NxPDruxw0etAgFnZHqNqE14SQT/123-drone-positions-in-9-stored-iot-core-and-location-geofences-on-aws-emulator-and-the-iot-action-that-does-nothing) |
-| 6–8 | đang đăng; Builder Center giới hạn khoảng 4 bài mới mỗi giờ |
+| 6 | [A job abort cancels only the robot that hadn't started](https://builder.aws.com/content/3NxT2QtL3m0leJSTPBP90V6LAyv/a-job-abort-cancels-only-the-robot-that-hadnt-started-an-ota-rollout-to-5-robots-with-iot-jobs-on-aws-emulator-and-four-places-it-differs-from-the-docs) |
+| 7 | [One event from 61 Kinesis records](https://builder.aws.com/content/3NxTFHLpj9rr7IIsD3GIS0Crbhj/one-event-from-61-kinesis-records-still-one-after-two-replays-a-pipeline-with-locked-evidence-and-human-review-on-aws-emulator) |
+| 8 | [6 good payments hit the dead-letter queue](https://builder.aws.com/content/3NxTT7cO9Fa3fGavFRtQ3b1dG0E/6-good-payments-hit-the-dead-letter-queue-without-running-once-sqs-batches-on-aws-emulator) |
+
+Phần 1–4 đăng trước 14:29 (giờ Việt Nam), lúc gặp hộp thoại giới hạn tạo bài. Phần 5 lên khoảng 15:00. Phần 6–8 lên trong khoảng 15:21–15:37 (job kết thúc sau 1.549 giây kể từ 15:11). Script đăng tự chờ 10 phút mỗi lần gặp giới hạn.
 
 ## Kiểm chứng
 - Nội dung lấy từ `body_markdown` của bài DEV.to (API `/api/articles/me/published`), bỏ front matter. Mỗi khối mermaid được thay bằng PNG tương ứng trong `aws-emulator-labs/docs/diagrams/`. Builder Center chỉ nhận ảnh tải lên qua nút "Insert image" và biến ảnh động thành ảnh tĩnh, nên mỗi GIF terminal được thay bằng khung cuối, kèm link tới GIF trên GitHub. Ảnh bìa là ảnh bìa X 5:2, đệm thành 1200×675.
 - Trước mỗi lần đăng, trang Preview tải được đủ ảnh (`naturalWidth > 0`), gồm ảnh bìa cùng 3–4 ảnh trong bài. Phần 1 có 18 khối code, 4 bảng và 20 mục h2, khớp với bản DEV.to.
 - Trang công khai của phần 1 trả HTTP 200 khi chưa đăng nhập, có `rel="canonical"` trỏ về bản DEV.to.
-- Phần 1–4: trong trình duyệt, trang bài có mục "This post on other sites" với đủ 3 link (kiểm bằng `a[href=...]`). Phần 5 có mục này ngay khi đăng.
+- Cả 8 phần: trong trình duyệt, trang bài có mục "This post on other sites" với đủ 3 link DEV.to, Viblo, X Article (kiểm bằng `a[href=...]`). Phần 5–8 còn được kiểm `link[rel=canonical]` trỏ đúng bản DEV.to. Phần 1–4 được thêm mục này bằng Edit sau khi đăng; phần 5–8 có sẵn lúc đăng.
 
 ## Tác động
 Phần 1 có 4 bình luận ngắn trong vòng vài phút sau khi đăng ("Nice!!", "Good.", "Insightful", "Nice").
