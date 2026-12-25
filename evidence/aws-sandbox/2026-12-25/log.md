@@ -13,6 +13,7 @@ Mục đích: lấy bằng chứng cho bài "8 giờ AWS thật, không cần th
 | 15:27–15:28 | Mở AWS Console từ trang sự kiện, gõ "Quick" vào ô tìm kiếm | Console Home `us-east-1`; mục "AWS Quick" dẫn tới `quicksight.aws.amazon.com`, tài khoản Quick có sẵn tên `QuickSight-Workshop-<acct>-us-east-1-…` (ảnh 02–05) |
 | 15:29–15:33 | Tạo connector AWS MCP Server trong AWS Quick | Xem mục dưới (ảnh 06–21) |
 | 15:33–15:37 | Hai câu hỏi trong chat Quick | Xem mục dưới (ảnh 22–26) |
+| 15:52–15:56 | Phần 4 chạy lại với embedding Titan v2 thật | Xem mục cuối (`bge-vs-titan-run1.txt`, `bge-vs-titan-run2.txt`) |
 
 ## Quyền của role trong sandbox (lệnh chỉ đọc, `probe-readonly.txt`)
 Role `WSParticipantRole` có 3 policy: `IAMReadOnlyAccess` (AWS quản lý), `ws-default-policy` và `iam_policy-0` (policy riêng của workshop; nội dung đã che số tài khoản ở `policy-ws-default.json`, `policy-workshop.json`).
@@ -36,6 +37,23 @@ Làm theo module "Connecting to the AWS MCP Server" của workshop.
    - Đọc: `aws___get_regional_availability`, `aws___retrieve_skill`, `aws___visualize`, `aws___search_documentation`, `aws___read_documentation`, `aws___list_regions`, `aws___get_tasks`.
    - Ghi: `aws___get_presigned_url`, `aws___run_script` (Python với boto3 trong môi trường cô lập, "No network"), `aws___report_feedback`, `aws___visualize_render`.
 5. Bấm Continue rồi Done: "Created AWS MCP Server", trạng thái "Connected and ready to use with your agents", mặc định "Always ask" cho cả hai nhóm (ảnh 21).
+
+## Phần 4 với embedding thật: BGE local và Titan v2 trong sandbox (15:52–15:56)
+Script `aws-emulator-labs/04-semantic-search/bedrock_compare.py`. Emulator 1.0.1344 chạy ở port 9341, lab 04 deploy bằng `./deploy.sh` như cũ (BGE small 384 chiều, index `products`). Script tạo thêm index `products-titan` (1024 chiều, cosine) trên S3 Vectors của emulator, gọi `amazon.titan-embed-text-v2:0` thật ở `us-east-1` bằng credential sandbox (truyền qua biến `SANDBOX_*`, endpoint và CA bundle ghi rõ để không đi qua cấu hình emulator), rồi hỏi cả hai index bằng `QueryVectors` trực tiếp. Lambda của lab không dùng ở đây, vì sandbox không cho Lambda.
+
+8 câu hỏi và đáp án mong đợi được viết trong script trước lần chạy đầu: 3 câu của test phần 4, cộng 5 câu mới.
+
+| Đo | BGE small (local CPU) | Titan v2 (Bedrock thật) |
+|---|---|---|
+| Sản phẩm mong đợi nằm trong top 3 | 8/8 | 8/8 |
+| Sản phẩm mong đợi đứng thứ nhất | 6/8 | 7/8 |
+| Embedding cho câu hỏi, trung vị | 13 ms (lần 1), 15 ms (lần 2) | 372 ms, 356 ms (từ máy ở Việt Nam tới `us-east-1`) |
+| Embedding 40 sản phẩm | 126 ms lúc deploy | 16.448 ms, 15.630 ms (mỗi sản phẩm một lần `InvokeModel`, gọi tuần tự) |
+| Token | không tính | 876 cho danh mục, 953 tổng cả 8 câu hỏi |
+
+- Chỗ khác nhau: "shoes for muddy forest paths": BGE xếp `trail-runners` trước `hiking-boots`, Titan xếp `hiking-boots` thứ nhất. "sleep warm under the stars in the mountains": BGE xếp `throw-blanket` trước `sleeping-bag`, Titan xếp `sleeping-bag` thứ nhất. "light to see the trail at night": BGE xếp `headlamp` thứ nhất, Titan xếp `trail-runners` trước `headlamp`.
+- Khoảng cách cosine của hai model không so với nhau được (BGE 0,28–0,44; Titan 0,56–0,88); chỉ so thứ hạng.
+- Hai lần chạy cho cùng top 3 và cùng khoảng cách tới 3 chữ số thập phân.
 
 ## Hai câu hỏi trong chat Quick (15:33–15:37)
 - Câu 1 (ảnh 22–23): "Using the AWS MCP Server, check whether Amazon Bedrock, AWS Lambda and Amazon S3 Vectors are available in ap-southeast-1 (Singapore)…". Quick "Loaded 1 skill, used 3 tools" (3 lần `aws___get_regional_availability`), không hỏi duyệt. Kết quả: cả ba có ở `ap-southeast-1`; S3 Vectors không có trong danh sách dịch vụ nên Quick kiểm theo operation ("All 24 of its operations are available").

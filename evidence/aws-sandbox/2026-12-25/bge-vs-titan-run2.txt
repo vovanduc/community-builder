@@ -1,0 +1,39 @@
+Titan v2 (1024 dims): embedded 40 items in 15630 ms (391 ms each, one InvokeModel per item), 876 input tokens
+
+'shoes for muddy forest paths'  expected one of ['hiking-boots']
+  BGE   hit  trail-runners 0.277, hiking-boots 0.323, rain-boots 0.345
+  Titan hit  hiking-boots 0.556, rain-boots 0.619, trail-runners 0.624
+
+'something to keep my drink cold on a hot day'  expected one of ['insulated-bottle']
+  BGE   hit  insulated-bottle 0.280, humidifier 0.353, gooseneck-kettle 0.378
+  Titan hit  insulated-bottle 0.765, humidifier 0.818, pour-over-dripper 0.836
+
+'a quiet way to listen to music on a long flight'  expected one of ['nc-headphones']
+  BGE   hit  nc-headphones 0.325, bt-speaker 0.332, studio-mic 0.394
+  Titan hit  nc-headphones 0.782, bt-speaker 0.846, air-purifier 0.848
+
+'gift for someone who wants better morning brews'  expected one of ['burr-grinder', 'french-press', 'gooseneck-kettle', 'pour-over-dripper']
+  BGE   hit  pour-over-dripper 0.352, french-press 0.354, gooseneck-kettle 0.356
+  Titan hit  pour-over-dripper 0.828, french-press 0.844, insulated-bottle 0.864
+
+'light to see the trail at night'  expected one of ['headlamp']
+  BGE   hit  headlamp 0.348, desk-lamp 0.407, daypack 0.426
+  Titan hit  trail-runners 0.718, headlamp 0.750, running-watch 0.822
+
+'my back hurts after long hours at the computer'  expected one of ['ergonomic-chair', 'standing-desk']
+  BGE   hit  ergonomic-chair 0.341, foam-roller 0.414, standing-desk 0.438
+  Titan hit  ergonomic-chair 0.671, monitor-arm 0.849, laptop-backpack 0.851
+
+'stay dry walking to work in a downpour'  expected one of ['rain-boots']
+  BGE   hit  rain-boots 0.305, daypack 0.382, hiking-boots 0.385
+  Titan hit  rain-boots 0.577, hiking-boots 0.651, sport-earbuds 0.865
+
+'sleep warm under the stars in the mountains'  expected one of ['sleeping-bag']
+  BGE   hit  throw-blanket 0.391, sleeping-bag 0.403, two-person-tent 0.427
+  Titan hit  sleeping-bag 0.797, headlamp 0.869, nc-headphones 0.878
+
+hits in top 3: BGE 8/8, Titan 8/8
+expected item ranked first: BGE 6/8, Titan 7/8
+distances are cosine on each model's own vectors; compare ranks, not numbers across models
+query embedding, median: BGE 15 ms (local CPU), Titan 356 ms (us-east-1 round trip from this machine)
+Titan input tokens in total: 953
