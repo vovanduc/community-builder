@@ -29,7 +29,7 @@ Anh Đức yêu cầu ngày 2026-12-21: mọi bài sau làm đúng như series A
 10. **Phân phối và ghi bằng chứng.**
     - Viblo (VI): sơ đồ phải là ảnh PNG, cuối bài link về bản DEV.to. Trình soạn (`viblo.asia/publish/post`): ô `input[placeholder="Tiêu đề"]`; nội dung đặt bằng `document.querySelector('.CodeMirror').CodeMirror.setValue(body)`; tag gõ từng cái vào `input[placeholder^="Gắn thẻ"]` rồi Enter, xóa ô trước mỗi tag (chữ còn sót sẽ dính vào tag sau, vd. `pythontesting`). Bảng "Xuất bản bài viết" chọn sẵn **Chỉ mình tôi**: phải bấm "Công khai" trước khi bấm "Xuất bản". (2026-12-24, phần 8)
     - X: Article với ảnh bìa 5:2, cùng video và thread theo [x-publish](x-publish.md).
-    - AWS Builder Center: đăng tay cho các bài AWS.
+    - AWS Builder Center: đăng tay cho các bài AWS. Đăng nhập nằm trong trình duyệt nhúng của Orca (profile Default, tài khoản "Duc Vo", hồ sơ `@duc`), điều khiển bằng `orca` CLI. Create → Article mở `https://builder.aws.com/create/content`, gồm ô Title, Description (bắt buộc), công tắc Markdown, ảnh bìa, Tags (tối đa 5), và mục More options có Canonical URL cùng Series. Đặt Canonical URL về bài DEV.to và gom các phần vào một Series. Mở trình soạn mà không nhập gì thì không tạo nháp (kiểm 2026-12-25 tại `/profile/content?tab=draft`).
     - Ghi URL vào `evidence/blog/`, `evidence/index.md`, `content/index.md`, `progress.md` và `feature_list.json`. Chạy `./init.sh` rồi commit.
 
 # Liên quan

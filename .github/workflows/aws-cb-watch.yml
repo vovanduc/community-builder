@@ -1,0 +1,40 @@
+name: aws-cb-watch
+
+# Opens one issue when the AWS Community Builders page no longer shows only
+# "Join the waitlist". GitHub emails the repo owner about the new issue.
+on:
+  schedule:
+    - cron: "17 1,13 * * *" # 08:17 and 20:17 GMT+7
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          set +e
+          python3 checks/aws_cb_watch.py > out.txt
+          code=$?
+          cat out.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" -ne 2 ]
+      - if: steps.check.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="AWS Community Builders: nút đăng ký trên trang đã đổi"
+          if [ -n "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[].number')" ]; then
+            echo "issue already open"; exit 0
+          fi
+          { echo "Trang https://builder.aws.com/community/community-builders không còn chỉ có nút \"Join the waitlist\". Có thể đơn đã mở, hoặc trang đổi giao diện: mở trang kiểm tra bằng mắt."
+            echo; echo '```'; cat out.txt; echo '```'
+            echo; echo "Khi điền đơn: chọn region APJ (xem roadmap/aws-community-builders-2027-application.md)."
+          } > body.md
+          gh issue create --title "$title" --body-file body.md

@@ -6,7 +6,7 @@
 
 | Chương trình | Cơ chế | Nhịp mở đơn (tham khảo) | Trạng thái hiện tại | Nguồn | Xác minh |
 |---|---|---|---|---|---|
-| **AWS Community Builders** | Nộp đơn, xét 1 lần/năm | Mở tuần đầu tháng 1, cửa ~2 tuần (đợt 2026 đóng 21/01/2026) → dự kiến đợt sau: **đầu tháng 1/2027** | Đã vào waitlist (2026-07-16) — chờ email báo mở đơn | https://builder.aws.com/community/community-builders | ✅ Đã đọc trang + xác nhận waitlist (2026-07-16) |
+| **AWS Community Builders** | Nộp đơn, xét 1 lần/năm | Mở tuần đầu tháng 1, cửa ~2 tuần (đợt 2026 đóng 21/01/2026) → dự kiến đợt sau: **đầu tháng 1/2027** | Đã vào waitlist (2026-07-16) — chờ email báo mở đơn. Theo dõi tự động từ 2026-12-25: GitHub Actions `aws-cb-watch` chạy `checks/aws_cb_watch.py` lúc 08:17 và 20:17 (GMT+7), mở issue khi nút "Join the waitlist" đổi | https://builder.aws.com/community/community-builders | ✅ Đã đọc trang + xác nhận waitlist (2026-07-16); trang vẫn là waitlist (2026-12-25) |
 | **Google Cloud Champion Innovators** | Nộp đơn theo hạng mục kỹ thuật GCP | Xét định kỳ trong năm | Kiểm tra trang | https://cloud.google.com/innovators | ⚠️ Cần xác nhận lịch |
 | **CNCF Ambassador** | Nộp đơn | Thường ~2 đợt/năm (VD nửa đầu & cuối năm) | Kiểm tra trang | https://www.cncf.io/people/ambassadors/ | ⚠️ Nhịp theo trí nhớ — cần xác nhận |
 | **HashiCorp Ambassador** | Nộp đơn | Thường mở hằng năm (thường cuối năm/đầu năm) | Kiểm tra trang | https://www.hashicorp.com/community/ambassadors | ⚠️ Cần xác nhận lịch |

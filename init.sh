@@ -62,6 +62,7 @@ fi
 echo "== 6. Cited view counts have a dated evidence record =="
 if command -v python3 >/dev/null; then
   python3 checks/cited_figures.py || fail=1
+  python3 checks/aws_cb_watch.py --self-test || fail=1
 else
   echo "  MISSING python3 — install python3, then rerun ./init.sh"
   fail=1
