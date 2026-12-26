@@ -40,25 +40,25 @@
 
 ### Task 3: README lab 04
 **Files:** sửa `aws-emulator-labs/04-semantic-search/README.md`.
-- [ ] Thêm mục "Real Titan embeddings (optional)": cần tài khoản AWS cho phép `bedrock:InvokeModel` ở `us-east-1`; cách truyền credential qua `SANDBOX_*`; mô hình lai (embedding tới AWS, vector ở emulator); bảng kết quả lấy từ `run3`; ghi chú độ trễ đo từ máy khách.
-- [ ] Thêm dòng `bedrock_compare.py` vào bảng file của README.
+- [x] Thêm mục "Real Titan embeddings (optional)": cần tài khoản AWS cho phép `bedrock:InvokeModel` ở `us-east-1`; cách truyền credential qua `SANDBOX_*`; mô hình lai (embedding tới AWS, vector ở emulator); bảng kết quả lấy từ `run3`; ghi chú độ trễ đo từ máy khách.
+- [x] Thêm dòng `bedrock_compare.py` vào bảng file của README.
 
 ### Task 4: Ảnh và sơ đồ
 **Files:** tạo `content/x/2026-12-25-aws-sandbox/` (ảnh đã che), `docs/diagrams/` của lab (PNG sơ đồ).
-- [ ] Chọn tối đa 4 ảnh từ `raw-shots/`: trang Event dashboard (8 giờ, `us-east-1`, khung "AWS account access"), một ảnh lỗi AccessDenied hoặc bảng quyền (dùng ảnh terminal tự dựng thay vì ảnh Console nếu dễ che hơn). Che bằng `ffmpeg drawbox`; xem lại từng ảnh bằng mắt (Review Focus 4).
-- [ ] Ảnh bảng thứ hạng 8 câu hỏi dựng từ `run3` (terminal hoặc HTML chụp lại).
-- [ ] Sơ đồ mermaid mô hình lai, render PNG cho Viblo và Builder Center như các phần trước (trong nhãn mermaid, `#` mở mã ký tự: viết `#35;`, xem [knowledge/log.md](../../knowledge/log.md) mục 2026-12-24).
+- [x] Chọn tối đa 4 ảnh từ `raw-shots/`: trang Event dashboard (8 giờ, `us-east-1`, khung "AWS account access"), một ảnh lỗi AccessDenied hoặc bảng quyền (dùng ảnh terminal tự dựng thay vì ảnh Console nếu dễ che hơn). Che bằng `ffmpeg drawbox`; xem lại từng ảnh bằng mắt (Review Focus 4).
+- [x] Ảnh bảng thứ hạng 8 câu hỏi dựng từ `run3` (terminal hoặc HTML chụp lại).
+- [x] Sơ đồ mermaid mô hình lai, render PNG cho Viblo và Builder Center như các phần trước (trong nhãn mermaid, `#` mở mã ký tự: viết `#35;`, xem [knowledge/log.md](../../knowledge/log.md) mục 2026-12-24).
 
 ### Task 5: Nháp EN + VI
 **Files:** tạo `content/drafts/2026-12-25-aws-sandbox-bedrock-en.md`, `content/drafts/2026-12-25-aws-sandbox-bedrock-vi.md`.
-- [ ] Theo dàn bài 6 mục của spec. Tiêu đề chọn từ hai phương án trong spec. Đoạn mở dẫn câu lỗi 424 của phần 4 và link phần 4 (DEV.to và Builder Center).
-- [ ] Số liệu chỉ lấy từ `run3`/`run4`, `probe-readonly.txt`, hai file policy và `terms.md`. Mỗi câu về quyền nêu đúng operation. Nêu trường hợp Titan xếp sai. Một câu nói rõ đây không phải benchmark.
-- [ ] Không nhắc AWS Quick / MCP. Không nêu giá. Không hứa bài sau.
-- [ ] `python3 checks/ai_tells.py <EN>` sạch; VI qua `vi_scan.py` như phần 8.
-- [ ] Cuối nháp có khối "Nguồn số liệu" liệt kê file bằng chứng và URL docs.
+- [x] Theo dàn bài 6 mục của spec. Tiêu đề chọn từ hai phương án trong spec. Đoạn mở dẫn câu lỗi 424 của phần 4 và link phần 4 (DEV.to và Builder Center).
+- [x] Số liệu chỉ lấy từ `run3`/`run4`, `probe-readonly.txt`, hai file policy và `terms.md`. Mỗi câu về quyền nêu đúng operation. Nêu trường hợp Titan xếp sai. Một câu nói rõ đây không phải benchmark.
+- [x] Không nhắc AWS Quick / MCP. Không nêu giá. Không hứa bài sau.
+- [x] `python3 checks/ai_tells.py <EN>` sạch; VI qua `vi_scan.py` như phần 8.
+- [x] Cuối nháp có khối "Nguồn số liệu" liệt kê file bằng chứng và URL docs.
 
 ### Task 6: Soát độc lập
-- [ ] Reviewer khác họ (GPT-6.1 Sol) đối chiếu từng con số và từng câu về quyền với file bằng chứng, kiểm link HTTP 200, kiểm ảnh không lộ thông tin. Sửa theo góp ý; ghi những điểm đã sửa vào `log.md`.
+- [x] Reviewer khác họ (GPT-6.1 Sol) đối chiếu từng con số và từng câu về quyền với file bằng chứng, kiểm link HTTP 200, kiểm ảnh không lộ thông tin. Sửa theo góp ý; ghi những điểm đã sửa vào `log.md`.
 
 ### Task 7: Đăng (sau khi anh Đức duyệt preview)
 - [ ] Builder Center trước: không đặt Canonical URL; tag gợi ý `amazon-bedrock`, `amazon-s3-vectors`, `vector-search`, `generative-ai`, `python`; series riêng hoặc không series (chốt khi đăng); ảnh qua "Insert image"; mục "This post on other sites" thêm sau khi các bản khác lên.

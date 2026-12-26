@@ -70,3 +70,12 @@ Kiểm thêm:
 ## Hai câu hỏi trong chat Quick (15:33–15:37)
 - Câu 1 (ảnh 22–23): "Using the AWS MCP Server, check whether Amazon Bedrock, AWS Lambda and Amazon S3 Vectors are available in ap-southeast-1 (Singapore)…". Quick "Loaded 1 skill, used 3 tools" (3 lần `aws___get_regional_availability`), không hỏi duyệt. Kết quả: cả ba có ở `ap-southeast-1`; S3 Vectors không có trong danh sách dịch vụ nên Quick kiểm theo operation ("All 24 of its operations are available").
 - Câu 2 (ảnh 24–26, script ở `quick-q2-run-script.txt`): yêu cầu kiểm chỉ đọc policy của `WSParticipantRole`, `lambda list_functions` và `bedrock list_foundation_models`. Quick "Used 2 tools": lần `aws___run_script` đầu lỗi `NameError: name 'boto3' is not defined`, lần hai chạy được. Trên lần hai có dòng **"Smart approvals approved this"**: chế độ "Smart" của Quick tự duyệt script, nên không có bước hỏi người dùng dù connector để "Always ask". Kết quả khớp lệnh CLI ở trên: IAM đọc được (3 policy), Lambda và Bedrock list bị `AccessDeniedException` "because no identity-based policy allows".
+
+## Soát độc lập bản nháp (2026-12-26)
+Reviewer GPT-6.3 Astra đối chiếu hai bản nháp, README lab 04 và ba hình với bằng chứng trong thư mục này. Số đo và giải thích IAM khớp. Các điểm đã sửa ở cả bản EN và VI:
+- Câu "truy vấn vẫn ở emulator" sai: tên, mô tả sản phẩm và nội dung câu hỏi được gửi tới Bedrock dạng văn bản.
+- Request không phải bản y hệt phần 4 (phần 4 dùng 256 chiều và văn bản khác), chỉ cùng cấu trúc.
+- Thêm ngày đọc FAQ, định danh bản ONNX của BGE và sha256 của catalog.
+- "Workshop khác sẽ có bộ quyền khác" đổi thành "có thể". Nhánh key hết hạn ghi rõ là mới thử với key sai.
+
+Bài không dùng ảnh Workshop Studio (theo ràng buộc trong [terms.md](terms.md)), chỉ dùng hình terminal dựng từ `bge-vs-titan-run3.txt` và hai sơ đồ. Tên workshop được nêu một lần, vì quyền của role phụ thuộc vào workshop.
