@@ -10,6 +10,8 @@ Chạy:
 
 Nội dung của từng phần (tiêu đề, số liệu, cảnh, chú thích) nằm trong `content.mjs`. Bố cục và màu nằm trong `scenes.mjs`. Bài mới thì thêm một mục vào `content.mjs`.
 
+Mục không có `term` (không có clip terminal) thì cần `ranks`: video dùng bảng so sánh thay cảnh terminal. `tag` và `hub` đổi nhãn đầu và nơi đăng cho bài ngoài series (xem mục 9, chạy với `XMEDIA_OUT` là đường dẫn tuyệt đối của `content/x`).
+
 Biến môi trường:
 - `XMEDIA_OUT`: thư mục đầu ra. Mặc định là `content/x/2026-12-21-aws-emulator`.
 - `XMEDIA_CLIPS`: thư mục chứa clip terminal. Mặc định là `~/Code/aws-emulator-labs/docs/media`.

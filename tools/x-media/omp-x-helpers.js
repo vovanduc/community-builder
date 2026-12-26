@@ -79,7 +79,7 @@ export async function setup(browser) {
   };
 
   G.xBuildArticle = async (part) => {
-    const dir = ROOT + part + "/";
+    const dir = dirOf(part);
     const { title, segs } = await G.xParse(dir);
     if (title.length > 100) throw new Error("title too long " + title.length);
     await tab.goto("https://x.com/compose/articles"); await sleep(4000);
@@ -178,7 +178,7 @@ export async function setup(browser) {
     await G.xCompose(text, null, null); return G.xSend();
   };
   G.xPostsSpec = async (part) => {
-    const md = await Bun.file(ROOT + part + "/posts.md").text();
+    const md = await Bun.file(dirOf(part) + "posts.md").text();
     const sec = (h) => md.split(/\n## /).find(s => s.startsWith(h));
     const blocks = (s) => [...s.matchAll(/```\n([\s\S]*?)\n```/g)].map(m => m[1]);
     const s2 = sec("2 ·"), s3 = sec("3 ·");
@@ -243,7 +243,7 @@ export async function setup(browser) {
     const postA = G.xSafe(sp.postA), reply1 = G.xSafe(sp.reply1.replace("[Article link]", article)), vi = G.xSafe(sp.vi);
     for (const [k, v] of Object.entries({ postA, reply1, vi })) if (G.xLen(v) > maxLen) throw new Error(`${part} ${k} is ${G.xLen(v)} > ${maxLen}; shorten it in posts.md`);
     await tab.goto("https://x.com/compose/post"); await sleep(4000);
-    await G.xCompose(postA, ROOT + part + "/video-16x9.mp4", "video/mp4");
+    await G.xCompose(postA, dirOf(part) + "video-16x9.mp4", "video/mp4");
     out.postA = await G.xSend() || await G.xFindMine(postA, "");
     if (!out.postA) throw new Error("Post A not found; check the profile before retrying");
     await sleep(3000);

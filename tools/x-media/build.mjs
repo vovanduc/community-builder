@@ -4,7 +4,7 @@ import os from 'os';
 import { execFileSync, spawnSync } from 'child_process';
 import { launch, C, OUT } from './lib.mjs';
 import { P } from './content.mjs';
-import { SZ, LAY, titleScene, endScene, diagramScene, cardScene, termBgHTML, termCapHTML, coverHTML } from './scenes.mjs';
+import { SZ, LAY, titleScene, endScene, diagramScene, cardScene, ranksScene, termBgHTML, termCapHTML, coverHTML } from './scenes.mjs';
 
 const MEDIA = process.env.XMEDIA_CLIPS || path.join(process.env.HOME, 'Code/aws-emulator-labs/docs/media');
 const FPS = 30;
@@ -67,7 +67,7 @@ export async function buildVideo(browser, part, o) {
   const sc = { title: titleScene(part, o), diagram: diagramScene(part, o), card: cardScene(part, o), end: endScene(part, o) };
   const parts = {};
   for (const k of ['title', 'diagram']) parts[k] = await renderScene(browser, o, sc[k], work, k);
-  parts.term = await termScene(browser, part, o, work);
+  parts.term = P[part].term ? await termScene(browser, part, o, work) : await renderScene(browser, o, ranksScene(part, o), work, 'term');
   for (const k of ['card', 'end']) parts[k] = await renderScene(browser, o, sc[k], work, k);
   const order = ['title', 'diagram', 'term', 'card', 'end'];
   const final = `${OUT}/${P[part].slug}/video-${o === 'L' ? '16x9' : '9x16'}.mp4`;

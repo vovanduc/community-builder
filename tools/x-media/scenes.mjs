@@ -41,7 +41,7 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:${C.bg};color:${
 }
 
 function tagHTML(n) {
-  return `<div class="tag"><span>AWS EMULATOR SERIES · PART ${n}</span></div>`;
+  return `<div class="tag"><span>${esc(P[n].tag || `AWS EMULATOR SERIES · PART ${n}`)}</span></div>`;
 }
 const veils = (dur) => `<div class="veil v1"></div><div class="veil v2" style="--end:${(dur - 0.35).toFixed(2)}s"></div>`;
 const page = (o, css, body) => `<!doctype html><html><head><meta charset="utf-8"><style>${baseCSS(o)}${css}</style></head><body>${body}</body></html>`;
@@ -74,7 +74,7 @@ export function endScene(part, o) {
   const body = `${tagHTML(part)}
 <div class="k in" style="--d:.2s">CODE, SCRIPTS AND LOGS</div>
 <div class="repo in" style="--d:.4s">github.com/vovanduc/${L ? '' : '<br>'}<span>aws-emulator-labs</span></div>
-<div class="det in" style="--d:1.0s"><b>${esc(d.next)}</b><br>Release ${esc(d.release || 'v1.0.1344')}, Apple-silicon Mac, ${esc(d.date || '2026-12-21')}. Full write-up on DEV.to.</div>${veils(dur)}`;
+<div class="det in" style="--d:1.0s"><b>${esc(d.next)}</b><br>Release ${esc(d.release || 'v1.0.1344')}, Apple-silicon Mac, ${esc(d.date || '2026-12-21')}. Full write-up on ${esc(d.hub || 'DEV.to')}.</div>${veils(dur)}`;
   return { html: page(o, css, body), dur };
 }
 
@@ -125,6 +125,24 @@ export function diagramScene(part, o) {
   return { html: page(o, css, body), dur, setup };
 }
 
+// Which product each model ranked first; stands in for the terminal scene when a part has no clip.
+export function ranksScene(part, o) {
+  const d = P[part], L = o === 'L', dur = 11;
+  const css = `
+.rows{position:absolute;left:${LAY[o].pad}px;top:${L ? 150 : 200}px;width:${L ? 1728 : 960}px;display:flex;flex-direction:column;gap:${L ? 26 : 32}px}
+.r{background:${C.panel};border:2px solid ${C.line};border-radius:10px;padding:${L ? '28px 36px' : '32px 36px'}}
+.q{font:600 ${L ? 38 : 42}px/1.25 ${SANS};margin-bottom:16px}
+.m{display:grid;grid-template-columns:1fr 1fr;gap:28px;font:500 ${L ? 34 : 34}px/1.3 ${MONO}}
+.m small{display:block;font:600 ${L ? 20 : 24}px ${MONO};letter-spacing:.08em;color:${C.muted};margin-bottom:4px}
+.ok{color:${C.teal}}.bd{color:${C.red}}`;
+  const html = d.ranks.rows.map(([q, a, b, want], i) => {
+    const cell = (name, v) => `<div class="${v === want ? 'ok' : 'bd'}"><small>${name}</small>${esc(v)}</div>`;
+    return `<div class="r in" style="--d:${(0.4 + i * 2.4).toFixed(1)}s"><div class="q">${esc(q)}</div><div class="m">${cell('BGE SMALL, FIRST', a)}${cell('TITAN V2, FIRST', b)}</div></div>`;
+  }).join('');
+  const body = `${tagHTML(part)}<div class="rows">${html}</div><div class="cap fi" style="--d:7.4s">${esc(d.ranks.cap)}</div>${veils(dur)}`;
+  return { html: page(o, css, body), dur };
+}
+
 // Numbers / failure / cases cards.
 export function cardScene(part, o) {
   const d = P[part], L = o === 'L', k = d.card.kind;
@@ -137,7 +155,7 @@ function numbersCard(d, part, o, L) {
   const css = `
 .grid{position:absolute;left:${LAY[o].pad}px;top:${L ? 190 : 230}px;width:${L ? 1728 : 960}px;display:grid;grid-template-columns:${L ? '1fr 1fr' : '1fr'};gap:${L ? 36 : 28}px}
 .t{background:${C.panel};border:2px solid ${C.line};border-radius:10px;padding:${L ? '34px 44px' : '30px 40px'};display:flex;align-items:baseline;gap:${L ? 36 : 28}px}
-.t .n{font:700 ${L ? 100 : 92}px ${MONO};color:${C.amber};letter-spacing:-.03em;min-width:${L ? 330 : 290}px}
+.t .n{font:700 ${L ? 100 : 92}px ${MONO};color:${C.amber};letter-spacing:-.03em;min-width:${L ? 330 : 290}px;flex:none}
 .t .l{font:500 ${L ? 38 : 38}px/1.25 ${SANS}}`;
   const tiles = d.card.items.map((it, i) => `<div class="t in" style="--d:${(0.5 + i * 0.7).toFixed(1)}s"><span class="n">${esc(it[0])}</span><span class="l">${esc(it[1])}</span></div>`).join('');
   const body = `${tagHTML(part)}<div class="grid">${tiles}</div><div class="cap fi" style="--d:3.4s;${L ? '' : 'top:1560px;'}">${esc(d.card.cap)}</div>${veils(dur)}`;

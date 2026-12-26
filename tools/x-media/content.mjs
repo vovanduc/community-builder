@@ -380,4 +380,41 @@ export const P = {
   card: { kind: 'numbers', dur: 7.2, cap: 'Emulator figures, release 1.0.1344. They say nothing about AWS.',
     items: [['3→9', 'points of 9 from the batch, naive then fixed'], ['10→1', 'messages in the DLQ, naive then fixed'], ['20→10', 'points for one payment in the forced race'], ['12', 'points after 3 sends of one payment, both modes']] },
 },
+// Standalone article, not part of the series: build with XMEDIA_OUT=../../content/x
+9: {
+  n: 9, slug: '2026-12-26-aws-sandbox', release: 'v1.0.1344', date: '2026\u201112\u201125', hub: 'AWS Builder Center',
+  tag: 'AWS WORKSHOP SANDBOX',
+  title: 'Real Bedrock embeddings in a free AWS sandbox',
+  coverTitle: 'Real Bedrock embeddings in a free AWS workshop sandbox',
+  sub: 'Titan Text Embeddings V2 on AWS, vectors on AWS Emulator',
+  vsub: 'Titan Text Embeddings V2 runs on AWS. The vectors stay on AWS Emulator.',
+  stat: '8 h', statLabel: 'temporary AWS account, no credit card', statSize: 150, vStatSize: 170,
+  next: 'The script and the README are in the repo',
+  diagram: {
+    L: `flowchart LR
+  C["40 products<br/>8 queries"] --> P["bedrock_compare.py"]
+  P <-->|"384 floats"| B["BGE small<br/>local CPU model"]
+  P <-->|"1024 floats"| T["AWS sandbox<br/>Bedrock Titan V2"]
+  P --> V[("S3 Vectors<br/>on AWS Emulator<br/>two indexes")]`,
+    P: `flowchart TB
+  C["40 products, 8 queries"] --> P["bedrock_compare.py"]
+  P <-->|"384 floats"| B["BGE small<br/>local CPU"]
+  P <-->|"1024 floats"| T["AWS sandbox<br/>Bedrock Titan V2"]
+  P --> V[("S3 Vectors<br/>on AWS Emulator")]`,
+  },
+  stages: [
+    { show: ['C', 'P'], cap: 'One script embeds 40 products and 8 queries with two models' },
+    { show: ['B'], cap: 'BGE small runs on my Mac and returns 384 floats' },
+    { show: ['T'], cap: 'Titan V2 runs on real AWS, in a temporary workshop account, and returns 1024' },
+    { show: ['V'], cap: 'Each model gets its own S3 Vectors index. Every search runs on the emulator.' },
+  ],
+  ranks: { cap: 'They disagreed on first place 3 times in 8. Green is the product I expected.',
+    rows: [
+      ['shoes for muddy forest paths', 'trail-runners', 'hiking-boots', 'hiking-boots'],
+      ['sleep warm under the stars in the mountains', 'throw-blanket', 'sleeping-bag', 'sleeping-bag'],
+      ['light to see the trail at night', 'headlamp', 'trail-runners', 'headlamp'],
+    ] },
+  card: { kind: 'numbers', dur: 7.2, cap: '8 queries on 40 products. An illustration, not a benchmark.',
+    items: [['8/8', 'expected product in the top 3, both models'], ['6→7', 'of 8 ranked first, BGE then Titan'], ['362\u00a0ms', 'per query with Titan, Vietnam to us-east-1'], ['16\u00a0ms', 'per query with BGE on my Mac']] },
+},
 };
