@@ -1,12 +1,10 @@
 # Session Handoff
 
-**Last Updated:** 2026-12-25
+**Last Updated:** 2026-12-26
 
-## Chốt phiên 2026-12-25
-Việc đang dở là bài về sandbox AWS miễn phí. Phần đo và phần điều khoản đã xong; phiên sau làm tiếp từ Task 3 (README lab 04) của [plan](docs/plans/2026-12-25-aws-sandbox-bedrock-embeddings.md). Tóm tắt và việc còn lại nằm ở mục «Recommended Next Step» của `progress.md`.
-- **Cần anh Đức:** ảnh gốc `raw-shots/` chỉ có ở máy đã chụp; link "Terms and Conditions" trên trang "Review and join" chưa được so với bản công khai ([terms.md](evidence/aws-sandbox/2026-12-25/terms.md), mục «Chưa có nguồn»); duyệt preview trước khi đăng.
-- **Rủi ro:** không chép nội dung workshop và không viết như thể AWS bảo trợ bài. Mọi ảnh phải che email và số tài khoản.
-- Trước khi làm lab ở máy khác: `git pull` repo `aws-emulator-labs`. Script so sánh nằm ở commit `f8b2ef4`.
+## Chốt phiên 2026-12-26
+Bài về sandbox AWS miễn phí đã đăng đủ Builder Center (bản gốc), DEV.to, Viblo và X ([bằng chứng](evidence/blog/2026-12-26-aws-sandbox-bedrock-embeddings.md)). Việc kế nằm ở mục «Recommended Next Step» của `progress.md`.
+- **Còn mở:** điều khoản trên trang "Review and join" chưa được so với bản công khai ([terms.md](evidence/aws-sandbox/2026-12-25/terms.md), mục «Chưa có nguồn»).
 
 ## Chốt phiên 2026-12-24 (tối)
 - **Phần 8 đã đăng 2026-12-24** trên DEV.to (`5355064`), Viblo (`Nj4vgjvvJ6r`) và X (Article `2136006725434302539` đang ghim, đủ Post A, post tiếng Việt, Post B, Thread C). AWS Builder Center: cả 8 phần đã đăng ngày 2026-12-25. Bằng chứng: `evidence/blog/2026-12-24-aws-emulator-part-8.md`.

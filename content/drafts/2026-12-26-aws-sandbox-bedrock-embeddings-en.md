@@ -2,7 +2,7 @@
 title: "Real Bedrock embeddings in a free AWS workshop sandbox"
 date: 2026-12-26
 topic: AI engineering × AWS — real Titan Text Embeddings V2 from a temporary workshop account, vectors on AWS Emulator, compared with a local model
-status: draft
+status: published
 serves: [aws-cb]
 canonical_hub: AWS Builder Center
 tags: [amazon-bedrock, amazon-s3-vectors, vector-search, generative-ai, python]

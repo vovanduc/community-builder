@@ -61,9 +61,9 @@
 - [x] Reviewer khác họ (GPT-6.1 Sol) đối chiếu từng con số và từng câu về quyền với file bằng chứng, kiểm link HTTP 200, kiểm ảnh không lộ thông tin. Sửa theo góp ý; ghi những điểm đã sửa vào `log.md`.
 
 ### Task 7: Đăng (sau khi anh Đức duyệt preview)
-- [ ] Builder Center trước: không đặt Canonical URL; tag gợi ý `amazon-bedrock`, `amazon-s3-vectors`, `vector-search`, `generative-ai`, `python`; series riêng hoặc không series (chốt khi đăng); ảnh qua "Insert image"; mục "This post on other sites" thêm sau khi các bản khác lên.
-- [ ] DEV.to: `canonical_url` = URL Builder Center. Viblo: link về Builder Center. X: gói theo [x-publish](../../knowledge/runbooks/x-publish.md).
-- [ ] Ghi URL vào `evidence/blog/`, `evidence/index.md`, `content/index.md`, `progress.md`; `./init.sh`; commit, push.
+- [x] Builder Center trước: không đặt Canonical URL; tag gợi ý `amazon-bedrock`, `amazon-s3-vectors`, `vector-search`, `generative-ai`, `python`; series riêng hoặc không series (chốt khi đăng); ảnh qua "Insert image"; mục "This post on other sites" thêm sau khi các bản khác lên.
+- [x] DEV.to: `canonical_url` = URL Builder Center. Viblo: link về Builder Center. X: gói theo [x-publish](../../knowledge/runbooks/x-publish.md).
+- [x] Ghi URL vào `evidence/blog/`, `evidence/index.md`, `content/index.md`, `progress.md`; `./init.sh`; commit, push.
 
 ## Báo cáo của worker
 Kết quả trước; lệnh đã chạy kèm output; câu nào chưa kiểm ghi là suy luận; quyết định điều phối viên có thể bác; không liệt kê diff từng file.

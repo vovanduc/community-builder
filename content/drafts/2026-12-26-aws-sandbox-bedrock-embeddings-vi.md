@@ -1,10 +1,10 @@
 ---
 title: "Lấy embedding Bedrock thật bằng sandbox AWS miễn phí của workshop"
 date: 2026-12-26
-status: draft
+status: published
 lang: vi
 platform: Viblo
-source_en: ""
+source_en: "https://builder.aws.com/content/3O0AKDpjFW9VGHYaLqkKExReGwB/real-bedrock-embeddings-in-a-free-aws-workshop-sandbox"
 tags: [aws, bedrock, ai, python]
 code_rev: "f8b2ef4"
 ---
