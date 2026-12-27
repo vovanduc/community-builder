@@ -1,6 +1,21 @@
 # Session Handoff
 
-**Last Updated:** 2026-12-26
+**Last Updated:** 2026-12-27
+
+## Việc chờ: đăng câu trả lời cho Ahmed (làm trên máy công ty)
+Shaik Mohammad Azlan Ahmed bình luận kỹ thuật dưới [phần 8 trên AWS Builder Center](https://builder.aws.com/content/3NxTT7cO9Fa3fGavFRtQ3b1dG0E/6-good-payments-hit-the-dead-letter-queue-without-running-once-sqs-batches-on-aws-emulator) và chưa được trả lời (kiểm 2026-12-27). Anh Đức sẽ nhờ agent đăng ngày 2026-12-28 trên máy công ty. Máy ở nhà chưa đăng nhập Builder Center trong Orca và không có key `devto` trong Keychain.
+
+- **Anh ấy hỏi gì:** sau khi sửa, worker trả `batchItemFailures` nên metric `Errors` của Lambda không tăng dù `b-3` hỏng cả 3 lần. Anh ấy khuyên đặt cảnh báo trên DLQ và hỏi có định biến dòng log `failed paymentId=` thành metric filter không.
+- **Cách đăng:** mở bài bằng trình duyệt Orca (tài khoản "Duc Vo"), bấm Reply dưới đúng bình luận của Ahmed. Trước khi đăng, kiểm chưa có trả lời nào của mình ở đó.
+- **Nội dung** (đã qua `checks/ai_tells.py`; nguồn: [metric của SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html), [metric của Lambda](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html)):
+
+> Good catch, and the post should have said it. Fixed mode catches the exception, so `Errors` never sees b-3. I'd page on the DLQ too.
+>
+> The metric filter: yes, but only as a warning. That log line prints once per attempt, so b-3 would count 3 times before it reaches the DLQ. It also needs my code to catch the error. A timeout never gets there. So the `Errors` alarm stays, for that case.
+>
+> There's also `FailedInvokeEventCount` on the event source mapping, which you turn on with `--metrics-config Metrics=EventCount`. The docs say that with partial batch responses on, it includes any event with a non-empty `BatchItemFailures`, and I can't tell from that wording whether it counts the failed messages or the whole batch. I haven't tried it. This lab has no alarms yet.
+>
+> Have you used it?
 
 ## Chốt phiên 2026-12-26
 Bài về sandbox AWS miễn phí đã đăng đủ Builder Center (bản gốc), DEV.to, Viblo và X ([bằng chứng](evidence/blog/2026-12-26-aws-sandbox-bedrock-embeddings.md)). Việc kế nằm ở mục «Recommended Next Step» của `progress.md`.

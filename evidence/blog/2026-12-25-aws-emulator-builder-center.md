@@ -24,5 +24,21 @@ Phần 1–4 đăng trước 14:29 (giờ Việt Nam), lúc gặp hộp thoại 
 ## Tác động
 Phần 1 có 4 bình luận ngắn trong vòng vài phút sau khi đăng ("Nice!!", "Good.", "Insightful", "Nice").
 
+Đếm ngày 2026-12-27 trên trang công khai (`likesCount` và `commentsCount` trong HTML của từng bài), gồm cả [bài sandbox Bedrock](2026-12-26-aws-sandbox-bedrock-embeddings.md): tổng 125 like và 19 bình luận.
+
+| Bài | Like | Bình luận |
+|---|---|---|
+| Phần 1 | 12 | 4 |
+| Phần 2 | 11 | 1 |
+| Phần 3 | 11 | 1 |
+| Phần 4 | 17 | 3 |
+| Phần 5 | 5 | 0 |
+| Phần 6 | 11 | 1 |
+| Phần 7 | 11 | 0 |
+| Phần 8 | 31 | 6 |
+| Sandbox Bedrock | 16 | 3 |
+
+Phần lớn bình luận chỉ có một hai từ. Hai bình luận có nội dung kỹ thuật đều ở phần 8: Shaik Mohammad Azlan Ahmed (metric `Errors` im sau khi dùng partial batch response, nên cảnh báo trên DLQ) và Thiago Zaneti (partial batch response dễ bị bỏ sót).
+
 ## Phục vụ
 AWS Community Builders (hạng mục Serverless): bài nằm trên kênh chính chủ của AWS, gắn với hồ sơ Builder ID mà AWS xem khi xét đơn.
