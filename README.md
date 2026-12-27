@@ -75,6 +75,7 @@ DEV.to article `4805499`. This table is generated from [`evidence/blog/devto-sta
 | 2026-11-30 | 54 | 0 | 0 |
 | 2026-12-07 | 54 | 0 | 0 |
 | 2026-12-14 | 54 | 0 | 0 |
+| 2026-12-21 | 54 | 0 | 0 |
 <!-- devto-stats:end -->
 
 Viblo, counted by hand on 2026-10-08 ([`evidence/blog/2026-10-06-stage-drop-part-1-viblo.md`](evidence/blog/2026-10-06-stage-drop-part-1-viblo.md)): 20 views, 0 points, 0 clips, 0 comments. Not rechecked after that date in this repo.
@@ -204,6 +205,7 @@ Bài DEV.to `4805499`. Bảng này sinh từ [`evidence/blog/devto-stats.csv`](e
 | 2026-11-30 | 54 | 0 | 0 |
 | 2026-12-07 | 54 | 0 | 0 |
 | 2026-12-14 | 54 | 0 | 0 |
+| 2026-12-21 | 54 | 0 | 0 |
 <!-- devto-stats:end -->
 
 Viblo, đếm tay ngày 2026-10-08 ([`evidence/blog/2026-10-06-stage-drop-part-1-viblo.md`](evidence/blog/2026-10-06-stage-drop-part-1-viblo.md)): 20 views, 0 points, 0 clips, 0 comments. Repo này không có lần đếm lại sau ngày đó.
