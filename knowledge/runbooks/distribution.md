@@ -33,7 +33,7 @@ verified: 2026-07-16 (web research — canonical support DEV/Hashnode/Medium, Vi
 ## 3. Kênh CHÍNH CHỦ hãng (spoke — tính bằng chứng trực tiếp cho danh hiệu)
 - **AWS:** viết trên **AWS Builder Center (builder.aws.com)** + trả lời **re:Post** → bằng chứng thẳng cho AWS Community Builders.
 - **Microsoft:** **Microsoft Tech Community blogs** + **Microsoft Q&A** → bằng chứng cho MVP.
-- **Google Cloud:** **Google Cloud Community** / **Medium – Google Cloud Community publication** + hoạt động **GDG** → bằng chứng cho Champion Innovators/GDE.
+- **Google Cloud:** **Google Cloud Community** / **Medium – Google Cloud Community publication** + hoạt động **GDG** → bằng chứng cho GDE.
 
 ## 4. Cộng đồng Việt Nam (spoke — đúng định vị "giúp dev Việt")
 - **Viblo** (viblo.asia) — nền tảng kỹ thuật lớn nhất của dev Việt, còn hoạt động mạnh (verify 2026-07).

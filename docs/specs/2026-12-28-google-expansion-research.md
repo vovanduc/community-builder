@@ -25,7 +25,7 @@ Cột "Người ở Việt Nam" chỉ ghi điều trang gốc nói. "Trang khôn
 | AI Riser Vietnam | Đợt 2026 đã xong, kết quả công bố 08/10/2026 [G10, nguồn báo] | Không thấy đợt 2027 | Chứng nhận, quà | Đợt 2026 dành cho người ở Việt Nam ([hồ sơ trong repo](../../roadmap/ai-riser-vietnam-2026.md), đọc 2026-07-18) |
 | Build with AI | Có, là chuỗi workshop do GDG tổ chức | Theo lịch từng nhóm | Học thực hành | "100+ countries" [G11]; Hà Nội có một buổi ngày 11/04/2026 [G11] |
 
-**Điều này đổi gì trong ghi chú của repo:** `knowledge/domain/google-programs.md`, `roadmap/application-calendar.md` và `knowledge/runbooks/distribution.md` còn coi Champion Innovators là chương trình riêng để hướng tới. Nay không còn nộp vào đó được. Tên này còn xuất hiện ở bảy file khác trong `knowledge/` và `roadmap/`. Em chưa sửa file nào vì ngoài phạm vi.
+**Điều này đổi gì trong ghi chú của repo:** `knowledge/domain/google-programs.md`, `roadmap/application-calendar.md` và `knowledge/runbooks/distribution.md` còn coi Champion Innovators là chương trình riêng để hướng tới. Nay không còn nộp vào đó được. Đã sửa ngày 2026-12-28, cùng các file khác trong `knowledge/` và `roadmap/` có nhắc tên này.
 
 **Trích nguyên văn:**
 - **[G1]** "The standard membership is available at no cost."; "The Google Developer Program is for all developers building with Google technologies or considering using Google services" ([FAQ](https://developers.google.com/profile/help/faq)). Credit nhỏ: "without adding a payment instrument", cần "a personal Google Account (`@gmail.com`) in good standing with an active Google Developer Program profile" ([Benefits](https://developers.google.com/profile/help/benefits)). [Điều khoản](https://developers.google.com/profile/terms) cũng không nhắc tới quốc gia.
@@ -155,8 +155,8 @@ Bốn điều phải viết cho công bằng:
 - **Emulator chạy trọn trên máy anh:** em mới đọc tài liệu, chưa chạy thử.
 - **Câu chính thức "không cần thẻ" cho emulator:** tài liệu chỉ nói không cần tạo dự án Firebase và không phát sinh chi phí với dự án `demo-`.
 
-## 8. Câu anh Đức cần quyết
+## 8. Quyết định của anh Đức (2026-12-28)
 
-1. **Anh chọn A, B hay C?** Em đề xuất B. Nếu anh đồng ý, em ghi một mục chờ trong `feature_list.json`, chưa bắt đầu làm.
-2. **Khi thể lệ Agents for Impact ra, anh có muốn xét dự thi không?** Em đề xuất chỉ đọc thể lệ, và mặc định bỏ qua nếu nó trùng lúc nộp đơn AWS.
-3. **Có cho em sửa các file còn ghi Champion Innovators là chương trình riêng không (10 file có nhắc tên này)?** Em đề xuất có.
+1. **Chọn phương án B:** đúng một bài so Amplify với Firestore, bắt đầu sau khi đã nộp đơn AWS Community Builders **và** đăng bài 4 của series màn hình bếp. Mục chờ: F014 trong `feature_list.json`.
+2. **Agents for Impact:** khi có thể lệ thì đọc và báo anh; mặc định bỏ qua nếu trùng lúc nộp đơn AWS. Theo dõi ở [lịch mở đơn](../../roadmap/application-calendar.md).
+3. **Champion Innovators:** sửa các file còn coi đây là chương trình riêng. Đã sửa ngày 2026-12-28.

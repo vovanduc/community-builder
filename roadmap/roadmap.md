@@ -27,7 +27,7 @@ Mỗi chủ đề đi qua 3 lớp, tái sử dụng cho **mọi** danh hiệu:
 
 ### Bậc 0 — Nền tảng (Tuần 1–4) · ĐẠT NGAY khi đăng ký
 - Lập portfolio công khai: **GitHub + blog + LinkedIn**.
-- Vào tầng miễn phí của cả 3 hãng: AWS Builder Center (+ **join waitlist** Community Builders), Google Cloud Innovators + GDG địa phương, Microsoft Learn/Q&A.
+- Vào tầng miễn phí của cả 3 hãng: AWS Builder Center (+ **join waitlist** Community Builders), Google Developer Program + GDG địa phương, Microsoft Learn/Q&A.
 - Chốt xương sống + định vị một câu.
 
 ### Bậc 1 — Khởi động content engine (Tháng 2–4)
@@ -40,7 +40,7 @@ Mỗi chủ đề đi qua 3 lớp, tái sử dụng cho **mọi** danh hiệu:
 Ưu tiên **AWS Community Builders** trước (điểm khởi đầu). Khi content engine đã đều, mở rộng có chủ đích:
 - **AWS Community Builders** (nộp *Serverless* tạm thời, chốt 2026-12-21; đích lâu dài *AI Engineering*).
 - **CNCF / HashiCorp / Docker** nếu đi sâu cloud-native/DevOps (cùng bằng chứng).
-- **Google Cloud Champion Innovators** nếu sâu GCP/AI.
+- **Google:** không có danh hiệu tự nộp đơn; GDE cần người giới thiệu, nên thuộc Bậc 3 (Champion Innovators đã gộp vào GDE từ 03/2025).
 - **Microsoft MVP** — mục tiêu trung hạn, cần hồ sơ rộng-sâu-đều hơn.
 
 ### Bậc 3 — Danh hiệu "hệ quả" (chỉ được mời/đề cử — không nộp)

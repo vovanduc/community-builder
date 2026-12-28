@@ -8,7 +8,7 @@
 ### domain/ — chương trình & khái niệm
 - [Bức tranh Community Builder toàn cảnh](domain/community-builder-landscape.md)
 - [AWS — Builder Center / Community Builders / Heroes](domain/aws-programs.md)
-- [Google — Innovators / Champion Innovators / GDG / GDE](domain/google-programs.md)
+- [Google — Developer Program / GDG / GDE](domain/google-programs.md)
 - [Microsoft — Q&A / MVP / Regional Director](domain/microsoft-programs.md)
 - [Cloudflare — Ambassador / Community Engineer / MVP / Champs](domain/cloudflare-programs.md)
 - [Danh hiệu mở rộng — GitHub Stars, Docker, CNCF, HashiCorp…](domain/extended-badges.md)

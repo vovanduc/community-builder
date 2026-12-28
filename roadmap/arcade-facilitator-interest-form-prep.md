@@ -4,7 +4,7 @@
 > FAQ chính thức: Google mở tuyển Facilitator **nhiều đợt/năm**. Nhịp tham khảo các năm trước: cohort 1 mở ~tháng 12–1, cohort 2 mở ~tháng 6–7. → **Canh đợt kế tiếp ~12/2026–01/2027** (check trang FAQ event + email arcade-facilitator@google.com nếu cần).
 
 ## Vì sao đáng nộp
-Facilitator = người dẫn dắt một nhóm học viên Arcade (Google chọn, closed program) → evidence community-builder thật sự trong hệ sinh thái Google; cộng hưởng đường tới GDE referral / Champion Innovators. Vai trò learner (đã đăng ký 2026-07-20) chỉ là giá trị phụ.
+Facilitator = người dẫn dắt một nhóm học viên Arcade (Google chọn, closed program) → evidence community-builder thật sự trong hệ sinh thái Google; cộng hưởng đường tới GDE referral. Vai trò learner (đã đăng ký 2026-07-20) chỉ là giá trị phụ.
 
 ## Form hỏi gì (theo tài liệu các cohort trước — xác nhận lại khi form mở)
 1. Hành chính: tên, email (đúng account dùng cho Google Skills), quốc gia, student/working professional, Google Skills public profile URL, LinkedIn.

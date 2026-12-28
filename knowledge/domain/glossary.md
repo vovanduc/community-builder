@@ -5,7 +5,7 @@ tags: [glossary]
 timestamp: 2026-07-16T00:00:00Z
 ---
 - **Community Builder (AWS):** chương trình nộp đơn của AWS, tầng 2, chu kỳ 1 năm.
-- **Champion Innovator (GCP):** tầng ghi nhận nộp đơn của Google Cloud.
+- **Champion Innovator (GCP):** tên cũ; Google gộp chương trình này vào GDE từ 03/2025.
 - **MVP (Microsoft):** Most Valuable Professional — ghi nhận đóng góp cộng đồng 12 tháng.
 - **GDE:** Google Developer Expert — referral + phỏng vấn.
 - **Hero (AWS):** invite-only, tầng đỉnh AWS.

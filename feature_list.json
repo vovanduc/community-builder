@@ -90,6 +90,23 @@
       "status": "not-started",
       "evidence": "",
       "dependencies": ["F004"]
+    },
+    {
+      "id": "F014",
+      "name": "Một bài so sánh Amplify Gen 3 với Firestore (màn hình bếp)",
+      "description": "Anh Đức chốt 2026-12-28: đúng một bài, dựng lại màn hình bếp trên Firestore để so cách bếp nhận đơn mới (hỏi lại định kỳ so với listener) và cách chặn quán này đọc đơn quán kia. Chỉ bắt đầu khi đơn AWS Community Builders đã nộp (F005) VÀ bài 4 của series màn hình bếp đã đăng. Chạy trên Firebase Emulator với dự án demo-. Xem docs/specs/2026-12-28-google-expansion-research.md mục 5 và 8.",
+      "done_when": [
+        "Trước khi bắt đầu: F005 có bằng chứng đã nộp đơn và bài 4 có URL công khai trả HTTP 200.",
+        "Lab trong repo public chạy được trên Firebase Emulator với mã dự án demo-, không cần tài khoản Google; log lưu trong evidence/.",
+        "Ca được phép: test cho thấy đơn mới của quán A hiện trên màn hình bếp quán A qua listener, không tải lại trang.",
+        "Ca bị chặn: test đăng nhập quán A rồi đọc đơn quán B, cả đọc một đơn lẫn truy vấn danh sách, đều nhận permission-denied và không có dữ liệu quán B.",
+        "Ca mất mạng: test ngắt mạng rồi nối lại, và đơn tạo trong lúc ngắt hiện ra sau khi nối lại.",
+        "Bài có số request của hai cách, ghi rõ số đo là trên emulator và không kết luận về độ trễ hay chi phí thật.",
+        "Bài EN và VI qua đủ knowledge/runbooks/article-pipeline.md, anh Đức duyệt trước khi đăng, mỗi URL đã đăng trả HTTP 200."
+      ],
+      "status": "not-started",
+      "evidence": "",
+      "dependencies": ["F005"]
     }
   ]
 }

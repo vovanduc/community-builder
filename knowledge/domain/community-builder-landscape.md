@@ -11,8 +11,8 @@ timestamp: 2026-07-16T00:00:00Z
 3. **Đỉnh** (chỉ được mời) — Heroes / GDE / Regional Director.
 
 # Cơ chế vào — chia 2 nhóm
-- **Chủ động nộp:** AWS Community Builders, Google Cloud Champion Innovators, CNCF Ambassador, HashiCorp Ambassador, Docker Captains.
-- **Được mời/đề cử (hệ quả):** Microsoft MVP (đề cử/tự đề cử), AWS Heroes, GDE, GitHub Stars, MS Regional Director.
+- **Chủ động nộp:** AWS Community Builders, CNCF Ambassador, HashiCorp Ambassador, Docker Captains.
+- **Được mời/đề cử (hệ quả):** Microsoft MVP (đề cử/tự đề cử), AWS Heroes, GDE (gồm cả Google Cloud Champion Innovators, đã gộp vào từ 03/2025), GitHub Stars, MS Regional Director.
 
 # Vì sao gộp được
 Cùng một **content engine** (blog + repo demo + talk + Q&A + mentoring) tạo ra bằng chứng dùng chung cho *mọi* danh hiệu. Vì vậy chiến lược là **một xương sống, nhiều danh hiệu** — xem [ADR 0002](../decisions/0002-single-technical-spine.md).

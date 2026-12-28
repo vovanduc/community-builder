@@ -13,9 +13,9 @@ Gom từ `evidence/`: danh sách link công khai + tác động, phân theo lo�
 - **AWS Community Builders:** vào waitlist trước; khi mở đơn, chọn hạng mục Serverless (tạm thời, chốt 2026-12-21; chuyển lên AI Engineering sau; nếu form có ô lựa chọn thứ 2 thì điền AI Engineering), dán link bằng chứng công khai.
 - **Docker Captains:** nộp/đề cử liên tục — nộp khi đã có bằng chứng cloud-native/containers.
 - **CNCF / HashiCorp Ambassador:** canh đợt mở (⚠️ xác nhận lịch), nộp cùng bộ bằng chứng.
-- **Google Champion Innovators:** chọn 1 hạng mục GCP, nhấn chiều sâu 1 mảng + hoạt động GDG.
+- **GDE (Google):** không tự nộp được, cần một GDE hoặc nhân viên Google giới thiệu; chuẩn bị bài viết và bài nói trong đúng một mảng Google. Champion Innovators đã gộp vào GDE từ 03/2025.
 - **Microsoft MVP:** tích lũy 12 tháng; xin đề cử từ MVP hiện tại hoặc tự đề cử; đính kèm số liệu ảnh hưởng.
-- **GDE / Heroes / GitHub Stars:** không nộp — tiếp tục làm tốt để được mời/đề cử.
+- **Heroes / GitHub Stars:** không nộp — tiếp tục làm tốt để được mời/đề cử.
 
 # Liên quan
 [Lịch mở đơn](../../roadmap/application-calendar.md) · [gotcha: lỡ cửa](../gotchas/application-windows.md)
