@@ -255,6 +255,6 @@ export function coverHTML(part) {
 .n{font:700 ${big ? 128 : 43}px/1.1 ${MONO};color:${C.amber};letter-spacing:-.03em;white-space:nowrap}
 .l{font:500 28px/1.3 ${SANS};color:${C.text}}
 .foot{position:absolute;left:80px;bottom:46px;font:500 20px ${MONO};color:${C.muted}}`;
-  const body = `<div class="wrap"></div>${tagHTML(part)}<div class="left"><div class="h1">${esc(d.coverTitle)}</div><div class="sub">${esc(d.sub)}</div></div><div class="rule"></div><div class="right"><div class="n">${esc(d.stat)}</div><div class="l">${esc(d.statLabel)}</div></div><div class="foot">${REPO}</div>`;
+  const body = `<div class="wrap"></div>${tagHTML(part)}<div class="left"><div class="h1">${esc(d.coverTitle)}</div><div class="sub">${esc(d.sub)}</div></div><div class="rule"></div><div class="right"><div class="n">${esc(d.stat)}</div><div class="l">${esc(d.statLabel)}</div></div><div class="foot">${esc(d.foot || REPO)}</div>`;
   return `<!doctype html><html><head><meta charset="utf-8"><style>${baseCSS('L')}${css}</style></head><body>${body}</body></html>`;
 }

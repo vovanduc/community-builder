@@ -417,4 +417,10 @@ export const P = {
   card: { kind: 'numbers', dur: 7.2, cap: '8 queries on 40 products. An illustration, not a benchmark.',
     items: [['8/8', 'expected product in the top 3, both models'], ['6→7', 'of 8 ranked first, BGE then Titan'], ['362\u00a0ms', 'per query with Titan, Vietnam to us-east-1'], ['16\u00a0ms', 'per query with BGE on my Mac']] },
 },
+10: {
+  n: 10, slug: '2026-12-28-amplify-kitchen/part-1', tag: 'AWS AMPLIFY GEN 3', hub: 'AWS Builder Center', foot: 'Not an entry. Just building along.',
+  coverTitle: "A hackathon I can't enter, so I'm building along",
+  sub: 'Amplify Your Ideas explained, and a first run with no AWS account',
+  stat: '200 []', statLabel: 'what a missing database policy looks like', statSize: 128,
+},
 };
