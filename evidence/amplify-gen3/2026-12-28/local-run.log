@@ -1,0 +1,8 @@
+{"ok": true, "info": "Pulling the local backend image..."}
+{"ok": true, "info": "Verified the local backend image 1.2.1 (sha256:760a68b281f797d8b518916d68cfd2ca5e664f8bb1f0aa50ecfbd3a037a15f72)", "data": {"image": {"reference": "public.ecr.aws/k2e6k2x7/local:current", "digest": "sha256:760a68b281f797d8b518916d68cfd2ca5e664f8bb1f0aa50ecfbd3a037a15f72", "version": "1.2.1", "revocation_checked": false, "source": "public.ecr.aws/k2e6k2x7/local"}}}
+{"ok": true, "info": "Pulling the Mailpit image..."}
+{"ok": true, "info": "Starting the local backend (kitchen-screen-2e8e03)..."}
+{"ok": true, "info": "Local backend is running", "data": {"endpoint": "http://localhost:3001", "publishable_key": "hpk_v1.local", "db_url": "postgresql://amplify_admin@localhost:5432/amplify", "gui_url": "http://localhost:54323", "container": "amplify_kitchen-screen-2e8e03", "image": "public.ecr.aws/k2e6k2x7/local@sha256:760a68b281f797d8b518916d68cfd2ca5e664f8bb1f0aa50ecfbd3a037a15f72", "mailpit_ui": "http://localhost:8025", "mail": {"status": "running", "ui": "http://localhost:8025"}}}
+{"ok": true, "info": "run gives the dev server the host localhost (--hostname localhost), so only this machine can reach it. To reach it from another device, set a host in your dev script."}
+{"ok": true, "info": "Starting frontend dev server on port 3000: npm run dev -- --hostname localhost", "data": {"command": "npm run dev -- --hostname localhost", "port": 3000, "host": "localhost", "backend_endpoint": "http://localhost:3001", "backend_env": ["AMPLIFY_BACKEND_URL", "AMPLIFY_BACKEND_PUBLISHABLE_KEY"], "trusted_origins": ["http://localhost:3000", "http://127.0.0.1:3000", "https://localhost:3000", "https://127.0.0.1:3000"]}}
+> app@0.1.0 dev

@@ -1,0 +1,24 @@
+## 1. no grant
+  read as shop A: 403 {"code":"42501","details":null,"hint":"The current role has no SELECT privilege on public.\"orders\". If this role should not reach it (private data), there is nothing to fix. Otherwise, in a migration, grant SELECT ON public.\"orders\" only to the role that needs it, together with RLS policies on the underlying table for exactly the rows it may reach (a view needs security_invoker = true; a materialized view has no RLS); do not grant anon on private data.","message":"permission denied for table orders"}
+  read as shop B: 403 {"code":"42501","details":null,"hint":"The current role has no SELECT privilege on public.\"orders\". If this role should not reach it (private data), there is nothing to fix. Otherwise, in a migration, grant SELECT ON public.\"orders\" only to the role that needs it, together with RLS policies on the underlying table for exactly the rows it may reach (a view needs security_invoker = true; a materialized view has no RLS); do not grant anon on private data.","message":"permission denied for table orders"}
+  read as signed out: 401 {"code":"42501","details":null,"hint":"The current role has no SELECT privilege on public.\"orders\". If this role should not reach it (private data), there is nothing to fix. Otherwise, in a migration, grant SELECT ON public.\"orders\" only to the role that needs it, together with RLS policies on the underlying table for exactly the rows it may reach (a view needs security_invoker = true; a materialized view has no RLS); do not grant anon on private data.","message":"permission denied for table orders"}
+## 2. grant, no policy
+  read as shop A: 200 []
+  read as shop B: 200 []
+  read as signed out: 401 {"code":"42501","details":null,"hint":"The current role has no SELECT privilege on public.\"orders\". If this role should not reach it (private data), there is nothing to fix. Otherwise, in a migration, grant SELECT ON public.\"orders\" only to the role that needs it, together with RLS policies on the underlying table for exactly the rows it may reach (a view needs security_invoker = true; a materialized view has no RLS); do not grant anon on private data.","message":"permission denied for table orders"}
+  insert as shop A: 409 {"code":"WRITE_CONFLICT","details":null,"hint":null,"message":"the write was refused: it conflicts with an existing row or a constraint, or a row-level security policy does not allow it"}
+  insert A: 201 insert B: 201
+## 3. policy 'to authenticated using (true)'
+  read as shop A: 200 [{"item":"pho","owner_id":"av3bVlTghPgVTl0WgtyVYak1bVon3UJk"}, 
+ {"item":"banh mi","owner_id":"HvqaR6sjLutKIF1nPyEYJCuuvxgdPndQ"}]
+  read as shop B: 200 [{"item":"pho","owner_id":"av3bVlTghPgVTl0WgtyVYak1bVon3UJk"}, 
+ {"item":"banh mi","owner_id":"HvqaR6sjLutKIF1nPyEYJCuuvxgdPndQ"}]
+  read as signed out: 401 {"code":"42501","details":null,"hint":"The current role has no SELECT privilege on public.\"orders\". If this role should not reach it (private data), there is nothing to fix. Otherwise, in a migration, grant SELECT ON public.\"orders\" only to the role that needs it, together with RLS policies on the underlying table for exactly the rows it may reach (a view needs security_invoker = true; a materialized view has no RLS); do not grant anon on private data.","message":"permission denied for table orders"}
+## 4. UPDATE policy without a SELECT policy
+  update as shop A: 200 []
+## 5. fixed
+  read as shop A: 200 [{"item":"pho","owner_id":"av3bVlTghPgVTl0WgtyVYak1bVon3UJk"}]
+  read as shop B: 200 [{"item":"banh mi","owner_id":"HvqaR6sjLutKIF1nPyEYJCuuvxgdPndQ"}]
+  read as signed out: 401 {"code":"42501","details":null,"hint":"The current role has no SELECT privilege on public.\"orders\". If this role should not reach it (private data), there is nothing to fix. Otherwise, in a migration, grant SELECT ON public.\"orders\" only to the role that needs it, together with RLS policies on the underlying table for exactly the rows it may reach (a view needs security_invoker = true; a materialized view has no RLS); do not grant anon on private data.","message":"permission denied for table orders"}
+  update as shop A: 200 [{"id":2,"owner_id":"av3bVlTghPgVTl0WgtyVYak1bVon3UJk","item":"pho","status":"done"}]
+  update A's order as shop B: 200 []
