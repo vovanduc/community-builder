@@ -2,6 +2,7 @@
 
 Nhật ký thay đổi tri thức (mới nhất trên cùng).
 
+- 2026-12-28 — Đăng bài 1 series Amplify. Tri thức: sửa bài Builder Center phải đăng từ trang Preview (runbooks/article-pipeline.md bước 10); X biến `#Tên` trong Article thành hashtag thật, chèn U+2060 sau dấu `#` nếu chỉ muốn nhắc tên. Nghiên cứu Google: Champion Innovators đã gộp vào GDE từ 03/2025 (docs/specs/2026-12-28-google-expansion-research.md).
 - 2026-12-28 — Hackathon AWS có thể loại người sống ở Việt Nam: đọc mục Eligibility trong tab Rules trước khi bấm Join. Amplify mới (Gen 3) dùng PostgreSQL, Better Auth, PostgREST và có backend chạy trên máy. Chi tiết: roadmap/aws-amplify-your-ideas-2026.md.
 - 2026-12-28 — Hai luật mới của anh Đức: mỗi bài phải link tới bản của nó trên mọi nền tảng khác (runbooks/article-pipeline.md bước 10, publish-checklist mục 10), và khi kiểm số liệu thì like bình luận chưa like trên Builder Center (runbooks/x-publish.md mục 6). Tri thức: API công khai `api.builder.aws.com/cs/v2/articles` và `/comments/public` trả like và nguyên văn bình luận không cần đăng nhập; `viewsCount` chỉ có khi tác giả đăng nhập.
 - 2026-12-25 — Sandbox workshop miễn phí của Builder Center. Tri thức (domain/aws-programs.md): (1) role trong sandbox chỉ mở quyền theo workshop, nhưng gọi được `bedrock:InvokeModel`; (2) `bedrock:ListFoundationModels` không nhận resource, nên policy cấp nó trên ARN sẽ không có tác dụng; (3) FAQ cho phép thử nghiệm trong sandbox, điều khoản sự kiện không cấm. Bằng chứng: [terms.md](../evidence/aws-sandbox/2026-12-25/terms.md).

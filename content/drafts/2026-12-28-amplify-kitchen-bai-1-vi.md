@@ -2,9 +2,9 @@
 title: "AWS mở hackathon Amplify 100.000 USD. Mình không được thi, nên mình làm theo"
 date: 2026-12-28
 topic: Serverless × AWS, giới thiệu hackathon Amplify Your Ideas và lần chạy đầu Amplify Gen 3 không cần tài khoản AWS
-status: draft
+status: published
 serves: [aws-cb]
-source_en: ""
+source_en: "https://builder.aws.com/content/3O5RQ4t2A1Xs9nn8sFh05k8orQm/aws-has-a-dollar100000-amplify-hackathon-i-cant-enter-so-im-building-along"
 series: "Làm theo một hackathon mình không được thi, phần 1"
 tags: [aws, amplify, serverless, postgresql]
 ---
@@ -95,3 +95,9 @@ Mình mới chạy trên máy, chưa deploy, nên chưa nói được backend tr
 ## Nguồn
 
 Ngày, giải thưởng và điều kiện lấy từ trang cuộc thi và thể lệ bản cập nhật 09/12, mình đọc ngày 28/12. Về lệnh thì bắt đầu từ [Deploy with AI coding agents](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html) và [trang giá](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html): gói Basic 0 USD một tháng, web vượt 1 triệu CDN request hoặc 100 GB trong tháng thì ngừng phục vụ tới chu kỳ sau, hoặc tới khi bạn nâng gói.
+
+## Bài này trên các nền tảng khác
+
+* [AWS Builder Center](https://builder.aws.com/content/3O5RQ4t2A1Xs9nn8sFh05k8orQm/aws-has-a-dollar100000-amplify-hackathon-i-cant-enter-so-im-building-along): bản tiếng Anh, bản gốc
+* [DEV.to](https://dev.to/vovanduc/aws-has-a-100000-amplify-hackathon-i-cant-enter-so-im-building-along-4eao): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2137404915811246577): bản tiếng Anh

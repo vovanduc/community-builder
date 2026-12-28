@@ -2,7 +2,7 @@
 title: "AWS has a $100,000 Amplify hackathon. I can't enter, so I'm building along"
 date: 2026-12-28
 topic: Serverless × AWS — the Amplify Your Ideas hackathon explained, and a first run of Amplify Gen 3 with no AWS account
-status: draft
+status: published
 serves: [aws-cb]
 canonical_hub: AWS Builder Center
 series: "Building along with a hackathon I can't enter, part 1"
@@ -95,3 +95,10 @@ I only ran this locally. I haven't deployed it, so I can't tell you yet how the 
 ## Sources
 
 The dates, prizes and rules are from the hackathon page and its terms, last updated December 9 and read on December 28. For the commands, start with [Deploy with AI coding agents](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html) and the [pricing page](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html): the Basic plan is $0 a month, and a site that passes 1 million CDN requests or 100 GB in a month stops being served until the next cycle, or until you upgrade.
+
+## This post on other sites
+
+* [AWS Builder Center](https://builder.aws.com/content/3O5RQ4t2A1Xs9nn8sFh05k8orQm/aws-has-a-dollar100000-amplify-hackathon-i-cant-enter-so-im-building-along): the original
+* [DEV.to](https://dev.to/vovanduc/aws-has-a-100000-amplify-hackathon-i-cant-enter-so-im-building-along-4eao)
+* [Viblo](https://viblo.asia/p/aws-mo-hackathon-amplify-100000-usd-minh-khong-duoc-thi-nen-minh-lam-theo-13VM9zqWVY7): Vietnamese version
+* [X Article](https://x.com/leebin89/article/2137404915811246577)

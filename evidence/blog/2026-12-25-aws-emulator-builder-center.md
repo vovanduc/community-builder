@@ -41,7 +41,7 @@ Phần 1 có 4 bình luận ngắn trong vòng vài phút sau khi đăng ("Nice!
 Phần lớn bình luận chỉ có một hai từ. Hai bình luận có nội dung kỹ thuật đều ở phần 8: Shaik Mohammad Azlan Ahmed (metric `Errors` im sau khi dùng partial batch response, nên cảnh báo trên DLQ) và Thiago Zaneti (partial batch response dễ bị bỏ sót).
 
 ### Số liệu 2026-12-28
-Tổng 305 lượt xem, 125 like và 20 bình luận (19 của người khác, 1 là câu trả lời Ahmed). Lượt xem đọc bằng tài khoản tác giả, vì trang công khai không hiện. Số từng ngày nằm trong [engagement-stats.csv](engagement-stats.csv), nguyên văn bình luận nằm trong [engagement-comments.csv](engagement-comments.csv) (`platform` = `builder`).
+Đo buổi sáng, trước khi đăng bài thứ 10 (CSV giữ lần đo cuối ngày nên cao hơn chút). Tổng 305 lượt xem, 125 like và 20 bình luận (19 của người khác, 1 là câu trả lời Ahmed). Lượt xem đọc bằng tài khoản tác giả, vì trang công khai không hiện. Số từng ngày nằm trong [engagement-stats.csv](engagement-stats.csv), nguyên văn bình luận nằm trong [engagement-comments.csv](engagement-comments.csv) (`platform` = `builder`).
 
 | Bài | Xem | Like | Bình luận |
 |---|---|---|---|
