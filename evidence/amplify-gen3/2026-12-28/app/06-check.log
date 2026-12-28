@@ -1,0 +1,12 @@
+ok   A adds an order
+ok   order ids don't count
+ok   B can't see it
+ok   B can't finish it
+ok   a signed-out visitor is refused
+ok   A can't file an order under B
+ok   A can't rewrite an item after the fact
+ok   a blank or oversized item is refused
+ok   an unknown status is refused
+ok   A still has the order, still new
+ok   A finishes it
+ok   sign up, send an order, reload, finish it

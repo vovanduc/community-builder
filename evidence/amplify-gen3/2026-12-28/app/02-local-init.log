@@ -1,0 +1,9 @@
+Installing @aws-amplifygen3/backend-client-js, @aws-amplifygen3/auth-js, @aws-amplifygen3/postgrest-js, @aws-amplifygen3/db-js...
+Installing @aws-amplifygen3/adapter-nextjs...
+{"ok": true, "data": {"app": "kitchen-screen", "type": "fullstack", "config": "amplify.jsonc (created)", "path": "~/amplify-kitchen-screen", "client_sdk": "installed @aws-amplifygen3/backend-client-js, @aws-amplifygen3/auth-js, @aws-amplifygen3/postgrest-js, @aws-amplifygen3/db-js", "adapter": "installed @aws-amplifygen3/adapter-nextjs@^1.1.1", "gitignore": ".gitignore (added /.amplify/)"}, "next_steps": ["Add SQL files to migrations/", "aws amplifygen3 local run", "aws amplifygen3 deploy"]}
+Using an AI coding agent? Install the Amplify Gen 3 skill so the agent knows the Gen 3 commands and config:
+  aws agent-toolkit add-skill --skill-name aws-amplify
+
+real	0m19.131s
+user	0m9.058s
+sys	0m4.492s

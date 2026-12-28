@@ -1,0 +1,15 @@
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    code: 'PGRST205',
+    details: null,
+    hint: null,
+    message: "Could not find the table 'public.orders' in the schema cache",
+    requestId: 'req-11'
+  },
+  expected: null,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

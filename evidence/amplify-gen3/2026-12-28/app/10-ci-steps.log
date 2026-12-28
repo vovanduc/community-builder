@@ -1,0 +1,15 @@
+CI run https://github.com/vovanduc/amplify-kitchen-screen/actions/runs/52228748626 (ubuntu-latest, no cached images)
+  2 s  Set up job
+  1 s  Run actions/checkout@v4
+  3 s  Run actions/setup-node@v4
+  3 s  Install the current AWS CLI
+  8 s  Run npm ci
+  2 s  Run npm run typecheck
+ 17 s  Start the local stack (no AWS credentials)
+  1 s  Run npm run check
+  1 s  Run curl -fsS http://localhost:3000 | grep -q 'Kitchen screen'
+  5 s  Run npm run build
+  0 s  Run cat local-run.log || true
+  3 s  Post Run actions/setup-node@v4
+  0 s  Post Run actions/checkout@v4
+  0 s  Complete job

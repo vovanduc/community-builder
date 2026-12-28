@@ -1,0 +1,47 @@
+Creating a new Next.js app in ~/amplify-kitchen-screen.
+
+Using npm.
+
+Initializing project with template: app 
+
+
+Installing dependencies:
+- next
+- react
+- react-dom
+
+Installing devDependencies:
+- @types/node
+- @types/react
+- @types/react-dom
+- typescript
+
+
+added 32 packages in 5s
+
+Generating route types...
+✓ Types generated successfully
+
+Initialized a git repository.
+
+Success! Created amplify-kitchen-screen at ~/amplify-kitchen-screen
+Inside that directory, you can run several commands:
+
+  npm run dev
+    Starts the development server.
+
+  npm run build
+    Builds the app for production.
+
+  npm start
+    Runs the built app in production mode.
+
+We suggest that you begin by typing:
+
+  cd amplify-kitchen-screen
+  npm run dev
+
+
+real	0m7.184s
+user	0m4.442s
+sys	0m3.242s

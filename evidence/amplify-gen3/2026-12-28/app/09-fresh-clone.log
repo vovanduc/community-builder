@@ -1,0 +1,23 @@
+fresh clone, npm cache and Docker image already on disk
+npm ci: 4.6 s
+aws amplifygen3 local run until 'Ready in': 10.0 s
+npm run check: 0.7 s exit 0
+ok   A adds an order
+ok   B can't see it
+ok   B can't finish it
+ok   a signed-out visitor is refused
+ok   A can't file an order under B
+ok   A can't rewrite an item after the fact
+ok   an empty item is refused
+ok   an unknown status is refused
+ok   A still has the order, still new
+ok   A finishes it
+public.ecr.aws/k2e6k2x7/local 265MB
+public.ecr.aws/k2e6k2x7/local 46MB
+axllent/mailpit 12.1MB
+  144 app/page.tsx
+    9 lib/backend.ts
+   23 migrations/20261228045957_create_orders.sql
+   11 next.config.ts
+   38 scripts/check.mjs
+  225 total

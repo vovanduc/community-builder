@@ -1,0 +1,5 @@
+{"ok": true, "data": {"path": "~/amplify-kitchen-screen/migrations/20261228045957_create_orders.sql", "filename": "20261228045957_create_orders.sql"}, "next_steps": ["Edit migrations/20261228045957_create_orders.sql with your SQL", "aws amplifygen3 local migration apply"]}
+
+real	0m0.395s
+user	0m0.258s
+sys	0m0.077s

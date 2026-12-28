@@ -1,0 +1,4 @@
+## before local stop
+[{"item": "pho", "status": "done"}, {"item": "2 ph\u1edf t\u00e1i, 1 qu\u1ea9y", "status": "done"}, {"item": "1 b\u00fan b\u00f2", "status": "new"}, {"item": "Table 4: 2 beef pho, 1 spring roll", "status": "new"}, {"item": "Table 2: 1 fried rice, no egg", "status": "new"}, {"item": "Takeaway: 3 iced coffee", "status": "new"}]
+{"ok": true, "info": "Stopped the frontend dev server (pid 33985, port 3000).", "data": {"frontend": {"state": "stopped", "pid": 33985, "port": 3000}}}
+{"ok": true, "data": {"backend": {"container": "amplify_kitchen-screen-8e8e0e", "ports": [3001, 5432, 54323, 8025]}, "frontend": {"state": "stopped", "pid": 33985, "port": 3000}}, "next_steps": ["aws amplifygen3 local run  (restart)", "aws amplifygen3 local destroy  (wipe data)"]}

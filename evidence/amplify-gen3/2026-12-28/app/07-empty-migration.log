@@ -1,0 +1,4 @@
+$ aws amplifygen3 local migration list   # after an empty migration file was applied, then filled in
+{"ok": true, "data": {"target": "local", "migrations": [{"id": "20261228045957_create_orders", "name": "create_orders", "applied": "yes", "applied_at": "2026-12-28 05:00:56.782083+00", "drift": "checksum_mismatch"}], "applied": ["20261228045957_create_orders"], "pending": []}}
+$ aws amplifygen3 local migration apply
+{"ok": false, "error": {"kind": "checksum_mismatch", "message": "Migration '20261228045957_create_orders.sql' was modified after being applied", "resolution": "Local: 6d4e73f0f8e5  Remote: b946d0a311b9. Create a new migration instead of editing an applied one."}}
