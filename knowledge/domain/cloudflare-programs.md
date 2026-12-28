@@ -6,6 +6,8 @@ tags: [domain, cloudflare, ambassador, community-engineer, mvp, developer-champs
 timestamp: 2026-07-16T00:00:00Z
 verified: 2026-08-17 (đọc blog.cloudflare.com/community-program-refresh + cloudflare.com/community; phần MVP/Champs verify 2026-07-16 qua search snippets)
 ---
+> **Kiểm lại 2026-12-28:** cửa đơn Ambassador 2026–27 đã đóng ngày 06/09/2026; Community Engineers vẫn ghi "Opening soon". Đường vào MVP & Champs: "Direct application to the Community MVP/Champ is not available" ([bài ghim trên diễn đàn](https://community.cloudflare.com/t/about-the-cloudflare-community-mvp-champs-programs/785041), 04/2025), nên câu "self-nominate" bên dưới đã cũ. Trang cộng đồng hiện tại không nhắc MVP & Champs nữa.
+
 # Refresh 08/2026 — hai track mới (blog: community-program-refresh)
 
 ## Cloudflare Ambassadors — track "community builder" chính thức

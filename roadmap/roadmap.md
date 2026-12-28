@@ -1,13 +1,13 @@
 # Lộ trình Community Builder — AWS-first → mở rộng
 
-> Nguyên tắc vàng: **một xương sống, một content engine, nhiều danh hiệu.** Không xây 3 thương hiệu cá nhân song song.
+> Nguyên tắc vàng: **một xương sống, một app, nhiều nền tảng.** Không xây 3 thương hiệu cá nhân song song. Xem [bản đồ các nền tảng](ban-do-nen-tang.html).
 
 ## 1. Xương sống kỹ thuật (chọn 1, giữ nguyên ≥12 tháng)
 
 **Trục chính:** *Đưa sản phẩm lên cloud và kết hợp AI — build cloud-native, vận hành đáng tin cậy.* (đổi từ "đưa sản phẩm AI lên production trên cloud" ngày 2026-12-07, xem [ADR 0002](../knowledge/decisions/0002-single-technical-spine.md))
 (AI agent, RAG, GenAI feature… là phần AI kết hợp vào sản phẩm; bài thực hành dịch vụ cloud không có AI vẫn nằm trong trục. Góc nhìn độc quyền: dev → devops → cloud infra → lead product — người đã ship và vận hành sản phẩm thật có tích hợp AI.)
 - **Lớp phụ trợ 1 — DevOps/IaC:** cách triển khai, vận hành, bảo mật sản phẩm AI (Terraform, CI/CD, observability).
-- **Lớp phụ trợ 2 — Cloud nền:** kiến trúc **cloud-native by design** (container, IaC, OpenTelemetry, chuẩn mở) — deploy target #1 là **AWS** (Bedrock/AgentCore, Lambda, ECS), đối chiếu sang Azure/GCP/Cloudflare khi có góc nhìn kỹ thuật thật.
+- **Lớp phụ trợ 2 — Cloud nền:** kiến trúc **cloud-native by design** (container, IaC, OpenTelemetry, chuẩn mở) — deploy target #1 là **AWS** (Bedrock/AgentCore, Lambda, ECS), sau đó dựng lại cùng app trên Google, Cloudflare rồi Azure (ADR 0002, 2026-12-28).
 
 > Người ta phải nhớ bạn vì **một câu**, không phải ba từ khóa rời rạc.
 
@@ -39,9 +39,9 @@ Mỗi chủ đề đi qua 3 lớp, tái sử dụng cho **mọi** danh hiệu:
 ### Bậc 2 — Nộp danh hiệu "Community Builder" (chủ động nộp)
 Ưu tiên **AWS Community Builders** trước (điểm khởi đầu). Khi content engine đã đều, mở rộng có chủ đích:
 - **AWS Community Builders** (nộp *Serverless* tạm thời, chốt 2026-12-21; đích lâu dài *AI Engineering*).
-- **CNCF / HashiCorp / Docker** nếu đi sâu cloud-native/DevOps (cùng bằng chứng).
+- **CNCF / Docker** nếu đi sâu cloud-native/DevOps (cùng bằng chứng).
 - **Google:** không có danh hiệu tự nộp đơn; GDE cần người giới thiệu, nên thuộc Bậc 3 (Champion Innovators đã gộp vào GDE từ 03/2025).
-- **Microsoft MVP** — mục tiêu trung hạn, cần hồ sơ rộng-sâu-đều hơn.
+- **Microsoft MVP** — mục tiêu trung hạn; cần hồ sơ rộng-sâu-đều hơn và một MVP hoặc nhân viên Microsoft đề cử.
 
 ### Bậc 3 — Danh hiệu "hệ quả" (chỉ được mời/đề cử — không nộp)
 Không "phấn đấu nộp"; đây là kết quả của việc làm tốt bậc 1–2:

@@ -15,6 +15,7 @@ Xương sống: *đưa sản phẩm lên cloud và kết hợp AI — build clou
 ## Nguyên tắc
 - **One feature at a time:** chỉ 1 feature `in-progress`.
 - **Stay in scope:** không mở rộng ngoài feature đang làm; ý mới → ghi vào backlog (`feature_list.json` status=not-started).
+- **Bản đồ nền tảng là kim chỉ nam:** trước khi thêm hoặc đổi nền tảng, danh hiệu, cộng đồng hay nơi đăng bài, đọc `knowledge/domain/platform-map.md` (nguồn) và `roadmap/ban-do-nen-tang.html` (bản để xem). Có thay đổi thì cập nhật cả hai trong cùng commit, kèm link nguồn và ngày đọc.
 - **State ở file, không ở chat:** cập nhật `feature_list.json`/`progress.md`.
 
 ## Definition of Done (khép 1 feature)

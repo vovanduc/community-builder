@@ -7,8 +7,8 @@ timestamp: 2026-07-16T00:00:00Z
 ---
 # Chủ động nộp
 - **Docker Captains** — DevOps/containers/cloud-native. Nộp đơn/đề cử, nhận liên tục. (đọc trực tiếp 2026-07-16: "Apply today"). https://www.docker.com/community/captains/
-- **CNCF Ambassador** — Kubernetes, platform engineering, observability, cloud-native. Nộp đơn, thường ~2 đợt/năm (⚠️ cần xác nhận). https://www.cncf.io/people/ambassadors/
-- **HashiCorp Ambassador** — Terraform, IaC, multi-cloud. Nộp đơn hằng năm (⚠️ cần xác nhận lịch). https://www.hashicorp.com/community/ambassadors
+- **CNCF Ambassador** — Kubernetes, platform engineering, observability, cloud-native. Nộp đơn; đợt 2026 đóng 12/07/2026, chưa có ngày 2027. https://www.cncf.io/people/ambassadors/application-process/
+- **HashiCorp Ambassador** — Terraform, IaC, multi-cloud. Có thể đã gộp vào IBM Champions, xem [nguồn](platform-map.md). https://www.hashicorp.com/en/ambassador
 
 # Được mời / đề cử (hệ quả)
 - **GitHub Stars** — ảnh hưởng open source + leadership. Đề cử/nội bộ chọn. https://stars.github.com

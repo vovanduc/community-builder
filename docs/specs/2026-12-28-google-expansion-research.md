@@ -157,6 +157,8 @@ Bốn điều phải viết cho công bằng:
 
 ## 8. Quyết định của anh Đức (2026-12-28)
 
+> **Cập nhật cùng ngày:** anh Đức chốt mở rộng ra nhiều nền tảng, bắt đầu bằng đúng bài Firestore bên dưới. Luật mới ở [ADR 0002](../../knowledge/decisions/0002-single-technical-spine.md), bản đồ ở [roadmap/ban-do-nen-tang.html](../../roadmap/ban-do-nen-tang.html). Trang danh sách nhóm của GDG hiện 21 nhóm ở Việt Nam (7 nhóm thành phố, 14 nhóm trường đại học), khác con số 19 mà Google viết ở nguồn [G4].
+
 1. **Chọn phương án B:** đúng một bài so Amplify với Firestore, bắt đầu sau khi đã nộp đơn AWS Community Builders **và** đăng bài 4 của series màn hình bếp. Mục chờ: F014 trong `feature_list.json`.
 2. **Agents for Impact:** khi có thể lệ thì đọc và báo anh; mặc định bỏ qua nếu trùng lúc nộp đơn AWS. Theo dõi ở [lịch mở đơn](../../roadmap/application-calendar.md).
 3. **Champion Innovators:** sửa các file còn coi đây là chương trình riêng. Đã sửa ngày 2026-12-28.

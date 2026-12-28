@@ -7,6 +7,7 @@
 
 ### domain/ — chương trình & khái niệm
 - [Bức tranh Community Builder toàn cảnh](domain/community-builder-landscape.md)
+- [Nguồn của bản đồ các nền tảng — cổng vào, cộng đồng, nơi đăng, danh hiệu](domain/platform-map.md)
 - [AWS — Builder Center / Community Builders / Heroes](domain/aws-programs.md)
 - [Google — Developer Program / GDG / GDE](domain/google-programs.md)
 - [Microsoft — Q&A / MVP / Regional Director](domain/microsoft-programs.md)
@@ -18,7 +19,7 @@
 
 ### decisions/ — ADR
 - [0001 — Bắt đầu bằng AWS Community Builders](decisions/0001-aws-first.md)
-- [0002 — Một xương sống kỹ thuật duy nhất](decisions/0002-single-technical-spine.md)
+- [0002 — Một xương sống kỹ thuật, một app, nhiều nền tảng](decisions/0002-single-technical-spine.md)
 - [0003 — Dùng OKF làm lớp tri thức](decisions/0003-okf-knowledge-layer.md)
 - [0005 — X là kênh xuất bản chính](decisions/0005-x-first-distribution.md)
 - [0006 — Community Guide là bản code của Grok Bot Content Ops](decisions/0006-agent-sdk-guide.md)

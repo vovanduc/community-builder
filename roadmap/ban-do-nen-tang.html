@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản đồ các nền tảng</title>
+<style>
+:root{--water:#f7f9f6;--shoal:#cfe3ea;--shoal2:#e3eff1;--land:#ecd9a4;--land2:#e0c585;--ink:#22303a;--soft:#53636d;--mag:#a3195b;--line:#b9c6cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--water);color:var(--ink);font:16px/1.55 Helvetica,Arial,sans-serif}
+header,main{max-width:1440px;margin:auto;padding:0 24px}
+header{padding-top:28px;padding-bottom:12px}
+h1{font:italic 400 clamp(30px,4vw,46px)/1.15 "Times New Roman",Times,serif;margin:0 0 8px}
+header p{margin:0;max-width:70ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--soft)}
+.legend b{color:var(--mag);font-size:16px;margin-right:4px}
+.sheet{overflow-x:auto;border:1px solid var(--ink);outline:4px double var(--ink);outline-offset:4px;margin:18px 6px 28px;background:var(--water)}
+svg{display:block;width:100%;min-width:1080px;height:auto}
+svg text{font-family:Helvetica,Arial,sans-serif;fill:var(--ink)}
+.sea{font:italic 22px "Times New Roman",Times,serif;fill:#5d7f8d;letter-spacing:.12em}
+.name{font-size:25px;font-weight:700}
+.sub{font-size:14px;fill:var(--soft)}
+.lm{font-size:14px}
+.mark{font-size:16px;fill:var(--mag);font-weight:700}
+.isle{cursor:pointer}
+.isle:focus{outline:none}
+.isle:hover .coast,.isle:focus-visible .coast{stroke:var(--mag);stroke-width:3}
+.isle[aria-pressed=true] .coast{stroke:var(--mag);stroke-width:3.5}
+.route{fill:none;stroke:var(--mag);stroke-width:2.5;stroke-dasharray:9 7}
+.leg{font-size:14px;fill:var(--mag);font-weight:700}
+#info{border-top:3px solid var(--ink);padding:18px 0 8px}
+#info h2{font-size:28px;margin:0 0 4px}
+#info>p{margin:0 0 14px;max-width:75ch}
+dl{display:grid;grid-template-columns:minmax(150px,210px) 1fr;margin:0}
+dt,dd{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+dt{font-weight:700;padding-right:16px}
+dt span{color:var(--mag);margin-right:6px}
+a{color:#0b5470}a:focus-visible{outline:3px solid var(--mag)}
+.next{padding:22px 0 40px}
+.next h2{font-size:24px;margin:0 0 8px}
+.next li{margin:6px 0;max-width:80ch}
+footer{color:var(--soft);font-size:14px;padding-bottom:36px}
+@media(max-width:640px){header,main{padding-left:14px;padding-right:14px}dl{grid-template-columns:1fr}dd{border:0;padding-top:0}}
+</style>
+</head>
+<body>
+<header>
+<h1>Bản đồ các nền tảng</h1>
+<p>Mỗi hòn đảo là một nền tảng. Con tàu là app màn hình bếp: cùng một app ghé từng đảo, mỗi lần ghé là một bài so sánh thật. Bấm vào đảo để xem chi tiết.</p>
+<ul class="legend">
+<li><b>●</b>đã tới</li><li><b>◐</b>đang đi hoặc đang chờ</li><li><b>○</b>chưa tới, hoặc repo chưa ghi</li><li><b>✕</b>không có đường vào lúc này</li>
+<li>⚓ cổng vào miễn phí</li><li>⌂ cộng đồng</li><li>✎ nơi đăng bài</li><li>⚙ chạy app</li><li>▲ danh hiệu</li>
+</ul>
+</header>
+<main>
+<div class="sheet" tabindex="0" role="region" aria-label="Bản đồ, cuộn ngang trên màn hình hẹp"><svg id="map" viewBox="0 0 1400 900" role="group" aria-label="Bản đồ các đảo nền tảng"></svg></div>
+<section id="info" aria-live="polite"></section>
+<section class="next">
+<h2>Hải trình</h2>
+<ol>
+<li><strong>AWS:</strong> đăng tới bài 4 của series màn hình bếp và nộp đơn Community Builders khi cửa mở.</li>
+<li><strong>Google:</strong> một bài so Amplify với Firestore (F014).</li>
+<li><strong>Cloudflare:</strong> cùng app trên Durable Objects. Có WebSocket ở gói miễn phí và chạy được trên máy.</li>
+<li><strong>Microsoft:</strong> đi sau cùng, vì tài khoản Azure cần thẻ.</li>
+</ol>
+<p>Vào cổng miễn phí và tham gia nhóm thì làm lúc nào cũng được. Viết bài thì mỗi lúc một đảo.</p>
+</section>
+</main>
+<footer><main>Dữ kiện đọc ngày 2026-12-28. Nguồn và câu trích: <a href="../knowledge/domain/platform-map.md">knowledge/domain/platform-map.md</a>.</main></footer>
+<script>
+const I=[
+{id:"aws",n:"AWS",x:265,y:590,rx:205,ry:150,seed:3,sub:"cảng nhà",intro:"Cảng nhà. Danh hiệu ở đây tự nộp đơn được, nên đi trước.",
+ l:[["⚓","●","Builder Center","Tài khoản miễn phí, đã dùng để đăng bài."],["⌂","○","re:Post, User Groups","Nơi trả lời câu hỏi và gặp người dùng AWS. Repo chưa ghi hoạt động nào ở đây."],["✎","●","Builder Center","Tự đăng được. Đã có 9 bài."],["⚙","◐","Amplify Gen 3","Series 7 bài màn hình bếp, bài 1 đã đăng."],["▲","◐","Community Builders","Tự nộp đơn, hạng mục Serverless. Đã vào danh sách chờ; ngày mở đơn chưa công bố, dự đoán đầu tháng 1/2027."]],
+ u:"https://builder.aws.com/community/community-builders"},
+{id:"google",n:"Google",x:600,y:225,rx:205,ry:145,seed:8,sub:"điểm ghé thứ 2",intro:"Builders Hub là cổng vào, giống tài khoản Builder Center. Danh hiệu là Google Developer Experts, cần người giới thiệu.",
+ l:[["⚓","○","Builders Hub","Miễn phí. Một nơi xem dự án Google Cloud, Firebase, AI Studio, học codelab, nhận huy hiệu và tìm nhóm."],["⌂","○","GDG: 7 nhóm thành phố","Bảy nhóm thành phố và 14 nhóm trường đại học ở Việt Nam, cộng Discord và diễn đàn."],["✎","○","Medium, qua biên tập","Hub không có chỗ tự đăng bài mà em thấy được khi chưa đăng nhập. Mục Discover hiện bài từ diễn đàn discuss.google.dev, gồm cả chủ đề của thành viên."],["⚙","○","Firestore","Đẩy đơn mới về màn hình, chạy trên máy bằng emulator. Mục F014."],["▲","○","Developer Experts","Cần một GDE hoặc nhân viên Google giới thiệu, và thành tích trong đúng mảng Google."]],
+ u:"https://me.developers.google.com/"},
+{id:"cloudflare",n:"Cloudflare",x:1110,y:270,rx:200,ry:145,seed:15,sub:"điểm ghé thứ 3",intro:"Đảo đã đi được xa nhất sau AWS: có lab chạy thật, đã vào nhóm và đã nộp đơn.",
+ l:[["⚓","●","Workers Free","100.000 request mỗi ngày. Lab stage-drop đã chạy trên Workers."],["⌂","●","Discord, diễn đàn","Đã tham gia ngày 2026-07-20."],["✎","✕","không có chỗ đăng","Không thấy chương trình nhận bài nào đang mở. Đăng ở DEV.to, Viblo và X."],["⚙","○","Durable Objects","Làm máy chủ WebSocket, có ở gói miễn phí, chạy trên máy bằng Wrangler."],["▲","◐","Ambassador","Đã nộp ngày 2026-08-17. Hạn báo kết quả 05/10/2026 đã qua mà repo chưa ghi kết quả: cần kiểm email."]],
+ u:"https://www.cloudflare.com/community/"},
+{id:"microsoft",n:"Microsoft",x:1110,y:665,rx:200,ry:145,seed:21,sub:"điểm ghé thứ 4",intro:"Học và trả lời câu hỏi thì miễn phí. Đi sau cùng vì tài khoản Azure cần thẻ và danh hiệu cần người đề cử.",
+ l:[["⚓","○","Microsoft Learn","Hồ sơ miễn phí, chỉ cần tài khoản Microsoft."],["⌂","○","Q&A, Global Azure VN","Trả lời trên Microsoft Q&A để tích điểm. Global Azure 2026 Vietnam đã tổ chức online ngày 18/04/2026."],["✎","✕","không tự đăng được","Blog Tech Community có vẻ chỉ cho nhân viên Microsoft; nguồn là lời một MVP, chưa phải quy định chính thức."],["⚙","○","SignalR, Cosmos DB","Có emulator cho cả hai. Đưa lên Azure cần thẻ tín dụng hoặc thẻ ghi nợ."],["▲","○","MVP","Phải được nhân viên Microsoft hoặc một MVP đề cử. Xét đóng góp trong 12 tháng gần nhất. Không tự đề cử được."]],
+ u:"https://mvp.microsoft.com/en-US/faq?section=mvp"},
+{id:"docker",n:"Docker",x:560,y:560,rx:52,ry:36,seed:31,m:"○",intro:"Docker Captains tự nộp đơn, nhận quốc tế.",t:"Cần hợp ít nhất một nhóm: được người của Docker giới thiệu, hoặc 5.000 lượt xem mỗi tháng, hoặc hơn 5 năm dẫn dắt cộng đồng. Lượt xem hiện tại còn xa mốc này.",u:"https://www.docker.com/community/captains/"},
+{id:"cncf",n:"CNCF",x:735,y:515,rx:52,ry:36,seed:37,m:"✕",intro:"CNCF Ambassador tự nộp đơn, mỗi năm một đợt trong năm 2026.",t:"Đợt 2026 đóng ngày 12/07/2026. Chưa có ngày cho 2027. Cần ít nhất hai trong các nhóm đóng góp, ví dụ viết bài và diễn thuyết về dự án CNCF.",u:"https://www.cncf.io/people/ambassadors/application-process/"},
+{id:"github",n:"GitHub Stars",x:590,y:725,rx:56,ry:36,seed:41,m:"○",intro:"Không tự đề cử được.",t:"Người khác đề cử, GitHub xét. Đóng góp trên GitHub được cân nhắc nhiều nhất.",u:"https://stars.github.com/program"},
+{id:"alibaba",n:"Alibaba Cloud",x:770,y:675,rx:56,ry:36,seed:47,m:"○",intro:"Alibaba Cloud MVP cho tự đề cử.",t:"Có đợt mùa thu 2026. Chưa thấy hạn của đợt tới. Chỉ nên đi khi có bài thật trên Alibaba Cloud.",u:"https://www.alibabacloud.com/blog/meet-autumn-2026-alibaba-cloud-mvps_603604"},
+{id:"oracle",n:"Oracle",x:710,y:815,rx:50,ry:32,seed:53,m:"○",intro:"Oracle ACE cho tự đề cử.",t:"Cần đóng góp về sản phẩm Oracle, có link từng việc trong 12–18 tháng. Xét tối đa khoảng 10 tuần.",u:"https://ace.oracle.com/ords/r/ace/oracle-aces/oracle-ace-program-faq"},
+{id:"hashicorp",n:"HashiCorp",x:890,y:480,rx:50,ry:32,seed:59,m:"✕",fog:1,intro:"Đảo đang chìm: có thể đã gộp vào IBM Champions.",t:"Trang chính thức vẫn ghi nhận đơn từ 1/12 tới 5/1, nhưng một cựu Ambassador viết ngày 22/12/2026 rằng chương trình đã gộp vào IBM Champions. Em đề xuất không nộp.",u:"https://www.hashicorp.com/en/ambassador"},
+{id:"waiting",n:"Devin, SpaceXSI, Grok",x:180,y:205,rx:75,ry:38,seed:67,m:"◐",intro:"Ba đơn đã nộp, đang chờ trả lời.",t:"Devin Ambassador nộp 2026-09-14, SpaceXSI Ambassador nộp khoảng 2026-10-29, Grok for Builders nộp 2026-10-31. Repo chưa ghi kết quả nào.",u:"application-calendar.md"}
+];
+const K={"⚓":"Cổng vào","⌂":"Cộng đồng","✎":"Nơi đăng bài","⚙":"Chạy app","▲":"Danh hiệu"};
+const S={"●":"đã tới","◐":"đang đi hoặc đang chờ","○":"chưa tới hoặc chưa ghi","✕":"không có đường vào"};
+const P=[[-92,68],[-105,8],[88,8],[78,68],[0,-62]];
+function coast(d,k){const p=[];for(let i=0;i<72;i++){const a=i/72*2*Math.PI,s=d.seed,r=1+.055*Math.sin(3*a+s)+.045*Math.sin(5*a+s*2)+.022*Math.sin(11*a+s*3);p.push([(d.x+Math.cos(a)*(d.rx*r+k)).toFixed(1),(d.y+Math.sin(a)*(d.ry*r+k)).toFixed(1)].join())}return"M"+p.join("L")+"Z"}
+let h='<text class="sea" x="60" y="70">BIỂN CLOUD VÀ AI</text><text class="sea" x="400" y="850">Quần đảo nhỏ</text>';
+for(const d of I)h+=`<path d="${coast(d,d.l?34:20)}" fill="var(--shoal2)"/><path d="${coast(d,d.l?16:9)}" fill="var(--shoal)"/>`;
+h+='<path class="route" d="M330 425C360 375 390 345 425 310"/><path class="route" d="M815 215C850 205 875 210 900 225"/><path class="route" d="M1110 425L1110 510"/>';
+h+='<text class="leg" x="225" y="350">chặng 1: Firestore</text><text class="leg" x="846" y="160">chặng 2</text><text class="leg" x="1124" y="474">chặng 3</text>';
+h+='<g transform="translate(322 412)" fill="var(--mag)"><path d="M-20 6h40l-8 12h-24zM-2-24h4V4h-4zM4-22L20 0H4z"/></g>';
+h+='<g transform="translate(75 800)" stroke="var(--mag)" fill="none"><circle r="38"/><path d="M0-52L7 0L0 52L-7 0Z" fill="var(--mag)"/><path d="M-46 0H46"/><text x="-5" y="-58" stroke="none" style="fill:var(--mag)">B</text></g>';
+for(const d of I){
+ h+=`<g class="isle" id="i-${d.id}" tabindex="0" role="button" aria-pressed="false" aria-label="${d.n}: ${d.intro}"><path class="coast" d="${coast(d,0)}" fill="var(--land)" stroke="var(--ink)" stroke-width="1.4" ${d.fog?'stroke-dasharray="5 5" fill-opacity=".45"':""}/>`;
+ if(d.l){h+=`<path d="M${d.x-62} ${d.y-42}L${d.x} ${d.y-112}L${d.x+62} ${d.y-42}Z" fill="var(--land2)"/>`;
+  h+=`<text class="name" text-anchor="middle" x="${d.x}" y="${d.y+112}">${d.n}</text><text class="sub" text-anchor="middle" x="${d.x}" y="${d.y+130}">${d.sub}</text>`;
+  d.l.forEach((l,i)=>{const[x,y]=[d.x+P[i][0],d.y+P[i][1]];h+=`<text class="mark" text-anchor="middle" x="${x}" y="${y-18}">${l[0]} ${l[1]}</text><text class="lm" text-anchor="middle" x="${x}" y="${y}">${l[2]}</text>`})
+ }else h+=`<text class="mark" text-anchor="middle" x="${d.x}" y="${d.y+6}">▲ ${d.m}</text><text class="lm" font-weight="700" text-anchor="middle" x="${d.x}" y="${d.y+d.ry+24}">${d.n}</text>`;
+ h+="</g>"}
+map.innerHTML=h;
+function show(id){const d=I.find(x=>x.id===id);document.querySelectorAll(".isle").forEach(e=>e.setAttribute("aria-pressed",e.id==="i-"+id));
+ const rows=d.l?d.l.map(l=>`<dt><span aria-hidden="true">${l[1]}</span>${K[l[0]]}</dt><dd><strong>${l[2]}</strong> (${S[l[1]]}). ${l[3]}</dd>`).join(""):`<dt><span aria-hidden="true">${d.m}</span>Danh hiệu</dt><dd>${d.t}</dd>`;
+ info.innerHTML=`<h2>${d.n}</h2><p>${d.intro}</p><dl>${rows}</dl><p style="margin-top:12px"><a href="${d.u}">Mở trang nguồn của ${d.n}</a></p>`}
+for(const e of document.querySelectorAll(".isle")){const go=()=>show(e.id.slice(2));e.onclick=go;e.onkeydown=k=>{if(k.key==="Enter"||k.key===" "){k.preventDefault();go()}}}
+show("google");
+</script>
+</body>
+</html>

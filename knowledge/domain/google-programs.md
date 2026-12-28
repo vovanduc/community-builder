@@ -7,7 +7,7 @@ timestamp: 2026-12-28T00:00:00Z
 resource: https://developers.google.com/community/experts/faq
 ---
 # Tầng
-1. **Google Developer Program** (gói Standard miễn phí) + **GDG** (Google Developer Groups — cộng đồng địa phương, có thể làm organizer).
+1. **Google Developer Program** (gói Standard miễn phí), vào qua **[Builders Hub](https://me.developers.google.com/)**: xem dự án Google Cloud, Firebase, AI Studio ở một nơi, học codelab, nhận huy hiệu, tìm nhóm ([giới thiệu](https://cloud.google.com/blog/topics/developers-practitioners/introducing-the-builders-hub-from-the-google-developer-program)). Giống tài khoản AWS Builder Center, không phải danh hiệu. Mục Discover hiện chủ đề từ diễn đàn discuss.google.dev, gồm cả của thành viên; không thấy nút tự đăng bài khi chưa đăng nhập (2026-12-28). + **GDG** (Google Developer Groups — cộng đồng địa phương, có thể làm organizer).
 2. **Google Developer Expert (GDE)** — danh hiệu: phải được **một GDE hoặc nhân viên Google giới thiệu**, rồi điền đơn và phỏng vấn kỹ thuật bằng tiếng Anh. Đơn cần đóng góp trong đúng mảng Google, "ideally, at least 2 years" ([FAQ](https://developers.google.com/community/experts/faq)). Firebase là một mảng riêng.
 
 # Đã đổi (kiểm 2026-12-28)
