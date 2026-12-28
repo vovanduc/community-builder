@@ -110,7 +110,7 @@ I started as a developer. I moved into DevOps and cloud infrastructure, and now 
 2. Three permission mistakes that pass the first call on AWS Emulator: an event-driven Orders app with EventBridge, Step Functions and SNS. https://builder.aws.com/content/3NxKtuLdqpuyyWFsdJ7Isf2E8lV/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-eventbridge-step-functions-and-sns
 3. The lab repository behind the series, with eight labs and a passing GitHub Actions run. https://github.com/vovanduc/aws-emulator-labs
 
-Đề xuất 2026-12-28, chờ anh Đức chốt: phần 8 thay phần 2 vì có nhiều like nhất (31) và có trao đổi kỹ thuật thật; dùng link Builder Center vì tương tác nằm ở đó.
+**Anh Đức đã chốt ba link này ngày 2026-12-28.** Phần 8 thay phần 2 vì có nhiều like nhất (31) và có trao đổi kỹ thuật thật; dùng link Builder Center vì tương tác nằm ở đó.
 
 Nếu chọn AI Engineering: thay link 1 bằng bài gọi Bedrock thật (https://builder.aws.com/content/3O0AKDpjFW9VGHYaLqkKExReGwB/real-bedrock-embeddings-in-a-free-aws-workshop-sandbox). Không đưa X Article làm link chính: Shafraz Rahim nói link mạng xã hội không tính là đóng góp (xem mục 2), dù X Article là bài dài.
 

@@ -64,10 +64,11 @@
 - **F004 — Bài #1 lên X (2026-10-24): X Article ĐÃ ĐĂNG** https://x.com/leebin89/article/2113839004202520780 (evidence/blog/2026-10-24-stage-drop-part-1-x-article.md; fxtwitter 200 + HTTP 200). Các post còn lại theo posts.md (Post A video ghim + reply link, post VI, video dọc ngày 2, thread ngày 4). Gói nội dung: `content/x/2026-10-24-stage-drop-part-1/`: Article EN (`article.md` + `article.html` để copy rich text), `posts.md` (teaser, post video ghim, post VI, video dọc, thread C), `video-16x9.mp4` 43s và `video-9x16.mp4` 41s (H.264/AAC, phụ đề in sẵn, quay bằng Playwright từ lab thật: upload → live → curl → claim → claim lần 2 bị từ chối), `cover.png` 1500×600, 2 ảnh code, 2 sơ đồ.
 
 ## Recommended Next Step
-**Chốt phiên 2026-12-28:** hồ sơ AWS Community Builders đã cập nhật theo 9 bài và số liệu mới, nên việc kế là anh Đức duyệt ba link nộp đơn và tự viết lại câu trả lời ([hồ sơ](roadmap/aws-community-builders-2027-application.md) mục 4).
+**Chốt phiên 2026-12-28:** hồ sơ AWS Community Builders đã cập nhật theo 9 bài và số liệu mới, và anh Đức đã chốt ba link nộp đơn, nên việc kế là anh tự viết lại câu trả lời ([hồ sơ](roadmap/aws-community-builders-2027-application.md) mục 4).
 - **Số liệu ngày 2026-12-28:** Builder Center 305 lượt xem, 125 like, 19 bình luận của người khác; X 1.679 lượt xem; Viblo 206; DEV.to 152. Lần sau chạy `evidence/blog/check-engagement.sh`: nó lưu số mọi kênh và like bình luận chưa like trên Builder Center.
 - **Link giữa các nền tảng:** 10 bài DEV.to và 10 bài Viblo đã có mục link tới các bản khác (kiểm qua API sau khi sửa); 9 bài Builder Center có sẵn từ trước. Luật nằm ở [article-pipeline](knowledge/runbooks/article-pipeline.md) bước 10.
-- **Còn mở:** 10 X Article còn thiếu link Viblo hoặc Builder Center. Chưa sửa vì mở lại bài trong trình soạn X có thể mất nội dung; chờ anh Đức chọn trả lời kèm link dưới bài hay để nguyên.
+- **X Article:** 9 bài AWS đã có trả lời kèm link các bản khác ([bằng chứng](evidence/blog/2026-12-28-x-cross-links.md)).
+- **Hackathon AWS Amplify Your Ideas:** không dự thi được vì thể lệ loại người sống ở Việt Nam. Đề xuất viết một bài lab Amplify chạy trên máy, chờ anh Đức chốt ([ghi chú](roadmap/aws-amplify-your-ideas-2026.md)).
 
 **Chốt phiên 2026-12-27:** Builder Center là kênh có phản hồi tốt nhất: 9 bài có 125 like và 19 bình luận ([số từng bài](evidence/blog/2026-12-25-aws-emulator-builder-center.md)). Cùng ngày, X có 1.656 views trên 128 post, Viblo có 201 views trên 10 bài, và cả hai cùng DEV.to đều chưa có bình luận của người khác. PR #19 (số liệu DEV.to) và #20 (nén ảnh) đã merge.
 - **Đã xong 2026-12-28:** trả lời bình luận kỹ thuật của Ahmed dưới phần 8 trên Builder Center ([bằng chứng](evidence/blog/2026-12-25-aws-emulator-builder-center.md)).
