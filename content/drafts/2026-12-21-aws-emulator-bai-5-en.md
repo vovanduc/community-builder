@@ -271,3 +271,9 @@ https://docs.aws.amazon.com/iot/latest/developerguide/sqs-rule-action.html (no F
 https://docs.aws.amazon.com/lambda/latest/dg/lambda-python.html (runtime includes the SDK for Python (Boto3))
 https://docs.aws.amazon.com/iot/latest/developerguide/sns-rule-action.html (messageFormat JSON or RAW, default RAW)
 -->
+
+## This post on other sites
+
+* [AWS Builder Center](https://builder.aws.com/content/3NxPDruxw0etAgFnZHqNqE14SQT/123-drone-positions-in-9-stored-iot-core-and-location-geofences-on-aws-emulator-and-the-iot-action-that-does-nothing)
+* [Viblo](https://viblo.asia/p/gui-vao-123-vi-tri-drone-chi-9-duoc-luu-iot-core-va-geofence-cua-location-tren-aws-emulator-va-action-iot-chang-lam-gi-ca-1QLxnZwx4Aw): Vietnamese version
+* [X Article](https://x.com/leebin89/article/2135922420699762791)

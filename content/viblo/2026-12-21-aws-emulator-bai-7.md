@@ -180,4 +180,8 @@ Mình phát lại phía Kinesis bằng mapping mới. Mình không phát lại s
 
 Chi phí ước tính là giả định của lab, và cái khóa chỉ giữ cho một phiên bản của một file tổng hợp không bị xóa trong một khoảng thời gian đặt trước. Nó không nói gì về việc clip có thật hay không, và không phần nào ở đây là tư vấn pháp lý. Camera là script và clip là video thử, nên lab không nói gì về việc nhận diện thứ gì trong cảnh quay thật. Không con số thời gian nào (deploy 13,4 giây, gửi 0,488 giây, 4 giây tới bản ghi phát lại đầu tiên) dự đoán được điều gì về AWS.
 
-Bản tiếng Anh (DEV.to): https://dev.to/vovanduc/one-event-from-61-kinesis-records-still-one-after-two-replays-a-pipeline-with-locked-evidence-and-4c2a
+## Bài này trên các nền tảng khác
+
+* [DEV.to](https://dev.to/vovanduc/one-event-from-61-kinesis-records-still-one-after-two-replays-a-pipeline-with-locked-evidence-and-4c2a): bản tiếng Anh
+* [AWS Builder Center](https://builder.aws.com/content/3NxTFHLpj9rr7IIsD3GIS0Crbhj/one-event-from-61-kinesis-records-still-one-after-two-replays-a-pipeline-with-locked-evidence-and-human-review-on-aws-emulator): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2135933140887912864): bản tiếng Anh

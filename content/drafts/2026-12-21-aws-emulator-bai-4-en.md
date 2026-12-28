@@ -240,3 +240,9 @@ https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-metadata-filter
 https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_QueryVectors.html (queryTexts, filter or returnMetadata need QueryVectors and GetVectors, else AccessDeniedException)
 https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html (policies are not evaluated as AWS does)
 -->
+
+## This post on other sites
+
+* [AWS Builder Center](https://builder.aws.com/content/3NxL76cZHXy16sVWrnMrgOFkmsz/semantic-search-in-13-ms-with-no-aws-account-s3-vectors-on-aws-emulator-and-the-one-thing-it-cant-fake-bedrock-embeddings)
+* [Viblo](https://viblo.asia/p/semantic-search-13-ms-khong-can-tai-khoan-aws-s3-vectors-tren-aws-emulator-va-thu-duy-nhat-no-khong-gia-duoc-la-bedrock-embeddings-kY4gDanqJAe): Vietnamese version
+* [X Article](https://x.com/leebin89/article/2134912242923774269)

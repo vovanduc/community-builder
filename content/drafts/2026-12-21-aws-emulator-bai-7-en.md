@@ -243,3 +243,9 @@ https://docs.aws.amazon.com/step-functions/latest/apireference/API_StartExecutio
 https://docs.aws.amazon.com/lambda/latest/dg/services-kinesis-create.html (polling after create or update is eventually consistent, may take several minutes)
 https://docs.aws.amazon.com/emulator/latest/userguide/ (the emulator)
 -->
+
+## This post on other sites
+
+* [AWS Builder Center](https://builder.aws.com/content/3NxTFHLpj9rr7IIsD3GIS0Crbhj/one-event-from-61-kinesis-records-still-one-after-two-replays-a-pipeline-with-locked-evidence-and-human-review-on-aws-emulator)
+* [Viblo](https://viblo.asia/p/61-ban-ghi-kinesis-ra-1-su-kien-phat-lai-hai-lan-van-chi-1-pipeline-co-clip-bi-khoa-va-nguoi-duyet-tren-aws-emulator-1j4lQl6MJwl): Vietnamese version
+* [X Article](https://x.com/leebin89/article/2135933140887912864)

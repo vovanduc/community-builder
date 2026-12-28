@@ -227,3 +227,9 @@ evidence/aws-emulator/2026-12-21/lab-06/07-emulator-gaps.log (placeholder, rollo
 evidence/aws-emulator/2026-12-21/lab-06/08-pytest.log (7 passed in 4.28s)
 evidence/aws-emulator/2026-12-21/lab-06/09-destroy.log and 10-leftovers.log
 -->
+
+## This post on other sites
+
+* [AWS Builder Center](https://builder.aws.com/content/3NxT2QtL3m0leJSTPBP90V6LAyv/a-job-abort-cancels-only-the-robot-that-hadnt-started-an-ota-rollout-to-5-robots-with-iot-jobs-on-aws-emulator-and-four-places-it-differs-from-the-docs)
+* [Viblo](https://viblo.asia/p/abort-mot-job-chi-huy-con-robot-chua-kip-chay-ota-cho-5-robot-bang-iot-jobs-tren-aws-emulator-va-bon-cho-no-khac-tai-lieu-AWVpXpMaV05): Vietnamese version
+* [X Article](https://x.com/leebin89/article/2135932052520525993)

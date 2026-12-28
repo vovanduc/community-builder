@@ -168,3 +168,9 @@ https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html (6x tim
 https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html (5 batch đồng thời, thêm tới 300/phút)
 https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html (giao ít nhất một lần, có thể đảo thứ tự)
 -->
+
+## This post on other sites
+
+* [AWS Builder Center](https://builder.aws.com/content/3NxTT7cO9Fa3fGavFRtQ3b1dG0E/6-good-payments-hit-the-dead-letter-queue-without-running-once-sqs-batches-on-aws-emulator)
+* [Viblo](https://viblo.asia/p/6-thanh-toan-hop-le-roi-vao-dlq-ma-chua-chay-lan-nao-batch-sqs-tren-aws-emulator-Nj4vgjvvJ6r): Vietnamese version
+* [X Article](https://x.com/leebin89/article/2136006725434302539)

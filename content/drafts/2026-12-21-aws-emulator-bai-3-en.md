@@ -312,3 +312,9 @@ https://docs.aws.amazon.com/emulator/latest/userguide/security.html (Don't use A
 https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html
 https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html
 -->
+
+## This post on other sites
+
+* [AWS Builder Center](https://builder.aws.com/content/3NxKtuLdqpuyyWFsdJ7Isf2E8lV/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-eventbridge-step-functions-and-sns)
+* [Viblo](https://viblo.asia/p/ba-loi-permission-van-qua-duoc-lenh-dau-tien-tren-aws-emulator-app-orders-event-driven-voi-eventbridge-step-functions-va-sns-gjLN07bj432): Vietnamese version
+* [X Article](https://x.com/leebin89/article/2134911266204643653)

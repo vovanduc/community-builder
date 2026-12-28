@@ -230,3 +230,8 @@ Part 3 mirrors the stack on AWS (S3 + CloudFront + Lambda + DynamoDB TTL) and co
 | Live lab | https://lab.vovanduc.tech/stage-drop/ |
 | Agent setup (portable) | https://github.com/vovanduc/stage-drop/blob/master/docs/agent-setup.md |
 | Official CF agent prompt | https://developers.cloudflare.com/agent-setup/prompt.md |
+
+## This post on other sites
+
+* [Viblo](https://viblo.asia/p/staging-web-tinh-tuc-thi-khong-can-tai-khoan-mo-xe-cloudflare-drop-va-tu-dung-stage-drop-OXLA0xmwJGr): Vietnamese version
+* [X Article](https://x.com/leebin89/article/2113839004202520780)

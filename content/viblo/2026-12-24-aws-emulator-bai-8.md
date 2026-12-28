@@ -127,4 +127,8 @@ Emulator dùng để phát triển. Đừng dùng nó để kiểm tra bảo m�
 
 Muốn thử thì khởi động emulator, chạy `./deploy.sh` rồi `./scenarios.sh`. Bảng cuối cùng đặt hai chế độ cạnh giá trị mong đợi.
 
-Bản tiếng Anh (DEV.to): https://dev.to/vovanduc/6-good-payments-hit-the-dead-letter-queue-without-running-once-sqs-batches-on-aws-emulator-3jho
+## Bài này trên các nền tảng khác
+
+* [DEV.to](https://dev.to/vovanduc/6-good-payments-hit-the-dead-letter-queue-without-running-once-sqs-batches-on-aws-emulator-3jho): bản tiếng Anh
+* [AWS Builder Center](https://builder.aws.com/content/3NxTT7cO9Fa3fGavFRtQ3b1dG0E/6-good-payments-hit-the-dead-letter-queue-without-running-once-sqs-batches-on-aws-emulator): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2136006725434302539): bản tiếng Anh

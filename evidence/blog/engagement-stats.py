@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Tương tác của mọi bài đã đăng trên X, Viblo và DEV.to: views, like, share, reply/bình luận.
+"""Tương tác của mọi bài đã đăng trên X, Viblo, DEV.to và AWS Builder Center: views, like, share, reply/bình luận.
 
 Chạy:  DEV_TO_API_KEY=$(security find-generic-password -s devto -w) python3 evidence/blog/engagement-stats.py
        (không có key vẫn chạy, chỉ thiếu views DEV.to)
+       Views Builder Center chỉ hiện cho tác giả đã đăng nhập, nên bình thường chạy qua evidence/blog/check-engagement.sh:
+       script đó lấy views từ trình duyệt Orca, truyền vào biến BUILDER_VIEWS, và like bình luận mới.
 Ghi:   engagement-stats.csv    mỗi ngày một snapshot cho mỗi bài (chạy lại trong ngày thì ghi đè ngày đó)
        engagement-comments.csv mọi bình luận của người khác đã thấy; lần chạy sau chỉ báo bình luận mới
-Danh sách bài: link x.com/leebin89/... và viblo.asia/p/... có trong evidence/ + content/; DEV.to lấy qua API.
+Danh sách bài: link x.com/leebin89/..., viblo.asia/p/... và builder.aws.com/content/... có trong evidence/ + content/
+(link Builder Center của tác giả khác tự bị loại); DEV.to lấy qua API.
 Không thấy được: reply của người khác dưới post mình đăng mà repo không ghi link (vd. reply vào post người khác),
 mention. Hai loại đó xem ở https://x.com/notifications (cần đăng nhập).
 """
-import csv, datetime, json, os, pathlib, re, sys, urllib.request
+import csv, datetime, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).parent
@@ -20,21 +23,31 @@ COMMENT_FIELDS = ["platform", "post_id", "comment_id", "author", "created_at", "
 X_HANDLE, DEVTO_USER = "leebin89", "vovanduc"
 X_RE = re.compile(rf"x\.com/{X_HANDLE}/(?:status|article)/(\d+)")
 VIBLO_RE = re.compile(r"viblo\.asia/p/([A-Za-z0-9-]+)")
+BUILDER_RE = re.compile(r"builder\.aws\.com/content/([A-Za-z0-9]+)")
+BUILDER_API = "https://api.builder.aws.com/cs/v2"
+BUILDER_ME = "a5d79899-953b-43a2-9a57-71806ef6620a"  # creatorId of "Duc Vo"
 
 
 def get(url, headers=None):
     req = urllib.request.Request(url, headers={"user-agent": "community-builder-stats", **(headers or {})})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    for wait in (3, 10, None):  # fxtwitter returns 404 for live posts now and then
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.URLError:
+            if wait is None:
+                raise
+            time.sleep(wait)
 
 
 def inventory():
-    xs, vs = set(), set()
+    xs, vs, bs = set(), set(), set()
     for p in [*ROOT.glob("evidence/**/*.md"), *ROOT.glob("content/**/*.md")]:
         t = p.read_text(errors="ignore")
         xs.update(X_RE.findall(t))
+        bs.update(BUILDER_RE.findall(t))
         vs.update(slug.rsplit("-", 1)[-1] for slug in VIBLO_RE.findall(t))  # the post id is the slug's last segment
-    return sorted(xs), sorted(vs)
+    return sorted(xs), sorted(vs), sorted(bs)
 
 
 def x_posts(ids):
@@ -109,6 +122,38 @@ def devto_comments(posts):
     return found
 
 
+def builder_posts(ids):
+    views = json.loads(os.environ.get("BUILDER_VIEWS") or "{}")
+    with ThreadPoolExecutor(8) as ex:
+        arts = list(ex.map(lambda i: (i, get(f"{BUILDER_API}/articles?articleId=%2Fcontent%2F{i}")), ids))
+    return [{"platform": "builder", "id": i, "views": views.get(i, ""), "likes": a.get("likesCount", 0),
+             "comments": a.get("commentsCount", 0), "url": f"https://builder.aws.com{a['uri']}", "title": a["title"]}
+            for i, a in arts if a["author"]["creatorId"] == BUILDER_ME]
+
+
+def builder_comments(posts):
+    found = []
+    def walk(post, content_id, kind):
+        url = f"{BUILDER_API}/comments/public?contentId={content_id}&contentType={kind}"
+        page = get(url)
+        comments = page["comments"]
+        while page.get("cursor"):
+            page = get(f"{url}&cursor={urllib.parse.quote(page['cursor'], safe='')}")
+            comments += page["comments"]
+        for c in comments:
+            if c["author"]["creatorId"] != BUILDER_ME and not c["isDeleted"]:
+                at = datetime.datetime.fromtimestamp(c["createdAt"] / 1000, datetime.timezone.utc)
+                found.append({"platform": "builder", "post_id": post["id"], "comment_id": c["commentId"],
+                              "author": c["author"]["preferredName"], "created_at": at.isoformat(timespec="seconds"),
+                              "url": post["url"], "text": c["markdownDescription"].strip()})
+            if c.get("commentsCount"):
+                walk(post, c["commentId"], "COMMENT")
+    for p in posts:
+        if p["comments"]:
+            walk(p, f"%2Fcontent%2F{p['id']}", "ARTICLE")
+    return found
+
+
 def read_csv(path):
     return list(csv.DictReader(path.open())) if path.exists() else []
 
@@ -144,7 +189,7 @@ def one_line(s, n):
 def report(snap, prev, new_comments, viblo_more):
     cols = [("views", "views"), ("likes", "like"), ("reposts", "repost"), ("quotes", "quote"),
             ("bookmarks", "save"), ("replies", "reply"), ("comments", "cmt")]
-    for plat in ("x", "viblo", "devto"):
+    for plat in ("builder", "x", "viblo", "devto"):
         rows = sorted((r for r in snap if r["platform"] == plat), key=lambda r: -int(r.get("views") or 0))
         if not rows:
             continue
@@ -164,6 +209,7 @@ def report(snap, prev, new_comments, viblo_more):
 def selftest():
     assert X_RE.findall("x.com/leebin89/status/1 x.com/other/status/2 x.com/leebin89/article/3") == ["1", "3"]
     assert VIBLO_RE.findall("viblo.asia/p/abc-transliterat-QyJKzn3Q4Me)") == ["abc-transliterat-QyJKzn3Q4Me"]
+    assert BUILDER_RE.findall("(https://builder.aws.com/content/3NxTT7/6-good builder.aws.com/community/x)") == ["3NxTT7"]
     rows = [{"date": "2026-12-20", "platform": "x", "id": "1", "views": "5"},
             {"date": "2026-12-23", "platform": "x", "id": "1", "views": "9"},
             {"date": "2026-12-24", "platform": "x", "id": "1", "views": "12"}]
@@ -175,13 +221,13 @@ def selftest():
 
 def main():
     today = datetime.date.today().isoformat()
-    xids, vids = inventory()
-    xp, vp, dp = x_posts(xids), viblo_posts(vids), devto_posts()
-    found = x_replies(xp) + devto_comments(dp)
+    xids, vids, bids = inventory()
+    xp, vp, dp, bp = x_posts(xids), viblo_posts(vids), devto_posts(), builder_posts(bids)
+    found = x_replies(xp) + devto_comments(dp) + builder_comments(bp)
 
     old = read_csv(STATS)
     prev = previous(old, today)
-    snap = [{**r, "date": today, "title": one_line(r["title"], 100)} for r in xp + vp + dp]
+    snap = [{**r, "date": today, "title": one_line(r["title"], 100)} for r in xp + vp + dp + bp]
     write_csv(STATS, STAT_FIELDS, [r for r in old if r["date"] != today] + snap)
 
     ledger = read_csv(COMMENTS)

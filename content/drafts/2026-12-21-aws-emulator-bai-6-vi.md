@@ -214,3 +214,9 @@ Bảy test pass trong 4,28 s trên emulator. Mỗi test reset đàn robot trư�
 Mấy con robot là script, và chúng nói chuyện với HTTP data plane (`iot-data`, `iot-jobs-data`) chứ không phải MQTT. Boot check là một cờ cộng với việc kiểm chuỗi `FAKE-ONNX`, nên nó không nói gì về chuyện một policy thật có load được không. Mình không ký artifact, nên kiểm tra toàn vẹn duy nhất là SHA-256 đi cùng URL trong một job document. Ai sửa được document thì sửa được cả hai. Mình cũng không gắn IoT policy cho robot, và AWS dặn không dùng emulator để test bảo mật.
 
 Với `maximumPerMinute: 2`, lịch walk-v3 sẽ kéo dài vài phút trên một service thật sự áp tốc độ, nên mình chưa chứng minh được cùng test đó pass trên AWS. Các con số abort đúng với cả hai cách đọc tài liệu, nhưng mình chỉ chạy chúng ở đây.
+
+## Bài này trên các nền tảng khác
+
+* [DEV.to](https://dev.to/vovanduc/a-job-abort-cancels-only-the-robot-that-hadnt-started-an-ota-rollout-to-5-robots-with-iot-jobs-on-6g0): bản tiếng Anh
+* [AWS Builder Center](https://builder.aws.com/content/3NxT2QtL3m0leJSTPBP90V6LAyv/a-job-abort-cancels-only-the-robot-that-hadnt-started-an-ota-rollout-to-5-robots-with-iot-jobs-on-aws-emulator-and-four-places-it-differs-from-the-docs): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2135932052520525993): bản tiếng Anh

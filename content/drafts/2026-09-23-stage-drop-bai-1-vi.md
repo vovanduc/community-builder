@@ -228,3 +228,8 @@ Phần 3 dựng lại stack trên AWS (S3 + CloudFront + Lambda + DynamoDB TTL) 
 | Live lab | https://lab.vovanduc.tech/stage-drop/ |
 | Agent setup (dùng chung) | https://github.com/vovanduc/stage-drop/blob/master/docs/agent-setup.md |
 | Prompt agent chính thức của CF | https://developers.cloudflare.com/agent-setup/prompt.md |
+
+## Bài này trên các nền tảng khác
+
+* [DEV.to](https://dev.to/vovanduc/instant-static-staging-without-an-account-tearing-down-cloudflare-drop-and-building-stage-drop-46ep): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2113839004202520780): bản tiếng Anh

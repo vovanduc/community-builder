@@ -253,3 +253,9 @@ Lab không có dead-letter queue, không có logic retry cấp ứng dụng hay 
 <!-- sources:
 Same as the English draft (evidence/aws-emulator/2026-12-21/lab-05/00 to 08) and its doc links.
 -->
+
+## Bài này trên các nền tảng khác
+
+* [DEV.to](https://dev.to/vovanduc/123-drone-positions-in-9-stored-iot-core-and-location-geofences-on-aws-emulator-and-the-iot-3k6k): bản tiếng Anh
+* [AWS Builder Center](https://builder.aws.com/content/3NxPDruxw0etAgFnZHqNqE14SQT/123-drone-positions-in-9-stored-iot-core-and-location-geofences-on-aws-emulator-and-the-iot-action-that-does-nothing): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2135922420699762791): bản tiếng Anh

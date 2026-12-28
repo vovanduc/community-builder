@@ -2,13 +2,15 @@
 
 > Soạn 2026-12-21 (F005). Đọc trực tiếp trang chính thức, đếm thư mục thành viên, đối chiếu với `evidence/`. Phần tiếng Anh là bản nháp trả lời cho form (form bằng tiếng Anh). Mọi nguồn truy cập ngày 2026-12-21.
 
+> **Cập nhật 2026-12-28:** đã có 9 bài AWS (8 phần series AWS Emulator và 1 bài gọi Bedrock thật), đăng đủ trên AWS Builder Center với 305 lượt xem, 125 like, 19 bình luận của người khác ([số từng bài](../evidence/blog/2026-12-25-aws-emulator-builder-center.md)). Trang chính thức vẫn chỉ có nút "Join the waitlist". Mục 1, 4, 5, 6 đã sửa theo số mới; mục 2, 3, 7, 8 giữ nguyên như ngày 2026-12-21.
+
 ## 1. Tóm tắt
 
 1. **Ngày mở cửa:** trang chính thức chưa công bố ngày. Hôm nay trang vẫn chỉ có nút "Join the waitlist" (https://builder.aws.com/community/community-builders). "Đầu tháng 1/2027" là dự đoán của bên thứ ba: Gwei Michael Wawa, 2026-12-02: "Based on past cycles, the 2027 window is expected to open in early January 2027" (https://builder.aws.com/content/3MrtyL4l4jFSyAk9XnNHlk4TFwN/how-to-become-an-aws-community-builder-in-a-practical-playbook-for-dev-ops-and-cloud-engineers). Đợt 2026 đóng 21/01/2026 và kết quả đầu tháng 3 (cùng nguồn). Đây là suy từ chu kỳ cũ, chưa phải thông báo của AWS.
 2. **Hạng mục ĐÃ CHỐT (anh Đức, 2026-12-21): nộp Serverless tạm thời để được nhận trước, chuyển lên AI Engineering sau.** Phần dưới giữ nguyên lập luận lúc đề xuất. Lý do: 2 trong 4 bài AWS (bài 2, 3) và repo lab đúng với mô tả hạng mục Serverless; AI Engineering mới có 1 bài (bài 4) và bài đó không chạy được Bedrock. Chi tiết và đánh đổi ở mục 3. Đây là đề xuất khác với F005 (đã chốt AI Engineering), anh quyết.
-3. **Khoảng trống số 1: không có bằng chứng tác động.** 5 bài trên DEV.to đều 0 reaction, 0 comment (API công khai, 2026-12-21). Cả 4 bài AWS đăng cùng ngày 21/12, trong khi người trong chương trình khuyên nộp bài đã đăng vài tháng và có tương tác.
+3. **Bằng chứng tác động: đã có, còn mỏng.** Builder Center có 125 like và 19 bình luận của người khác trên 9 bài (2026-12-28), nhưng phần lớn bình luận chỉ một hai từ; bình luận kỹ thuật chỉ có hai, đều ở phần 8. DEV.to và Viblo vẫn 0 reaction, 0 bình luận. Mọi bài AWS đều đăng trong tháng 12/2026, trong khi người trong chương trình khuyên nộp bài đã đăng vài tháng.
 4. **Khoảng trống số 2: không có bằng chứng cộng đồng ngoài blog.** `evidence/talks/`, `community/`, `open-source/`, `demos/` chỉ có README rỗng. Chưa có talk, meetup, câu trả lời re:Post, PR.
-5. **Khoảng trống số 3: nội dung AI-on-AWS chưa chạm dịch vụ AI thật.** Bài 4 ghi rõ Titan/Cohere trả HTTP 424 trên emulator. Nếu muốn nộp AI Engineering phải có ít nhất 1–2 bài chạy Bedrock thật trước khi nộp. Ngoài ra: không dùng AI để viết câu trả lời trong form (xem mục 4).
+5. **Khoảng trống số 3: mới có một bài chạy Bedrock thật.** Bài ngày 2026-12-26 gọi Titan Text Embeddings V2 trong sandbox workshop miễn phí của AWS. Một bài chưa đủ để đổi sang AI Engineering, nên vẫn nộp Serverless. Ngoài ra: không dùng AI để viết câu trả lời trong form (xem mục 4).
 
 ## 2. Chương trình nói gì (nguyên văn)
 
@@ -98,37 +100,57 @@ Q4–Q7 là từ đợt 2025. Q1–Q3 là mô tả đợt 2026 của người đ
 
 Câu trả lời dưới đây đã chạy `python3 checks/ai_tells.py` trên file tạm chỉ chứa phần tiếng Anh (kết quả ở cuối mục). Chỗ tôi đặt cam kết tương lai (talk, mỗi tháng một lab, trả lời re:Post) là **việc anh phải tự quyết có làm hay không**; xóa nếu không định làm. Câu "lead product work" lấy từ định vị trong ADR 0002, anh xác nhận cho đúng với hồ sơ thật.
 
-### A1. Your story with AWS (Q3, ~1,000 characters; this draft: 856)
+### A1. Your story with AWS (Q3, ~1,000 characters; this draft: 870)
 
-I started as a developer, moved into DevOps and cloud infrastructure, and now lead product work that includes AI features. On AWS I mostly build serverless backends. In December 2026 I published a four-part series on AWS Emulator, and every lab is in one public repo with CI. Part 2 builds an Orders API on Lambda, HTTP API and DynamoDB. Part 3 adds EventBridge, SQS, Step Functions and SNS, and shows three permission mistakes where the first call passes and the failure shows up later. I also publish each part in Vietnamese on Viblo, because hands-on AWS material in Vietnamese is hard to find. As a Community Builder I would keep publishing tested labs, join the calls, and give a talk at a Vietnamese AWS user group. I would use the service team sessions to learn what changes in Lambda and Step Functions, then write labs that other people can rerun.
+I started as a developer. I moved into DevOps and cloud infrastructure, and now I lead product work that includes AI features. On AWS I mostly build serverless backends. In December 2026 I published an eight-part series on AWS Emulator, and every lab is in one public repo with CI. Part 3 shows three permission mistakes where the first call passes and the failure shows up later. Part 8 shows how one bad SQS message sends good payments to the dead-letter queue. A reader found an alarm I had missed. I also publish each part in Vietnamese on Viblo, because hands-on AWS material in Vietnamese is hard to find. As a Community Builder I would keep publishing tested labs, join the calls, and give a talk at a Vietnamese AWS user group. I would use the service team sessions to learn what changes in Lambda and Step Functions, then write labs that other people can rerun.
 
 ### A2. Your best public contributions (Q2, 2 to 3 links)
 
-1. A serverless Orders API in 8 seconds, no AWS account: Lambda, HTTP API and DynamoDB on AWS Emulator. https://dev.to/vovanduc/a-serverless-orders-api-in-8-seconds-no-aws-account-lambda-http-api-and-dynamodb-on-aws-emulator-5cj1
-2. Three permission mistakes that pass the first call on AWS Emulator: an event-driven Orders app with EventBridge, Step Functions and SNS. https://dev.to/vovanduc/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-16m4
-3. The lab repository behind the series, with four labs and a passing GitHub Actions run. https://github.com/vovanduc/aws-emulator-labs
+1. 6 good payments hit the dead-letter queue without running once: SQS batches on AWS Emulator. https://builder.aws.com/content/3NxTT7cO9Fa3fGavFRtQ3b1dG0E/6-good-payments-hit-the-dead-letter-queue-without-running-once-sqs-batches-on-aws-emulator
+2. Three permission mistakes that pass the first call on AWS Emulator: an event-driven Orders app with EventBridge, Step Functions and SNS. https://builder.aws.com/content/3NxKtuLdqpuyyWFsdJ7Isf2E8lV/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-eventbridge-step-functions-and-sns
+3. The lab repository behind the series, with eight labs and a passing GitHub Actions run. https://github.com/vovanduc/aws-emulator-labs
 
-Nếu chọn AI Engineering: thay link 1 bằng bài 4 (https://dev.to/vovanduc/semantic-search-in-13-ms-with-no-aws-account-s3-vectors-on-aws-emulator-and-the-one-thing-it-4ph8), và chỉ nên làm vậy sau khi có bài Bedrock thật. Không đưa X Article làm link chính: Shafraz Rahim nói link mạng xã hội không tính là đóng góp (xem mục 2), dù X Article là bài dài.
+Đề xuất 2026-12-28, chờ anh Đức chốt: phần 8 thay phần 2 vì có nhiều like nhất (31) và có trao đổi kỹ thuật thật; dùng link Builder Center vì tương tác nằm ở đó.
+
+Nếu chọn AI Engineering: thay link 1 bằng bài gọi Bedrock thật (https://builder.aws.com/content/3O0AKDpjFW9VGHYaLqkKExReGwB/real-bedrock-embeddings-in-a-free-aws-workshop-sandbox). Không đưa X Article làm link chính: Shafraz Rahim nói link mạng xã hội không tính là đóng góp (xem mục 2), dù X Article là bài dài.
 
 ### A3. What have you done to increase knowledge sharing? (Q4)
 
-I wrote four hands-on posts on DEV.to on 2026-12-21. Each one has a lab in the public repo, two architecture diagrams, and the exact commands and error messages from my own runs. Part 2 reports 10 passing tests for the Orders API, and part 3 reports 6 passing tests for the event-driven flow. Part 4 reports what failed: the emulator returned HTTP 424 for a Bedrock embedding request, so I used a local embedding model and said so in the post. I published the Vietnamese versions on Viblo the same day. I have not given a talk or run a meetup yet.
+I wrote nine hands-on AWS posts in December 2026: an eight-part series on AWS Emulator, and one on real Bedrock embeddings in a free workshop sandbox. The labs are public, with CI. Every command and error message comes from my own runs. Part 4 reports what failed: the emulator returned HTTP 424 for a Bedrock embedding request, so I used a local model, then ran the same comparison on real Titan embeddings later. I publish in English on AWS Builder Center and DEV.to, and in Vietnamese on Viblo. A reader asked about alarms under part 8. I told him what I knew, and what I had not tested. No talks or meetups yet.
 
 ### A4. What is your interest area in technology? (Q5)
 
-Serverless on AWS: Lambda, HTTP API, DynamoDB, EventBridge, SQS, Step Functions and SNS, and how permissions between them fail. My posts 2 and 3 cover that area, and the repo has the code. Part 3 is the one I would point to, because it shows IAM errors that return success on the first call.
+Serverless on AWS: Lambda, HTTP API, DynamoDB, EventBridge, SQS, Step Functions and SNS, and how they fail. See posts 2, 3 and 8. Part 3 shows IAM errors that return success on the first call. Part 8 shows good messages landing in a dead-letter queue because one message in their batch was bad.
 
 ### A5. Why do you want to join? (Q6)
 
-I want direct access to the people who build Lambda and Step Functions, so that my labs match how the services behave now. I also want a regular audience of builders who will rerun my labs and tell me where they break. At the moment my four posts have no reactions or comments, so I have no feedback loop outside my own tests.
+I want direct access to the people who build Lambda and Step Functions, so that my labs match how the services behave now. I also want a regular audience of builders who will rerun my labs and tell me where they break. The best comment so far told me that my SQS fix silences the Lambda Errors alarm. I want more of those.
 
 ### A6. What are your interests in AWS, and where do you see yourself in the future? (Q7)
 
-Today I build and test serverless backends. Next I want to add real Bedrock calls, because part 4 of my series could not do that on the emulator. In a year I want to have published at least one lab a month, spoken at one Vietnamese AWS user group, and answered questions on AWS re:Post.
+Today I build and test serverless backends. I have called Bedrock once, in a workshop sandbox. Next: a Lambda function that calls it from my own account. In a year I want to have published at least one lab a month, spoken at one Vietnamese AWS user group, and answered questions on AWS re:Post.
 
-**Soát giọng văn:** không có `knowledge/conventions/ai-voice.md`; file đúng là `knowledge/gotchas/ai-voice.md` (đã đọc, áp dụng: ngôi thứ nhất, số đo thật, không từ sáo, không bộ ba cho đủ nhịp). Chạy `python3 checks/ai_tells.py` trên file tạm chỉ chứa A1–A6 đúng như trong mục này: `544 words, OK`, `note sentences 29, stdev 6.7, 10-20 band 38%, max 28, min 1`. A3 và A5 là hai chỗ cần sửa khi chốt số liệu: "0 reactions, 0 comments" đúng ngày 2026-12-21 và sẽ cũ; cập nhật hoặc bỏ câu đó vào ngày nộp.
+**Soát giọng văn (2026-12-28):** `python3 checks/ai_tells.py` trên file tạm chỉ chứa A1–A6 báo `506 words, OK`. Luật giọng văn ở `knowledge/gotchas/ai-voice.md`. Đây vẫn là nháp của agent, anh phải tự viết lại trước khi nộp.
 
 ## 5. Bảng bằng chứng (link công khai)
+
+**AWS Builder Center, 2026-12-28.** Đây là bảng dùng khi điền form; bình luận tính cả 1 câu trả lời của mình ở phần 8. Cập nhật lại ngay trước khi nộp bằng `evidence/blog/check-engagement.sh`.
+
+| Bài | Xem | Like | Bình luận |
+|---|---|---|---|
+| [AWS Emulator on my Mac: 49 s to build, 80.1% fidelity, and all state lost on stop](https://builder.aws.com/content/3NxHlhlvV8YhXcAYJ3SuacskhQb/aws-emulator-on-my-mac-s-to-build-fidelity-and-all-state-lost-on-stop) | 55 | 12 | 4 |
+| [A serverless Orders API in 8 seconds, no AWS account: Lambda, HTTP API and DynamoDB on AWS Emulator](https://builder.aws.com/content/3NxKf5zpzaMq4gb5UnJp9Yi8ZnR/a-serverless-orders-api-in-seconds-no-aws-account-lambda-http-api-and-dynamo-db-on-aws-emulator) | 27 | 11 | 1 |
+| [Three permission mistakes that pass the first call on AWS Emulator: an event-driven Orders app with ](https://builder.aws.com/content/3NxKtuLdqpuyyWFsdJ7Isf2E8lV/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-event-bridge-step-functions-and-sns) | 30 | 11 | 1 |
+| [Semantic search in 13 ms with no AWS account: S3 Vectors on AWS Emulator, and the one thing it can't](https://builder.aws.com/content/3NxL76cZHXy16sVWrnMrgOFkmsz/semantic-search-in-ms-with-no-aws-account-s-vectors-on-aws-emulator-and-the-one-thing-it-cant-fake-bedrock-embeddings) | 44 | 17 | 3 |
+| [123 drone positions in, 9 stored: IoT Core and Location geofences on AWS Emulator, and the IoT actio](https://builder.aws.com/content/3NxPDruxw0etAgFnZHqNqE14SQT/drone-positions-in-stored-io-t-core-and-location-geofences-on-aws-emulator-and-the-io-t-action-that-does-nothing) | 15 | 5 | 0 |
+| [A job abort cancels only the robot that hadn't started: an OTA rollout to 5 robots with IoT Jobs on ](https://builder.aws.com/content/3NxT2QtL3m0leJSTPBP90V6LAyv/a-job-abort-cancels-only-the-robot-that-hadnt-started-an-ota-rollout-to-robots-with-io-t-jobs-on-aws-emulator-and-four-places-it-differs-from-the-docs) | 27 | 11 | 1 |
+| [One event from 61 Kinesis records, still one after two replays: a pipeline with locked evidence and ](https://builder.aws.com/content/3NxTFHLpj9rr7IIsD3GIS0Crbhj/one-event-from-kinesis-records-still-one-after-two-replays-a-pipeline-with-locked-evidence-and-human-review-on-aws-emulator) | 22 | 11 | 0 |
+| [6 good payments hit the dead-letter queue without running once: SQS batches on AWS Emulator](https://builder.aws.com/content/3NxTT7cO9Fa3fGavFRtQ3b1dG0E/good-payments-hit-the-dead-letter-queue-without-running-once-sqs-batches-on-aws-emulator) | 47 | 31 | 7 |
+| [Real Bedrock embeddings in a free AWS workshop sandbox](https://builder.aws.com/content/3O0AKDpjFW9VGHYaLqkKExReGwB/real-bedrock-embeddings-in-a-free-aws-workshop-sandbox) | 38 | 16 | 3 |
+
+Cùng ngày: DEV.to 10 bài có 152 lượt xem, Viblo 10 bài có 206 lượt xem, X 128 post có 1.679 lượt xem; cả ba chưa có bình luận của người khác.
+
+**Các link khác, kiểm ngày 2026-12-21** (chỉ gồm 4 phần đầu của series):
 
 Tất cả link dưới đây đã trả HTTP 200 hoặc có `published_at` qua API công khai ngày 2026-12-21 (DEV.to qua `dev.to/api/articles`, X và GitHub qua `curl`; Viblo bài 4 trả 200). Số liệu DEV.to ghi nhận 0 reaction, 0 comment cho mọi bài. Lượt xem DEV.to chỉ có khi đăng nhập; số 54 views của bài #1 lấy từ `evidence/blog/devto-stats.csv` (2026-12-14).
 
@@ -153,11 +175,11 @@ Xếp theo mức tác động lên tiêu chí trích ở FAQ ("evidence and accu
 | # | Hạn | Việc | Tác động / vì sao | Nguồn |
 |---|---|---|---|---|
 | 1 | 2026-12-22 | Kiểm tên: Builder ID, tên hiển thị DEV.to/Viblo/GitHub phải trùng nhau. Tạo Builder ID tại https://builder.aws.com nếu chưa có, đăng nhập vào pulse.aws để chắc đã vào waitlist (repo ghi đã vào 2026-07-16, AWS không gửi email xác nhận). | Rẻ, loại lỗi hay gặp | Shafraz Rahim; Jason Dunn qua Chandra |
-| 2 | 2026-12-22 → 2027-01-04 | Tạo bằng chứng tương tác thật cho 4 bài AWS: đăng lại bản dài trên AWS Builder Center (Builder Center cũng là nơi người duyệt đọc), chia sẻ vào các nhóm dev Việt, hỏi 2–3 người chạy lại lab và để lại nhận xét. Không nhờ ai bấm giả. | Hiện 0 reaction/0 comment; người trong chương trình khuyên chọn bài đã có tương tác | Suraj 2026-07-07; Gwei 2026-12-02 (bên thứ ba) |
+| 2 | 2026-12-22 → 2027-01-04 | **Xong phần đăng Builder Center (2026-12-25, 9 bài); còn mời 2–3 người chạy lại lab.** Tạo bằng chứng tương tác thật cho 4 bài AWS: đăng lại bản dài trên AWS Builder Center (Builder Center cũng là nơi người duyệt đọc), chia sẻ vào các nhóm dev Việt, hỏi 2–3 người chạy lại lab và để lại nhận xét. Không nhờ ai bấm giả. | Hiện 0 reaction/0 comment; người trong chương trình khuyên chọn bài đã có tương tác | Suraj 2026-07-07; Gwei 2026-12-02 (bên thứ ba) |
 | 3 | 2026-12-22 → 2027-01-10 | Trả lời câu hỏi serverless trên AWS re:Post (đặt mục tiêu 10 câu có giải thích vì sao, không chỉ cách làm), lưu link vào `evidence/community/`. Hiện chưa có câu nào trong repo. | Tiêu chí "actively engage with and help build the AWS community"; roadmap.md đã đặt mục tiêu ≥30 câu | FAQ; roadmap §4 |
 | 4 | 2027-01-10 | Quay 1 video walkthrough 5–10 phút lab 03 và đăng YouTube hoặc DEV.to embed (bằng chứng dạng presentation). Còn thời gian thì đăng ký lightning talk ở một AWS User Group Việt Nam. | Chưa có bằng chứng talk; không thể tạo kịp meetup trước tháng 1 | FAQ ("presentations"); Gwei ý 7 |
-| 5 | trước khi nộp | Quyết hạng mục. Nếu vẫn muốn AI Engineering, cần ≥1 bài chạy Bedrock thật (tài khoản AWS thật, có chi phí) được đăng ít nhất vài tuần trước ngày nộp. Gwei cảnh báo đăng dồn sát ngày nộp trông như làm cho đủ. | Quyết định quan trọng nhất của đơn | Vishal Patil; Gwei |
-| 6 | trước khi nộp | Ghi bài 4 và Viblo bài 4 vào `evidence/index.md`; cập nhật số reaction/comment trước ngày nộp. | Để copy link trực tiếp | repo |
+| 5 | trước khi nộp | **Đã chốt Serverless.** Quyết hạng mục. Nếu vẫn muốn AI Engineering, cần ≥1 bài chạy Bedrock thật (tài khoản AWS thật, có chi phí) được đăng ít nhất vài tuần trước ngày nộp. Gwei cảnh báo đăng dồn sát ngày nộp trông như làm cho đủ. | Quyết định quan trọng nhất của đơn | Vishal Patil; Gwei |
+| 6 | trước khi nộp | **Số liệu đã cập nhật 2026-12-28; làm lại ngay trước khi nộp.** Ghi bài 4 và Viblo bài 4 vào `evidence/index.md`; cập nhật số reaction/comment trước ngày nộp. | Để copy link trực tiếp | repo |
 | 7 | trước khi nộp | Hồ sơ nhất quán: LinkedIn, GitHub README, bio DEV.to cùng một câu định vị. Tự viết A1–A6 lại, không dán nháp trong file này. | Chống lỗi "AI-written" và "generic" | Shafraz Rahim; Gwei |
 | 8 | khi cửa mở | Nộp sớm, không chờ ngày cuối; trả lời hết phần pháp lý, nhớ đồng ý email. | Nếu không đồng ý email thì AWS không thể báo kết quả | durrello 2026-08-23; Chandra |
 

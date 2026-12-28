@@ -15,8 +15,10 @@
 5. **Hub then spoke** — Publish **DEV.to EN first** (temporary canonical), then **Viblo VI**. Do not reverse that order without an explicit PO decision.
 6. **Tags** — DEV.to max 4. Prefer: `cloudflare`, `workers`, `typescript`, `opensource` (adjust per bài).
 7. **No Worker/code drive-by** — Blog publish must not change Worker runtime unless the post’s milestone explicitly includes a deploy.
-8. **No internal notes or promises in the body** — no "canonical"/"coming soon"/"Vietnamese version planned" footers; they need revisiting later. The spoke (Viblo VI) links back to the hub instead.
+8. **No internal notes or promises in the body** — no "canonical"/"coming soon"/"Vietnamese version planned" footers; they need revisiting later. Links to versions that are already live are required: see rule 10.
 9. **Voice pass (added 2026-12-21)** — after the fact review, run an editor pass against [knowledge/gotchas/ai-voice.md](../../knowledge/gotchas/ai-voice.md). EN must pass `python3 checks/ai_tells.py <file>` and VI must have no P0 flags from `vi_scan.py scan`. Run `vi_scan.py verify <before> <after>` on both, so numbers, URLs and code stay unchanged.
+
+10. **Links to every other platform (added 2026-12-28)** — each version ends with a section linking to the same post on every other platform where it is live (DEV.to, Viblo, X Article, and AWS Builder Center for AWS posts). Add the missing links to earlier versions after the last platform is published. Steps: [article-pipeline](../../knowledge/runbooks/article-pipeline.md) step 10.
 
 ## Publish mechanics
 

@@ -179,4 +179,8 @@ Có một kiểm tra về tính di động đã pass. Một container `linux/amd
 
 Lab này là ví dụ về cách nối các dịch vụ. Nó không có phân trang, không có ngưỡng khoảng cách, không có xác thực trên route của API, và role của Lambda chỉ bao một index.
 
-Bản tiếng Anh (DEV.to): https://dev.to/vovanduc/semantic-search-in-13-ms-with-no-aws-account-s3-vectors-on-aws-emulator-and-the-one-thing-it-4ph8
+## Bài này trên các nền tảng khác
+
+* [DEV.to](https://dev.to/vovanduc/semantic-search-in-13-ms-with-no-aws-account-s3-vectors-on-aws-emulator-and-the-one-thing-it-4ph8): bản tiếng Anh
+* [AWS Builder Center](https://builder.aws.com/content/3NxL76cZHXy16sVWrnMrgOFkmsz/semantic-search-in-13-ms-with-no-aws-account-s3-vectors-on-aws-emulator-and-the-one-thing-it-cant-fake-bedrock-embeddings): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2134912242923774269): bản tiếng Anh

@@ -166,3 +166,9 @@ Code là file `bedrock_compare.py` trong [vovanduc/aws-emulator-labs](https://gi
 Mình vẫn chưa thấy cả ứng dụng chạy trên AWS. Lambda, HTTP API và chính S3 Vectors ở đó mình chưa đụng tới. Điều nói được bây giờ là cấu trúc request Titan ở phần 4 dùng được, và vector nó trả về lưu và tìm được trong index S3 Vectors trên emulator.
 
 <!-- Nguồn số liệu: giống bản EN (evidence/aws-sandbox/2026-12-25/ run3, run4, probe-readonly, policy, log, terms; knowledge/domain/aws-programs.md; nháp phần 4) -->
+
+## Bài này trên các nền tảng khác
+
+* [DEV.to](https://dev.to/vovanduc/real-bedrock-embeddings-in-a-free-aws-workshop-sandbox-21db): bản tiếng Anh
+* [AWS Builder Center](https://builder.aws.com/content/3O0AKDpjFW9VGHYaLqkKExReGwB/real-bedrock-embeddings-in-a-free-aws-workshop-sandbox): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2136727393549025301): bản tiếng Anh

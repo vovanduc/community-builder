@@ -329,3 +329,9 @@ https://docs.aws.amazon.com/emulator/latest/userguide/security.html
 https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html
 https://builder.aws.com/content/3MVTQ98tCPXlTbUlAS6JPLKMNQN/how-to-test-aws-lambda-locally-using-aws-emulator
 -->
+
+## This post on other sites
+
+* [AWS Builder Center](https://builder.aws.com/content/3NxKf5zpzaMq4gb5UnJp9Yi8ZnR/a-serverless-orders-api-in-8-seconds-no-aws-account-lambda-http-api-and-dynamodb-on-aws-emulator)
+* [Viblo](https://viblo.asia/p/orders-api-serverless-trong-8-giay-khong-can-tai-khoan-aws-lambda-http-api-va-dynamodb-tren-aws-emulator-ZoJjea7Z4Y7): Vietnamese version
+* [X Article](https://x.com/leebin89/article/2134909376527995111)

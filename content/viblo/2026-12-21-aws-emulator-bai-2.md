@@ -280,4 +280,8 @@ Mình không chạy cùng các bước trên AWS thật, nên chỉ so sánh nh�
 
 Có một giới hạn nằm ở code của mình, không phải của emulator: `GET /orders` là DynamoDB `Scan` chỉ trả một trang. Làm lab thì ổn. Khi bảng lớn lên, hãy đi theo `LastEvaluatedKey` hoặc chuyển sang Query.
 
-Bản tiếng Anh (DEV.to): https://dev.to/vovanduc/a-serverless-orders-api-in-8-seconds-no-aws-account-lambda-http-api-and-dynamodb-on-aws-emulator-5cj1
+## Bài này trên các nền tảng khác
+
+* [DEV.to](https://dev.to/vovanduc/a-serverless-orders-api-in-8-seconds-no-aws-account-lambda-http-api-and-dynamodb-on-aws-emulator-5cj1): bản tiếng Anh
+* [AWS Builder Center](https://builder.aws.com/content/3NxKf5zpzaMq4gb5UnJp9Yi8ZnR/a-serverless-orders-api-in-8-seconds-no-aws-account-lambda-http-api-and-dynamodb-on-aws-emulator): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2134909376527995111): bản tiếng Anh

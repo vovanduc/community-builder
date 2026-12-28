@@ -293,3 +293,9 @@ Script xóa API, Pipe, rule, bus, state machine, các hàm, subscription, topic,
 Đây là emulator, không phải AWS. Các demo tương tác ở trên chạy trên phiên bản `1.0.1344` trên một chiếc Mac. Phần CI cũng ghi lại các test của ứng dụng pass trên Linux x86_64. Mình không chạy gì trong số này trên AWS thật. Giới hạn sâu ba lần gọi và các lỗi permission là những gì mình thấy trên emulator, còn AWS thật xử lý các chỗ ấy ra sao thì mình không biết. Emulator cũng là công cụ không phù hợp để kiểm thử bảo mật, như chính guide của nó nói, nên mình không đưa ra kết luận nào về bảo mật. Ba ca permission cho thấy lỗi lộ ra ở đâu trên emulator, không cho thấy một policy là an toàn.
 
 Về phía app, `reserve-stock` chỉ là chỗ giữ chỗ, không có `Retry`, không có outbox giữa bước lưu và `PutEvents`, và `GET /orders` đọc một trang `Scan`. Lab này là ví dụ về cách nối các dịch vụ, không phải code production.
+
+## Bài này trên các nền tảng khác
+
+* [DEV.to](https://dev.to/vovanduc/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-16m4): bản tiếng Anh
+* [AWS Builder Center](https://builder.aws.com/content/3NxKtuLdqpuyyWFsdJ7Isf2E8lV/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-eventbridge-step-functions-and-sns): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2134911266204643653): bản tiếng Anh

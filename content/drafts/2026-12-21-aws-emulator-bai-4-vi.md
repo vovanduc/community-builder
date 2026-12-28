@@ -217,3 +217,9 @@ Các con số latency là số của emulator trên 40 vector. Đường đi qua
 Có một kiểm tra về tính di động đã pass. Một container `linux/amd64` (Python 3.12) và chiếc Mac (arm64, Python 3.13) cho cùng top 3 và cùng khoảng cách tới ba chữ số thập phân với cả ba query. Checksum mà script in ra trên các vector của catalog thì lệch nhẹ, 4,5081 trên x86_64 và 4,5064 trên arm64. Mình đọc là các vector gần nhau nhưng không giống hệt từng bit, đây là suy luận của mình. Điều kiểm tra này cho thấy là thứ hạng giữ nguyên qua hai kiến trúc với ba query đó. Nó không cho thấy các vector khớp tuyệt đối.
 
 Lab này là ví dụ về cách nối các dịch vụ. Nó không có phân trang, không có ngưỡng khoảng cách, không có xác thực trên route của API, và role của Lambda chỉ bao một index.
+
+## Bài này trên các nền tảng khác
+
+* [DEV.to](https://dev.to/vovanduc/semantic-search-in-13-ms-with-no-aws-account-s3-vectors-on-aws-emulator-and-the-one-thing-it-4ph8): bản tiếng Anh
+* [AWS Builder Center](https://builder.aws.com/content/3NxL76cZHXy16sVWrnMrgOFkmsz/semantic-search-in-13-ms-with-no-aws-account-s3-vectors-on-aws-emulator-and-the-one-thing-it-cant-fake-bedrock-embeddings): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2134912242923774269): bản tiếng Anh

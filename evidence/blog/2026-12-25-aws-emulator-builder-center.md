@@ -40,5 +40,33 @@ Phần 1 có 4 bình luận ngắn trong vòng vài phút sau khi đăng ("Nice!
 
 Phần lớn bình luận chỉ có một hai từ. Hai bình luận có nội dung kỹ thuật đều ở phần 8: Shaik Mohammad Azlan Ahmed (metric `Errors` im sau khi dùng partial batch response, nên cảnh báo trên DLQ) và Thiago Zaneti (partial batch response dễ bị bỏ sót).
 
+### Số liệu 2026-12-28
+Tổng 305 lượt xem, 125 like và 20 bình luận (19 của người khác, 1 là câu trả lời Ahmed). Lượt xem đọc bằng tài khoản tác giả, vì trang công khai không hiện. Số từng ngày nằm trong [engagement-stats.csv](engagement-stats.csv), nguyên văn bình luận nằm trong [engagement-comments.csv](engagement-comments.csv) (`platform` = `builder`).
+
+| Bài | Xem | Like | Bình luận |
+|---|---|---|---|
+| Phần 1 | 55 | 12 | 4 |
+| Phần 2 | 27 | 11 | 1 |
+| Phần 3 | 30 | 11 | 1 |
+| Phần 4 | 44 | 17 | 3 |
+| Phần 5 | 15 | 5 | 0 |
+| Phần 6 | 27 | 11 | 1 |
+| Phần 7 | 22 | 11 | 0 |
+| Phần 8 | 47 | 31 | 7 |
+| Sandbox Bedrock | 38 | 16 | 3 |
+
+Cả 19 bình luận của người khác đã được tài khoản "Duc Vo" like (kiểm qua API ngày 2026-12-28).
+
+### Trả lời Ahmed (2026-12-28)
+Tài khoản "Duc Vo" đã trả lời bình luận của Ahmed dưới [phần 8](https://builder.aws.com/content/3NxTT7cO9Fa3fGavFRtQ3b1dG0E/6-good-payments-hit-the-dead-letter-queue-without-running-once-sqs-batches-on-aws-emulator). Sau khi tải lại trang, câu trả lời nằm ngay dưới bình luận của anh ấy và tổng bình luận tăng từ 6 lên 7. Nội dung đã đăng:
+
+> Good catch, and the post should have said it. Fixed mode catches the exception, so `Errors` never sees b-3. I'd page on the DLQ too.
+>
+> The metric filter: yes, but only as a warning. That log line prints once per attempt, so b-3 would count 3 times before it reaches the DLQ. It also needs my code to catch the error. A timeout never gets there. So the `Errors` alarm stays, for that case.
+>
+> There's also `FailedInvokeEventCount` on the event source mapping, which you turn on with `--metrics-config Metrics=EventCount`. The docs say that with partial batch responses on, it includes any event with a non-empty `BatchItemFailures`, and I can't tell from that wording whether it counts the failed messages or the whole batch. I haven't tried it. This lab has no alarms yet.
+>
+> Have you used it?
+
 ## Phục vụ
 AWS Community Builders (hạng mục Serverless): bài nằm trên kênh chính chủ của AWS, gắn với hồ sơ Builder ID mà AWS xem khi xét đơn.

@@ -212,4 +212,8 @@ Mọi con số là số của emulator. 0,8 s publish và 2,8 s relay không nó
 
 Lab không có dead-letter queue, không có logic retry cấp ứng dụng hay chính sách retry được cấu hình riêng, không có alarm, và relay là một script rút queue một lần chứ không phải một service. Nếu Lambda bị gọi hai lần cho một event thì bảng giữ một dòng còn inbox nhận hai cảnh báo.
 
-Bản tiếng Anh (DEV.to): https://dev.to/vovanduc/123-drone-positions-in-9-stored-iot-core-and-location-geofences-on-aws-emulator-and-the-iot-3k6k
+## Bài này trên các nền tảng khác
+
+* [DEV.to](https://dev.to/vovanduc/123-drone-positions-in-9-stored-iot-core-and-location-geofences-on-aws-emulator-and-the-iot-3k6k): bản tiếng Anh
+* [AWS Builder Center](https://builder.aws.com/content/3NxPDruxw0etAgFnZHqNqE14SQT/123-drone-positions-in-9-stored-iot-core-and-location-geofences-on-aws-emulator-and-the-iot-action-that-does-nothing): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2135922420699762791): bản tiếng Anh

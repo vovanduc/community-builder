@@ -261,4 +261,8 @@ Script xóa API, Pipe, rule, bus, state machine, các hàm, subscription, topic,
 
 Về phía app, `reserve-stock` chỉ là chỗ giữ chỗ, không có `Retry`, không có outbox giữa bước lưu và `PutEvents`, và `GET /orders` đọc một trang `Scan`. Lab này là ví dụ về cách nối các dịch vụ, không phải code production.
 
-Bản tiếng Anh (DEV.to): https://dev.to/vovanduc/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-16m4
+## Bài này trên các nền tảng khác
+
+* [DEV.to](https://dev.to/vovanduc/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-16m4): bản tiếng Anh
+* [AWS Builder Center](https://builder.aws.com/content/3NxKtuLdqpuyyWFsdJ7Isf2E8lV/three-permission-mistakes-that-pass-the-first-call-on-aws-emulator-an-event-driven-orders-app-with-eventbridge-step-functions-and-sns): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2134911266204643653): bản tiếng Anh

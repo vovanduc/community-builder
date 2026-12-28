@@ -381,3 +381,9 @@ rm -rf ~/.aws/emulator
 | Fidelity test | https://github.com/aws/aws-emulator-evaluation-suite |
 
 <!-- sources: evidence/aws-emulator/2026-12-21/00-version.txt, 01-docker-build.log, 02-emulator-start.log, 03-linux-deb-install.log, 10-smoke.log, 10-fidelity.py, 10-fidelity.txt, 10-releases.sh, 10-releases.txt, 10-troubleshoot.log, 10-lifecycle.log, 10-node-sdk.log, 10-docker-image.log, 10-lambda-observation.log, 10-bedrock.log; evidence/aws-emulator/2026-12-07-chay-thu-toan-bo.md (85,8% trên 53.816, v1.0.1111); https://docs.aws.amazon.com/emulator/latest/userguide/ pages what-is-service, setting-up, getting-started, getting-started-docker, getting-started-linux, point-sdk-to-emulator, fidelity, security, cli-reference, versioning (đọc 2026-12-21); https://aws.amazon.com/blogs/aws/test-your-applications-against-aws-locally-with-aws-emulator/ ; https://www.aboutamazon.com/news/aws/how-autonomous-ai-agents-built-aws-emulator ; https://api.github.com/repos/aws/aws-emulator (license) ; https://github.com/aws/aws-emulator/releases/tag/v1.0.1344 (scores.json.gz) -->
+
+## Bài này trên các nền tảng khác
+
+* [DEV.to](https://dev.to/vovanduc/aws-emulator-on-my-mac-49-s-to-build-801-fidelity-and-all-state-lost-on-stop-5f3p): bản tiếng Anh
+* [AWS Builder Center](https://builder.aws.com/content/3NxHlhlvV8YhXcAYJ3SuacskhQb/aws-emulator-on-my-mac-49-s-to-build-801percent-fidelity-and-all-state-lost-on-stop): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2134897110504100301): bản tiếng Anh

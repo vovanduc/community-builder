@@ -180,3 +180,9 @@ https://builder.aws.com/faq#workshops
 https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html
 https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html
 -->
+
+## This post on other sites
+
+* [AWS Builder Center](https://builder.aws.com/content/3O0AKDpjFW9VGHYaLqkKExReGwB/real-bedrock-embeddings-in-a-free-aws-workshop-sandbox)
+* [Viblo](https://viblo.asia/p/lay-embedding-bedrock-that-bang-sandbox-aws-mien-phi-cua-workshop-13VM9z9QVY7): Vietnamese version
+* [X Article](https://x.com/leebin89/article/2136727393549025301)
