@@ -14,4 +14,5 @@
 - [x] Trang web: kiểm bằng trình duyệt thật: đăng ký, thêm đơn, tải lại vẫn đăng nhập, đánh dấu xong, đăng xuất, sai mật khẩu, mất kết nối.
 - [x] `npm run build` và CI trên GitHub Actions xanh.
 - [x] README, LICENSE, `.nvmrc`, lockfile; `gitleaks` sạch; đẩy repo public.
-- [ ] Nháp EN + VI, reviewer độc lập, chờ anh Đức duyệt trước khi đăng.
+- [x] Nháp EN + VI, reviewer độc lập, anh Đức duyệt (2026-12-28).
+- [ ] Đăng 4 kênh ngày 2026-12-30.

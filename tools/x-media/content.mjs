@@ -423,4 +423,10 @@ export const P = {
   sub: 'Amplify Your Ideas explained, and a first run with no AWS account',
   stat: '200 []', statLabel: 'what a missing database policy looks like', statSize: 128,
 },
+11: {
+  n: 11, slug: '2026-12-28-amplify-kitchen/part-2', tag: 'AWS AMPLIFY GEN 3', hub: 'AWS Builder Center', foot: 'github.com/vovanduc/amplify-kitchen-screen',
+  coverTitle: 'The order number gave it away',
+  sub: 'A kitchen screen on Amplify Gen 3, running locally with no AWS account',
+  stat: '8 \u2192 16', statLabel: 'my next order id, after 7 orders somewhere else', statSize: 128,
+},
 };

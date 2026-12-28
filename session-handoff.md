@@ -2,6 +2,16 @@
 
 **Last Updated:** 2026-12-28
 
+## Việc hẹn ngày 2026-12-30: đăng bài 2 series Amplify
+Anh Đức đã duyệt đăng bài 2 (app màn hình bếp chạy trên máy) vào **ngày 2026-12-30** («làm như đề xuất», 2026-12-28), đủ 4 kênh và có link chéo. Không đăng sớm hơn. Trước khi đăng, kiểm chưa có bản nào của bài này trên các kênh.
+
+- **Nội dung:** [EN](content/drafts/2026-12-28-amplify-kitchen-bai-2-en.md) và [VI](content/drafts/2026-12-28-amplify-kitchen-bai-2-vi.md). Dòng `[IMAGE: screen]` thay bằng `screen.png`; hai khối mermaid thay bằng `diagram-en-1/2.png` hoặc `diagram-vi-1/2.png` (DEV.to giữ mermaid). Ảnh nằm ở `content/x/2026-12-28-amplify-kitchen/part-2/`, ảnh bìa có bản 5:2 cho X và 16:9 cho Builder Center.
+- **Thứ tự:** Builder Center (bản gốc, chọn series "Building along with a hackathon I can't enter", tags `aws-amplify`, `serverless`, `postgresql`), DEV.to (cùng tên series, canonical về Builder Center), Viblo, X Article (đổi bảng thành danh sách, có sẵn đủ link). Sau đó thêm mục link chéo vào ba bản đầu. Cách làm: [article-pipeline](knowledge/runbooks/article-pipeline.md) bước 10; bằng chứng bài 1 làm mẫu: [bài 1](evidence/blog/2026-12-28-amplify-kitchen-part-1.md).
+- **Kiểm trước khi đăng:** CI của [amplify-kitchen-screen](https://github.com/vovanduc/amplify-kitchen-screen) còn xanh.
+- **Sau khi đăng:** ghi bằng chứng, chạy `evidence/blog/check-engagement.sh`, rồi làm bài 3.
+
+Hướng mở rộng sang Google và nền tảng khác do phiên Orca "Google expansion research" làm riêng; phiên này không đụng vào.
+
 ## Chốt 2026-12-28: đã trả lời Ahmed trên AWS Builder Center
 Câu trả lời cho Shaik Mohammad Azlan Ahmed dưới phần 8 đã đăng ngày 2026-12-28, nên không đăng lại ([nội dung và cách kiểm](evidence/blog/2026-12-25-aws-emulator-builder-center.md)). Việc kế: xem anh ấy có trả lời tiếp không, và làm tiếp mục «Recommended Next Step» đầu `progress.md` (hồ sơ AWS Community Builders đã cập nhật, chờ anh Đức duyệt).
 
