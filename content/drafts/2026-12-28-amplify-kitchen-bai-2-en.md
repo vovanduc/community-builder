@@ -24,7 +24,7 @@ This version runs entirely on my Mac. The code is at [vovanduc/amplify-kitchen-s
 You need Docker or Finch, Node 22.12 or newer, and AWS CLI 2.43.0 or newer, the first version with the `amplifygen3` command.
 
 ```bash
-git clone https://github.com/vovanduc/amplify-kitchen-screen
+git clone --branch part-2 https://github.com/vovanduc/amplify-kitchen-screen
 cd amplify-kitchen-screen
 npm install
 aws amplifygen3 local run
@@ -101,7 +101,7 @@ A's order id: 8
 A's next order id: 16
 ```
 
-A never saw one of B's rows. It still learned that seven orders went through somewhere else between its own two, because the counter is shared by the whole table. With two restaurants in town, that's the neighbour's sales for the evening.
+A never saw one of B's rows. It could still tell that about seven orders went through somewhere else between its own two, because the counter is shared by the whole table. (A failed insert can use up a number as well, so it's an estimate.) With two restaurants in town, that's the neighbour's sales for the evening.
 
 Row level security hides rows. It doesn't hide what your ids say about them. The fix is one line, `id uuid primary key default gen_random_uuid()`, and the list now sorts by `created_at`.
 

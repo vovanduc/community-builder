@@ -7,8 +7,9 @@ Anh Đức đã duyệt đăng bài 2 (app màn hình bếp chạy trên máy) v
 
 - **Nội dung:** [EN](content/drafts/2026-12-28-amplify-kitchen-bai-2-en.md) và [VI](content/drafts/2026-12-28-amplify-kitchen-bai-2-vi.md). Dòng `[IMAGE: screen]` thay bằng `screen.png`; hai khối mermaid thay bằng `diagram-en-1/2.png` hoặc `diagram-vi-1/2.png` (DEV.to giữ mermaid). Ảnh nằm ở `content/x/2026-12-28-amplify-kitchen/part-2/`, ảnh bìa có bản 5:2 cho X và 16:9 cho Builder Center.
 - **Thứ tự:** Builder Center (bản gốc, chọn series "Building along with a hackathon I can't enter", tags `aws-amplify`, `serverless`, `postgresql`), DEV.to (cùng tên series, canonical về Builder Center), Viblo, X Article (đổi bảng thành danh sách, có sẵn đủ link). Sau đó thêm mục link chéo vào ba bản đầu. Cách làm: [article-pipeline](knowledge/runbooks/article-pipeline.md) bước 10; bằng chứng bài 1 làm mẫu: [bài 1](evidence/blog/2026-12-28-amplify-kitchen-part-1.md).
+- **Đổi sau khi duyệt (2026-12-28):** lệnh `git clone` thêm `--branch part-2`, và đoạn số đơn nói rõ đó là con số ước lượng (lần thêm đơn bị lỗi cũng tốn một số).
 - **Kiểm trước khi đăng:** CI của [amplify-kitchen-screen](https://github.com/vovanduc/amplify-kitchen-screen) còn xanh.
-- **Sau khi đăng:** ghi bằng chứng, chạy `evidence/blog/check-engagement.sh`, rồi làm bài 3.
+- **Sau khi đăng:** ghi bằng chứng, chạy `evidence/blog/check-engagement.sh`, rồi xem bài 3 (đã viết xong ngày 2026-12-28, chờ anh Đức duyệt; xem `progress.md`).
 
 Hướng mở rộng sang Google và nền tảng khác do phiên Orca "Google expansion research" làm riêng; phiên này không đụng vào.
 

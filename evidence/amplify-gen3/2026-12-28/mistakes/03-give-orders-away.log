@@ -1,0 +1,6 @@
+A moves its order to B, filtered by id: 409 WRITE_CONFLICT
+   B's screen: []
+A moves its order to B, no filter, returning rows: 409 WRITE_CONFLICT
+   B's screen: []
+A moves its order to B, no filter, nothing returned: 204 no error
+   B's screen: [{"item":"100 pizzas"}]

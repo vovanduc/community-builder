@@ -1,0 +1,6 @@
+## 04 A sets owner_id to B: 409 WRITE_CONFLICT
+   B's screen now shows: []
+## 07 A's numbers, with 5 of B's orders in between: 49 55
+## 08 B tries a ticket name before A uses it: 201
+   and after: 409 WRITE_CONFLICT
+## 09 A reads its own orders: 200 [] no error

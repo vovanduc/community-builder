@@ -1,0 +1,47 @@
+clean schema: lint [] 
+
+## 01-rls-off.sql
+lint: [{"schema":"public","object":"orders","line":"","level":"error","lint":"policy_exists_rls_disabled","message":"has policies (orders_insert_own, orders_select_own, orders_update_own) but row level security is disabled, so the policies are not enforced"},{"schema":"public","object":"orders","line":"","level":"error","lint":"rls_disabled_in_public","message":"row level security is disabled and authenticated can access the table, so every row is readable/writable through the Data API; run ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY"}]
+two restaurants, passed until: ok   order ids don't count
+newcomer: LEAK relation orders 117 rows
+## 02-using-true.sql
+lint: []
+two restaurants, passed until: ok   order ids don't count
+newcomer: LEAK relation orders 119 rows
+## 03-signed-in-is-enough.sql
+lint: []
+two restaurants, passed until: ok   order ids don't count
+newcomer: LEAK relation orders 121 rows
+## 04-give-orders-away.sql
+lint: [{"schema":"public","object":"orders.orders_update_own","line":"","level":"warning","lint":"permissive_rls_policy","message":"policy allows every row for UPDATE (USING/WITH CHECK is true), so any authenticated caller can change any row"}]
+## 05-owner-view.sql
+lint: [{"schema":"public","object":"open_orders","line":"","level":"error","lint":"security_definer_view","message":"authenticated can query this view, and it runs with its owner's rights, bypassing the row level security of the tables it reads; recreate it WITH (security_invoker = true)"}]
+newcomer: LEAK relation open_orders 94 rows
+## 06-definer-function.sql
+lint: []
+newcomer: LEAK function open_items 95 rows
+## 07-shared-counter.sql
+lint: []
+## 08-unique-across-tenants.sql
+lint: []
+## 09-no-select-policy.sql
+lint: []
+two restaurants, passed until: (first step)
+## 10-no-select-grant.sql
+lint: []
+two restaurants, passed until: (first step)
+newcomer: FAIL relation orders isn't readable at all
+┌─────────┬────────────────────────────┬───────┬─────────────────┬──────────┐
+│ (index) │ mistake                    │ lint  │ two restaurants │ newcomer │
+├─────────┼────────────────────────────┼───────┼─────────────────┼──────────┤
+│ 0       │ '01-rls-off'               │ true  │ true            │ true     │
+│ 1       │ '02-using-true'            │ false │ true            │ true     │
+│ 2       │ '03-signed-in-is-enough'   │ false │ true            │ true     │
+│ 3       │ '04-give-orders-away'      │ true  │ false           │ false    │
+│ 4       │ '05-owner-view'            │ true  │ false           │ true     │
+│ 5       │ '06-definer-function'      │ false │ false           │ true     │
+│ 6       │ '07-shared-counter'        │ false │ false           │ false    │
+│ 7       │ '08-unique-across-tenants' │ false │ false           │ false    │
+│ 8       │ '09-no-select-policy'      │ false │ true            │ false    │
+│ 9       │ '10-no-select-grant'       │ false │ true            │ true     │
+└─────────┴────────────────────────────┴───────┴─────────────────┴──────────┘

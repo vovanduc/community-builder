@@ -23,7 +23,7 @@ Bản này chạy trọn trên máy Mac của mình. Code nằm ở [vovanduc/am
 Bạn cần Docker hoặc Finch, Node từ 22.12, và AWS CLI từ 2.43.0, bản đầu tiên có lệnh `amplifygen3`.
 
 ```bash
-git clone https://github.com/vovanduc/amplify-kitchen-screen
+git clone --branch part-2 https://github.com/vovanduc/amplify-kitchen-screen
 cd amplify-kitchen-screen
 npm install
 aws amplifygen3 local run
@@ -100,7 +100,7 @@ A's order id: 8
 A's next order id: 16
 ```
 
-Quán A không thấy dòng nào của quán B. Nhưng nó vẫn biết có bảy đơn ở đâu đó xen giữa hai đơn của mình, vì cả bảng dùng chung một bộ đếm. Nếu trong khu chỉ có hai quán dùng app, đó chính là doanh số tối nay của quán bên cạnh.
+Quán A không thấy dòng nào của quán B. Nhưng nó vẫn đoán được có khoảng bảy đơn ở đâu đó xen giữa hai đơn của mình, vì cả bảng dùng chung một bộ đếm. (Lần thêm đơn bị lỗi cũng có thể tốn một số, nên đây là con số ước lượng.) Nếu trong khu chỉ có hai quán dùng app, đó chính là doanh số tối nay của quán bên cạnh.
 
 Row level security giấu các dòng. Nó không giấu những gì id nói về các dòng đó. Sửa thì chỉ một dòng, `id uuid primary key default gen_random_uuid()`, và danh sách giờ xếp theo `created_at`.
 

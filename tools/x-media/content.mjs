@@ -429,4 +429,10 @@ export const P = {
   sub: 'A kitchen screen on Amplify Gen 3, running locally with no AWS account',
   stat: '8 \u2192 16', statLabel: 'my next order id, after 7 orders somewhere else', statSize: 128,
 },
+12: {
+  n: 12, slug: '2026-12-28-amplify-kitchen/part-3', tag: 'AWS AMPLIFY GEN 3', hub: 'AWS Builder Center', foot: 'github.com/vovanduc/amplify-kitchen-screen',
+  coverTitle: 'I planted 10 permission mistakes',
+  sub: 'Row level security on Amplify Gen 3, and which checks notice when it breaks',
+  stat: '3 / 10', statLabel: 'noticed by the linter', statSize: 128,
+},
 };
