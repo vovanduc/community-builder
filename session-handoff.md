@@ -2,6 +2,15 @@
 
 **Last Updated:** 2026-12-28
 
+## Đóng phiên 2026-12-28 (chiều): các việc còn mở
+1. **2026-12-30: đăng bài 2** (đã duyệt). Agent không tự chạy theo lịch; anh Đức nhắn "đăng bài 2". Cách làm ở mục dưới.
+2. **2027-01-02: đăng bài 3** (ngày do agent đề xuất). Anh Đức trả lời «ok rồi» ngày 2026-12-28 sau khi được hỏi duyệt bài và ngày; hỏi lại một câu trước khi bấm đăng. Nháp, ảnh và code: `progress.md`.
+3. **Trước khi nộp đơn AWS Community Builders** (dự kiến mở đầu tháng 1/2027): anh Đức tự viết lại câu trả lời A1–A6 bằng giọng của mình ([hồ sơ](roadmap/aws-community-builders-2027-application.md) mục 4). Nhắc anh khi `aws-cb-watch` báo mở đơn.
+4. **Bài 4** (tự cập nhật màn hình bếp, hỏi định kỳ so với WebSocket) chưa bắt đầu. **Bài 6–7** cần tài khoản AWS của anh Đức.
+5. **Bài 3 chưa thử trên AWS thật**, chỉ trên máy; bài có ghi rõ.
+6. **Phiên Google còn 15 file chưa commit** trong cùng thư mục này (`knowledge/`, `roadmap/`, `docs/specs/2026-12-28-google-expansion-research.md`). Phiên đó tự commit; đừng gộp hay xóa.
+7. Backend trên máy đã dừng, dữ liệu thử còn trong Docker. Chạy lại: `aws amplifygen3 local run` trong `~/Code/amplify-kitchen-screen`.
+
 ## Việc hẹn ngày 2026-12-30: đăng bài 2 series Amplify
 Anh Đức đã duyệt đăng bài 2 (app màn hình bếp chạy trên máy) vào **ngày 2026-12-30** («làm như đề xuất», 2026-12-28), đủ 4 kênh và có link chéo. Không đăng sớm hơn. Trước khi đăng, kiểm chưa có bản nào của bài này trên các kênh.
 

@@ -2,6 +2,7 @@
 
 Nhật ký thay đổi tri thức (mới nhất trên cùng).
 
+- 2026-12-28 — Viết bài 3 series Amplify: thêm [gotchas/rls-tests.md](gotchas/rls-tests.md) (test `UPDATE` có bộ lọc che mất lỗi phân quyền; linter chỉ bắt 3 trong 10 lỗi).
 - 2026-12-28 — Sửa tri thức Google theo [báo cáo](../docs/specs/2026-12-28-google-expansion-research.md): Champion Innovators đã gộp vào GDE (03/2025), Google Cloud Innovators đóng với người mới (02/2026), nên Google không còn tầng tự nộp đơn trong bản đồ danh hiệu (domain/google-programs.md, community-builder-landscape.md, glossary.md, runbooks/how-to-apply.md, distribution.md, roadmap/). Anh Đức chốt một bài so Amplify với Firestore sau khi nộp AWS CB (F014); Agents for Impact đợi thể lệ.
 - 2026-12-28 — Đăng bài 1 series Amplify. Tri thức: sửa bài Builder Center phải đăng từ trang Preview (runbooks/article-pipeline.md bước 10); X biến `#Tên` trong Article thành hashtag thật, chèn U+2060 sau dấu `#` nếu chỉ muốn nhắc tên. Nghiên cứu Google: Champion Innovators đã gộp vào GDE từ 03/2025 (docs/specs/2026-12-28-google-expansion-research.md).
 - 2026-12-28 — Hackathon AWS có thể loại người sống ở Việt Nam: đọc mục Eligibility trong tab Rules trước khi bấm Join. Amplify mới (Gen 3) dùng PostgreSQL, Better Auth, PostgREST và có backend chạy trên máy. Chi tiết: roadmap/aws-amplify-your-ideas-2026.md.
