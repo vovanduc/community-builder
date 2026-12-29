@@ -31,7 +31,11 @@ Nơi soạn & lưu bài viết. Mỗi nội dung đi qua 3 lớp: **blog → rep
 | backlog | AI Event Triage — pipeline event → Bedrock phân loại → cảnh báo (structured output, DLQ, cost/latency) | AI Engineering × Serverless | idea | — |
 | **2026-08 (quick-win, user chốt làm)** | Deploy AI API lên Lambda với Self-Managed S3 Code Storage (REFERENCE mode): benchmark COPY vs REFERENCE, chaos test `Inactive`, auto-rollback bằng Version ID — nguồn: [intake](intake/2026-07-28-lambda-self-managed-s3.md) | Serverless × AI Engineering × Ops | idea | — |
 | **backlog (user chốt theo 2026-08-04)** | Agent sandbox: isolate-first (`@cloudflare/computer`) vs container-per-agent — benchmark + so sánh CF vs AWS Bedrock AgentCore vs E2B, đâm giới hạn just-bash — nguồn: [intake](intake/2026-08-04-cloudflare-computer.md) | AI Engineering × Serverless × Cloudflare | idea | — |
-| | | | | |
+| backlog | **Màn hình bếp: Amplify và Firestore** — mở bằng câu hỏi quán A có đọc được đơn quán B không, rồi đo cách nhận đơn mới | Serverless × Firebase | idea | F014: đợi nộp đơn AWS Community Builders và đăng bài 4 Amplify · [nghiên cứu](../docs/specs/2026-12-28-google-expansion-research.md) |
+| backlog | **Kiểm thử phân quyền Firestore** — thử các ca cho phép và từ chối trên app màn hình bếp | Firebase × Kiểm thử | idea | Xem xét sau bài so sánh · [tín hiệu](../evidence/blog/2026-12-29-treg-google-research.md) |
+| backlog | **Gemini Decisions với đơn hàng tiếng Việt** — đo cả ca cần chuyển người kiểm tra | AI × Tiếng Việt | idea | Xem xét sau bài kiểm thử phân quyền · [tín hiệu](../evidence/blog/2026-12-29-treg-google-research.md) |
+| backlog | **Đưa app lên Cloud Run từ AI Studio** — kiểm đường publish không cần tài khoản thanh toán | Google Cloud | idea | Chưa xác nhận tài khoản ở Việt Nam đủ điều kiện · [tín hiệu](../evidence/blog/2026-12-29-treg-google-research.md) |
+| backlog | **Cô lập tác vụ AI trên Cloud Run** | Google Cloud × AI | idea | Ưu tiên thấp · [tín hiệu](../evidence/blog/2026-12-29-treg-google-research.md) |
 
 > Tạo bài mới: copy `_template.md` thành `YYYY-MM-DD-tieu-de.md`. Drafts EN dài: `content/drafts/`.  
 > Publish rules: [docs/plans/publish-checklist.md](../docs/plans/publish-checklist.md).

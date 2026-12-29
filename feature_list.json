@@ -105,7 +105,7 @@
         "Bài EN và VI qua đủ knowledge/runbooks/article-pipeline.md, anh Đức duyệt trước khi đăng, mỗi URL đã đăng trả HTTP 200."
       ],
       "status": "not-started",
-      "evidence": "",
+      "evidence": "Quét thảo luận X, Reddit và Threads ngày 2026-12-29: evidence/blog/2026-12-29-treg-google-research.md. Chưa chạy lab; chưa đổi điều kiện bắt đầu.",
       "dependencies": ["F005"]
     }
   ]

@@ -27,6 +27,7 @@
 ### runbooks/ — quy trình
 - [Vận hành content engine](runbooks/content-engine.md)
 - [Content intake — phân tích nguồn → nội dung gốc](runbooks/content-intake.md)
+- [Treg — tìm thảo luận kỹ thuật trên X, Reddit và Threads](runbooks/treg-research.md)
 - [Kênh xuất bản & phân phối (hub-and-spoke)](runbooks/distribution.md)
 - [Quy trình nộp đơn & chuẩn bị hồ sơ](runbooks/how-to-apply.md)
 - [OSS contribution — sẵn sàng tạo PR (hệ Cloudflare)](runbooks/oss-contribution.md)

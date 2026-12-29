@@ -2,14 +2,17 @@
 
 **Last Updated:** 2026-12-29
 
+## Đóng phiên 2026-12-29
+- Bài 2 Amplify chưa đăng. Khi anh Đức nhắn đăng, dùng gói đã chuẩn bị cho ngày 2026-12-30 ở mục dưới.
+- Treg đã chạy được trên máy. Tra [runbook Treg](knowledge/runbooks/treg-research.md) trước khi tìm ý bài: dùng lượt miễn phí, ưu tiên Reddit và X. [Kết quả quét](evidence/blog/2026-12-29-treg-google-research.md) và [danh sách ý chờ](content/index.md) không đổi điều kiện bắt đầu bài so Amplify với Firestore: đợi nộp đơn AWS và đăng bài 4.
+
 ## Đóng phiên 2026-12-28 (chiều): các việc còn mở
 1. **2026-12-30: đăng bài 2** (đã duyệt). Agent không tự chạy theo lịch; anh Đức nhắn "đăng bài 2". Cách làm ở mục dưới.
 2. **2027-01-02: đăng bài 3** (ngày do agent đề xuất). Anh Đức trả lời «ok rồi» ngày 2026-12-28 sau khi được hỏi duyệt bài và ngày; hỏi lại một câu trước khi bấm đăng. Nháp, ảnh và code: `progress.md`.
 3. **Trước khi nộp đơn AWS Community Builders** (dự kiến mở đầu tháng 1/2027): anh Đức tự viết lại câu trả lời A1–A6 bằng giọng của mình ([hồ sơ](roadmap/aws-community-builders-2027-application.md) mục 4). Nhắc anh khi `aws-cb-watch` báo mở đơn.
 4. **Bài 4** (tự cập nhật màn hình bếp, hỏi định kỳ so với WebSocket) chưa bắt đầu. **Bài 6–7** cần tài khoản AWS của anh Đức.
 5. **Bài 3 chưa thử trên AWS thật**, chỉ trên máy; bài có ghi rõ.
-6. **Phiên Google còn 15 file chưa commit** trong cùng thư mục này (`knowledge/`, `roadmap/`, `docs/specs/2026-12-28-google-expansion-research.md`). Phiên đó tự commit; đừng gộp hay xóa.
-7. Backend trên máy đã dừng, dữ liệu thử còn trong Docker. Chạy lại: `aws amplifygen3 local run` trong `~/Code/amplify-kitchen-screen`.
+6. Backend trên máy đã dừng, dữ liệu thử còn trong Docker. Chạy lại: `aws amplifygen3 local run` trong `~/Code/amplify-kitchen-screen`.
 
 ## Việc hẹn ngày 2026-12-30: đăng bài 2 series Amplify
 Anh Đức đã duyệt đăng bài 2 (app màn hình bếp chạy trên máy) vào **ngày 2026-12-30** («làm như đề xuất», 2026-12-28), đủ 4 kênh và có link chéo. Không đăng sớm hơn. Trước khi đăng, kiểm chưa có bản nào của bài này trên các kênh.
@@ -25,7 +28,7 @@ Anh Đức đã duyệt đăng bài 2 (app màn hình bếp chạy trên máy) v
 - **Kiểm trước khi đăng:** CI của [amplify-kitchen-screen](https://github.com/vovanduc/amplify-kitchen-screen) còn xanh. Ngày 2026-12-29: CI xanh, tag `part-2` đúng commit đã test, cả bốn kênh còn đăng nhập và chưa có bản nào của bài.
 - **Sau khi đăng:** ghi bằng chứng, chạy `evidence/blog/check-engagement.sh`, rồi xem bài 3 (đã viết xong ngày 2026-12-28, chờ anh Đức duyệt; xem `progress.md`).
 
-Hướng mở rộng sang Google và nền tảng khác do phiên Orca "Google expansion research" làm riêng; phiên này không đụng vào.
+Hướng mở rộng sang Google đã có [báo cáo nghiên cứu](docs/specs/2026-12-28-google-expansion-research.md) và mục F014 trong `feature_list.json`.
 
 ## Chốt 2026-12-28: đã trả lời Ahmed trên AWS Builder Center
 Câu trả lời cho Shaik Mohammad Azlan Ahmed dưới phần 8 đã đăng ngày 2026-12-28, nên không đăng lại ([nội dung và cách kiểm](evidence/blog/2026-12-25-aws-emulator-builder-center.md)). Việc kế: xem anh ấy có trả lời tiếp không, và làm tiếp mục «Recommended Next Step» đầu `progress.md` (hồ sơ AWS Community Builders đã cập nhật, chờ anh Đức duyệt).

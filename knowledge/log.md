@@ -74,3 +74,4 @@ Nhật ký thay đổi tri thức (mới nhất trên cùng).
 - 2026-12-27 — Đếm tương tác mọi kênh. Tri thức mới: like và bình luận của bài Builder Center đọc được không cần đăng nhập, từ `likesCount` và `commentsCount` trong HTML trang bài (không có `commentsCount` nghĩa là 0); lượt xem không hiện công khai.
 - 2026-12-26 — Đăng bài sandbox AWS (Builder Center trước, rồi DEV.to, Viblo, X). Tri thức mới: cách thêm một mục vào bài Builder Center đã đăng (knowledge/runbooks/article-pipeline.md bước 10); `tools/x-media` dựng được video không có cảnh terminal và các hàm X nhận đường dẫn gói tuyệt đối.
 - 2026-12-29 — Đo tương tác và soạn sẵn gói đăng bài 2 series Amplify. No new knowledge.
+- 2026-12-29 — Anh Đức chọn lưu Treg để tìm và nghiên cứu về sau. Ghi [runbook Treg](runbooks/treg-research.md): luôn gọi `:free` theo tuần tự, dùng Reddit và X mặc định, chỉ thêm Threads khi phù hợp.
