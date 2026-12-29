@@ -26,6 +26,8 @@ EMAIL_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9][A-Za-z0-9.-]*\.
 PHONE_INTL_RE = re.compile(r"(?<!\w)\+(?!0)\d{1,3}(?:[ \t.\-]\d{2,4}){2,3}(?!\d)")
 # Not right after a word character or a hyphen: "crane-01-20261221T..." is an identifier, not a phone number.
 PHONE_LOCAL_RE = re.compile(r"(?<![\w\-])(?:\+84|0)(?:[ \t.\-]?\d){8,10}(?!\d)")
+# SVG canvas size, e.g. viewBox="0 0 1400 900": digits only, so it cannot hide any other text.
+VIEWBOX_RE = re.compile(r'\bviewBox="[\d\s.\-]*"')
 TEXT_EXT = {".md", ".json", ".csv", ".py", ".sh", ".txt", ".html", ".yml", ".yaml", ".css", ".js", ".mjs"}
 # SSH remote form in old push snippets, not a mailbox.
 IGNORED_EMAILS = {"git@github.com"}
@@ -133,7 +135,8 @@ def scan(root: Path, addresses: set):
             for m in EMAIL_RE.finditer(text)
             if m.group(0).lower() not in addresses and m.group(0).lower() not in IGNORED_EMAILS
         ]
-        phones = PHONE_INTL_RE.findall(text) + PHONE_LOCAL_RE.findall(text)
+        phone_text = VIEWBOX_RE.sub(" ", text)
+        phones = PHONE_INTL_RE.findall(phone_text) + PHONE_LOCAL_RE.findall(phone_text)
         if emails or phones:
             rel = str(path.relative_to(root))
             findings[rel] = (len(emails), len(phones))
@@ -177,6 +180,7 @@ def self_test():
             "version 30fad5ed-fd7f-42b6-80b5-e60bbc15533c\n"
             "git remote add origin git@github.com:example/repo.git\n"
             "newest: v1.0.1344\n2026-12-14 4\n"
+            '<svg viewBox="0 0 1400 900">\n'
         )
         (root / "bad.md").write_text("ping " + secret_email + " or " + secret_phone + " or " + local_phone + "\n")
         owner_file = root / "owner.txt"
