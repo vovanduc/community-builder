@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated:** 2026-12-28
+**Last Updated:** 2026-12-29
 
 ## Đóng phiên 2026-12-28 (chiều): các việc còn mở
 1. **2026-12-30: đăng bài 2** (đã duyệt). Agent không tự chạy theo lịch; anh Đức nhắn "đăng bài 2". Cách làm ở mục dưới.
@@ -17,7 +17,12 @@ Anh Đức đã duyệt đăng bài 2 (app màn hình bếp chạy trên máy) v
 - **Nội dung:** [EN](content/drafts/2026-12-28-amplify-kitchen-bai-2-en.md) và [VI](content/drafts/2026-12-28-amplify-kitchen-bai-2-vi.md). Dòng `[IMAGE: screen]` thay bằng `screen.png`; hai khối mermaid thay bằng `diagram-en-1/2.png` hoặc `diagram-vi-1/2.png` (DEV.to giữ mermaid). Ảnh nằm ở `content/x/2026-12-28-amplify-kitchen/part-2/`, ảnh bìa có bản 5:2 cho X và 16:9 cho Builder Center.
 - **Thứ tự:** Builder Center (bản gốc, chọn series "Building along with a hackathon I can't enter", tags `aws-amplify`, `serverless`, `postgresql`), DEV.to (cùng tên series, canonical về Builder Center), Viblo, X Article (đổi bảng thành danh sách, có sẵn đủ link). Sau đó thêm mục link chéo vào ba bản đầu. Cách làm: [article-pipeline](knowledge/runbooks/article-pipeline.md) bước 10; bằng chứng bài 1 làm mẫu: [bài 1](evidence/blog/2026-12-28-amplify-kitchen-part-1.md).
 - **Đổi sau khi duyệt (2026-12-28):** lệnh `git clone` thêm `--branch part-2`, và đoạn số đơn nói rõ đó là con số ước lượng (lần thêm đơn bị lỗi cũng tốn một số).
-- **Kiểm trước khi đăng:** CI của [amplify-kitchen-screen](https://github.com/vovanduc/amplify-kitchen-screen) còn xanh.
+- **Đã soạn sẵn ngày 2026-12-29**, thân bài giữ nguyên bản đã duyệt; chỉ còn điền link chéo ở các chỗ `https://BUILDER_URL`, `https://DEVTO_URL`, `https://VIBLO_URL`:
+  - Builder Center: dùng nháp EN, chèn ảnh bằng nút "Insert image". Description: "A multi-restaurant order screen on the Amplify Gen 3 local stack: row level security, order ids that leaked a neighbour's sales, and a migration that applied nothing."
+  - DEV.to: nháp chưa công khai, id `5400144`, đã có series, tag, ảnh bìa. Khi đăng: `PUT /api/articles/5400144` với `published: true` và `canonical_url` là link Builder Center. Đừng tạo bài mới.
+  - Viblo: [bản có sẵn ảnh](content/viblo/2026-12-28-amplify-kitchen-bai-2.md), tags `aws`, `amplify`, `postgresql`, `nextjs`.
+  - X: [article.md](content/x/2026-12-28-amplify-kitchen/part-2/article.md), phải có 3 ảnh và 7 khối code. Tiêu đề đổi "with no AWS account" thành "no AWS account" để còn 99 ký tự, vì X giới hạn 100. Chưa thử ngôn ngữ `typescript` trong hộp chèn code; nếu `xBuildArticle` báo "lang not picked" thì đổi thành `text`.
+- **Kiểm trước khi đăng:** CI của [amplify-kitchen-screen](https://github.com/vovanduc/amplify-kitchen-screen) còn xanh. Ngày 2026-12-29: CI xanh, tag `part-2` đúng commit đã test, cả bốn kênh còn đăng nhập và chưa có bản nào của bài.
 - **Sau khi đăng:** ghi bằng chứng, chạy `evidence/blog/check-engagement.sh`, rồi xem bài 3 (đã viết xong ngày 2026-12-28, chờ anh Đức duyệt; xem `progress.md`).
 
 Hướng mở rộng sang Google và nền tảng khác do phiên Orca "Google expansion research" làm riêng; phiên này không đụng vào.
