@@ -2,7 +2,7 @@
 title: "Postgres, sign-in and an API in under 20 seconds with no AWS account: a kitchen screen on Amplify Gen 3"
 date: 2026-12-28
 topic: Serverless × AWS — building a multi-restaurant order screen on the Amplify Gen 3 local stack
-status: draft
+status: published
 serves: [aws-cb]
 canonical_hub: AWS Builder Center
 series: "Building along with a hackathon I can't enter, part 2"
@@ -151,3 +151,10 @@ ok   A finishes it
 ## What's missing
 
 The kitchen has to press Refresh. A cook with wet hands won't, so this isn't a kitchen screen yet. New accounts don't confirm their email either, and I haven't deployed any of it, so I can't say how it behaves on AWS.
+
+## This post on other sites
+
+* [AWS Builder Center](https://builder.aws.com/content/3OAn1KVTwn1zSyxkldijOOLgIRg/postgres-sign-in-and-an-api-in-under-seconds-with-no-aws-account-a-kitchen-screen-on-amplify-gen): the original
+* [DEV.to](https://dev.to/vovanduc/postgres-sign-in-and-an-api-in-under-20-seconds-with-no-aws-account-a-kitchen-screen-on-amplify-1hg0)
+* [Viblo](https://viblo.asia/p/postgres-dang-nhap-va-api-trong-chua-toi-20-giay-khong-can-tai-khoan-aws-man-hinh-bep-tren-amplify-gen-3-wlVmR9P145Z): Vietnamese version
+* [X Article](https://x.com/leebin89/article/2138091111243722929)

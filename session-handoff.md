@@ -1,37 +1,15 @@
 # Session Handoff
 
-**Last Updated:** 2026-12-29
+**Last Updated:** 2026-12-30
 
-## Đóng phiên 2026-12-29
-- Bài 2 Amplify chưa đăng. Khi anh Đức nhắn đăng, dùng gói đã chuẩn bị cho ngày 2026-12-30 ở mục dưới.
-- Treg đã chạy được trên máy. Tra [runbook Treg](knowledge/runbooks/treg-research.md) trước khi tìm ý bài: dùng lượt miễn phí, ưu tiên Reddit và X. [Kết quả quét](evidence/blog/2026-12-29-treg-google-research.md) và [danh sách ý chờ](content/index.md) không đổi điều kiện bắt đầu bài so Amplify với Firestore: đợi nộp đơn AWS và đăng bài 4.
-
-## Đóng phiên 2026-12-28 (chiều): các việc còn mở
-1. **2026-12-30: đăng bài 2** (đã duyệt). Agent không tự chạy theo lịch; anh Đức nhắn "đăng bài 2". Cách làm ở mục dưới.
-2. **2027-01-02: đăng bài 3** (ngày do agent đề xuất). Anh Đức trả lời «ok rồi» ngày 2026-12-28 sau khi được hỏi duyệt bài và ngày; hỏi lại một câu trước khi bấm đăng. Nháp, ảnh và code: `progress.md`.
-3. **Trước khi nộp đơn AWS Community Builders** (dự kiến mở đầu tháng 1/2027): anh Đức tự viết lại câu trả lời A1–A6 bằng giọng của mình ([hồ sơ](roadmap/aws-community-builders-2027-application.md) mục 4). Nhắc anh khi `aws-cb-watch` báo mở đơn.
+## Đóng phiên 2026-12-30: các việc còn mở
+Bài 2 series Amplify (app màn hình bếp chạy trên máy) đã đăng đủ bốn kênh ([link và cách kiểm](evidence/blog/2026-12-30-amplify-kitchen-part-2.md)), nên không đăng lại. Thứ tự và cách đăng bài 3 làm như bài 2: [article-pipeline](knowledge/runbooks/article-pipeline.md) bước 10.
+1. **2027-01-02: đăng bài 3** (mười lỗi phân quyền; ngày do agent đề xuất). Anh Đức trả lời «ok rồi» ngày 2026-12-28 sau khi được hỏi duyệt bài và ngày; hỏi lại một câu trước khi bấm đăng. Nháp, ảnh và code: `progress.md`. Bài chỉ thử trên máy, chưa thử trên AWS thật, và có ghi rõ điều đó.
+2. **Câu hỏi của Ahmed dưới phần 8 AWS Emulator: đã khép, không cần làm thêm.** Anh Đức chốt ngày 2026-12-30: đo được gì thì báo, không đo được thì nêu lý do rồi thôi. Emulator không trả metric `FailedInvokeEventCount` và máy không có phiên AWS thật; đã trả lời Ahmed kết quả và giới hạn này ([số đo](evidence/aws-emulator/2026-12-30/failed-invoke-event-count/README.md)).
+3. **Trước khi nộp đơn AWS Community Builders** (dự kiến mở đầu tháng 1/2027): anh Đức tự viết lại câu trả lời A1–A6 bằng giọng của mình ([hồ sơ](roadmap/aws-community-builders-2027-application.md) mục 4). Ngày 2026-12-30 đơn chưa mở. Nhắc anh khi `aws-cb-watch` báo mở đơn.
 4. **Bài 4** (tự cập nhật màn hình bếp, hỏi định kỳ so với WebSocket) chưa bắt đầu. **Bài 6–7** cần tài khoản AWS của anh Đức.
-5. **Bài 3 chưa thử trên AWS thật**, chỉ trên máy; bài có ghi rõ.
-6. Backend trên máy đã dừng, dữ liệu thử còn trong Docker. Chạy lại: `aws amplifygen3 local run` trong `~/Code/amplify-kitchen-screen`.
-
-## Việc hẹn ngày 2026-12-30: đăng bài 2 series Amplify
-Anh Đức đã duyệt đăng bài 2 (app màn hình bếp chạy trên máy) vào **ngày 2026-12-30** («làm như đề xuất», 2026-12-28), đủ 4 kênh và có link chéo. Không đăng sớm hơn. Trước khi đăng, kiểm chưa có bản nào của bài này trên các kênh.
-
-- **Nội dung:** [EN](content/drafts/2026-12-28-amplify-kitchen-bai-2-en.md) và [VI](content/drafts/2026-12-28-amplify-kitchen-bai-2-vi.md). Dòng `[IMAGE: screen]` thay bằng `screen.png`; hai khối mermaid thay bằng `diagram-en-1/2.png` hoặc `diagram-vi-1/2.png` (DEV.to giữ mermaid). Ảnh nằm ở `content/x/2026-12-28-amplify-kitchen/part-2/`, ảnh bìa có bản 5:2 cho X và 16:9 cho Builder Center.
-- **Thứ tự:** Builder Center (bản gốc, chọn series "Building along with a hackathon I can't enter", tags `aws-amplify`, `serverless`, `postgresql`), DEV.to (cùng tên series, canonical về Builder Center), Viblo, X Article (đổi bảng thành danh sách, có sẵn đủ link). Sau đó thêm mục link chéo vào ba bản đầu. Cách làm: [article-pipeline](knowledge/runbooks/article-pipeline.md) bước 10; bằng chứng bài 1 làm mẫu: [bài 1](evidence/blog/2026-12-28-amplify-kitchen-part-1.md).
-- **Đổi sau khi duyệt (2026-12-28):** lệnh `git clone` thêm `--branch part-2`, và đoạn số đơn nói rõ đó là con số ước lượng (lần thêm đơn bị lỗi cũng tốn một số).
-- **Đã soạn sẵn ngày 2026-12-29**, thân bài giữ nguyên bản đã duyệt; chỉ còn điền link chéo ở các chỗ `https://BUILDER_URL`, `https://DEVTO_URL`, `https://VIBLO_URL`:
-  - Builder Center: dùng nháp EN, chèn ảnh bằng nút "Insert image". Description: "A multi-restaurant order screen on the Amplify Gen 3 local stack: row level security, order ids that leaked a neighbour's sales, and a migration that applied nothing."
-  - DEV.to: nháp chưa công khai, id `5400144`, đã có series, tag, ảnh bìa. Khi đăng: `PUT /api/articles/5400144` với `published: true` và `canonical_url` là link Builder Center. Đừng tạo bài mới.
-  - Viblo: [bản có sẵn ảnh](content/viblo/2026-12-28-amplify-kitchen-bai-2.md), tags `aws`, `amplify`, `postgresql`, `nextjs`.
-  - X: [article.md](content/x/2026-12-28-amplify-kitchen/part-2/article.md), phải có 3 ảnh và 7 khối code. Tiêu đề đổi "with no AWS account" thành "no AWS account" để còn 99 ký tự, vì X giới hạn 100. Chưa thử ngôn ngữ `typescript` trong hộp chèn code; nếu `xBuildArticle` báo "lang not picked" thì đổi thành `text`.
-- **Kiểm trước khi đăng:** CI của [amplify-kitchen-screen](https://github.com/vovanduc/amplify-kitchen-screen) còn xanh. Ngày 2026-12-29: CI xanh, tag `part-2` đúng commit đã test, cả bốn kênh còn đăng nhập và chưa có bản nào của bài.
-- **Sau khi đăng:** ghi bằng chứng, chạy `evidence/blog/check-engagement.sh`, rồi xem bài 3 (đã viết xong ngày 2026-12-28, chờ anh Đức duyệt; xem `progress.md`).
-
-Hướng mở rộng sang Google đã có [báo cáo nghiên cứu](docs/specs/2026-12-28-google-expansion-research.md) và mục F014 trong `feature_list.json`.
-
-## Chốt 2026-12-28: đã trả lời Ahmed trên AWS Builder Center
-Câu trả lời cho Shaik Mohammad Azlan Ahmed dưới phần 8 đã đăng ngày 2026-12-28, nên không đăng lại ([nội dung và cách kiểm](evidence/blog/2026-12-25-aws-emulator-builder-center.md)). Việc kế: xem anh ấy có trả lời tiếp không, và làm tiếp mục «Recommended Next Step» đầu `progress.md` (hồ sơ AWS Community Builders đã cập nhật, chờ anh Đức duyệt).
+5. Backend Amplify trên máy đã dừng, dữ liệu thử còn trong Docker. Chạy lại: `aws amplifygen3 local run` trong `~/Code/amplify-kitchen-screen`.
+6. Bài so Amplify với Firestore (F014) đợi nộp đơn AWS và đăng bài 4 ([nghiên cứu](docs/specs/2026-12-28-google-expansion-research.md)). Tra [runbook Treg](knowledge/runbooks/treg-research.md) trước khi tìm ý bài mới.
 
 ## Chốt phiên 2026-12-26
 Bài về sandbox AWS miễn phí đã đăng đủ Builder Center (bản gốc), DEV.to, Viblo và X ([bằng chứng](evidence/blog/2026-12-26-aws-sandbox-bedrock-embeddings.md)). Việc kế nằm ở mục «Recommended Next Step» của `progress.md`.

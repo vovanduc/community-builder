@@ -68,5 +68,14 @@ Tài khoản "Duc Vo" đã trả lời bình luận của Ahmed dưới [phần 
 >
 > Have you used it?
 
+### Ahmed trả lời tiếp (2026-12-29)
+API bình luận công khai của Builder Center trả về phản hồi `3O94aFQ6djONHBoJZB7jdWOxEqD` lúc 18:08:30 (giờ Việt Nam) dưới câu trả lời của Duc Vo. Nguyên văn:
+
+> No, I haven't used it. I'd settle the counting question with one batch of ten where only b-3 fails, then check whether FailedInvokeEventCount moves by 1 or by 10 on that first attempt.
+
+Đã chạy phép thử ngày 2026-12-30 trên emulator: metric không có datapoint nào, nên chưa biết là 1 hay 10 ([số đo và script](../aws-emulator/2026-12-30/failed-invoke-event-count/README.md)). Tài khoản "Duc Vo" đã trả lời cùng ngày (bình luận `3OAnZbTZoAlDZYJsBi83LdoGWqI`, đọc lại qua API công khai):
+
+> Thanks, that was a clean test. I tried it on AWS Emulator 1.0.1344 with EventCount on: one invocation took all 10 messages, only b-3 failed, and no retries had run. CloudWatch showed InvokedEventCount = 10 and DeletedEventCount = 9, but returned no datapoint for FailedInvokeEventCount. That’s missing data, not zero. I still can’t say whether it’s 1 or 10 on AWS itself.
+
 ## Phục vụ
 AWS Community Builders (hạng mục Serverless): bài nằm trên kênh chính chủ của AWS, gắn với hồ sơ Builder ID mà AWS xem khi xét đơn.

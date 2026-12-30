@@ -1,0 +1,15 @@
+Version: 1.0.1344
+mapping {'BatchSize': 10, 'MetricsConfig': {'Metrics': ['EventCount']}, 'FunctionResponseTypes': ['ReportBatchItemFailures']}
+invocations=1; records=10; every receiveCount=1; credits=9; b-3 not credited; visibility=300s
+FailedInvokeEventCount dimension names ['EventSourceMappingUUID'] mapping time series 0 sums []
+InvokedEventCount dimension names ['EventSourceMappingUUID'] mapping time series 1 sums [10.0]
+PolledEventCount dimension names ['EventSourceMappingUUID'] mapping time series 1 sums [10.0]
+DeletedEventCount dimension names ['EventSourceMappingUUID'] mapping time series 1 sums [9.0]
+FailedInvokeEventCount dimension names ['EventSourceMappingUUID'] mapping time series 0 sums []
+InvokedEventCount dimension names ['EventSourceMappingUUID'] mapping time series 1 sums [10.0]
+PolledEventCount dimension names ['EventSourceMappingUUID'] mapping time series 1 sums [10.0, 0.0]
+DeletedEventCount dimension names ['EventSourceMappingUUID'] mapping time series 1 sums [9.0]
+FailedInvokeEventCount dimension names ['EventSourceMappingUUID'] mapping time series 0 sums []
+InvokedEventCount dimension names ['EventSourceMappingUUID'] mapping time series 1 sums [10.0]
+PolledEventCount dimension names ['EventSourceMappingUUID'] mapping time series 1 sums [10.0, 0.0]
+DeletedEventCount dimension names ['EventSourceMappingUUID'] mapping time series 1 sums [9.0]

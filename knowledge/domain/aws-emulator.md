@@ -45,6 +45,7 @@ Log: [evidence/aws-emulator/2026-12-24/spike/](../../evidence/aws-emulator/2026-
 - **SQS → Lambda khớp docs:** lỗi trong hàm làm cả batch hiện lại; `ReportBatchItemFailures` chỉ trả message hỏng; DLQ sau `maxReceiveCount`; tạo mapping khi timeout hàm lớn hơn visibility timeout bị từ chối; đổi `FunctionResponseTypes` bằng `update-event-source-mapping` có hiệu lực ngay; `start-message-move-task` chuyển message từ DLQ về queue gốc.
 - **Concurrency không giống AWS:** batch size 1, 20 message, hàm ngủ 1 giây → tối đa 18 lượt chồng nhau; batch size 10 → 2. AWS bắt đầu với 5 batch đồng thời ([docs](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html)). 20 lần gửi trùng song song qua API được gom vào 2–3 lần gọi, nên cuộc đua kiểm-rồi-ghi không tự xảy ra; lab 08 phải ép bằng điểm dừng `RACE_BARRIER`.
 - Tên biến môi trường Lambda 1 ký tự (`Q`) bị từ chối, giống AWS.
+- **Metric của event source mapping (2026-12-30):** bật `MetricsConfig: EventCount` thì CloudWatch có `PolledEventCount`, `InvokedEventCount` và `DeletedEventCount`, nhưng không có datapoint `FailedInvokeEventCount` khi một batch hỏng một phần. Đừng dùng emulator để thử cảnh báo dựa trên metric này ([số đo](../../evidence/aws-emulator/2026-12-30/failed-invoke-event-count/README.md)).
 
 # Hành vi cần nhớ khi viết bài lab
 - **Bedrock không chạy mô hình.** `Converse` và `InvokeModel` trả về đúng khung câu trả lời và đếm token, nhưng text là "No language model runs in this emulator". Bài AI cần inference thật thì phải dùng Bedrock thật hoặc một mô hình chạy local.

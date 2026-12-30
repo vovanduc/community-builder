@@ -1,0 +1,17 @@
+== 1. IAM roles
+== 2. DynamoDB: wh-orders, wh-points, wh-runs
+CREATING
+CREATING
+CREATING
+== 3. SQS: wh-payments (visibility 19 s) -> wh-payments-dlq after 3 receives
+https://127.0.0.1:9661/000000000000/wh-payments
+== 4. Lambda functions (python3.12)
+arn:aws:lambda:us-east-1:000000000000:function:wh-receiver
+arn:aws:lambda:us-east-1:000000000000:function:wh-worker
+== 5. Event source mapping wh-payments -> wh-worker (batch 10, window 1 s, partial batch response)
+ready: mapping Enabled
+== 6. HTTP API wh-api
+POST /payments/webhook
+$default
+
+Done. Webhook: https://127.0.0.1:9663/payments/webhook

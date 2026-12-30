@@ -2,7 +2,7 @@
 channel: Viblo
 source: ../drafts/2026-12-28-amplify-kitchen-bai-2-vi.md
 tags: [aws, amplify, postgresql, nextjs]
-status: ready
+status: published
 ---
 
 # Postgres, đăng nhập và API trong chưa tới 20 giây, không cần tài khoản AWS: màn hình bếp trên Amplify Gen 3
@@ -128,5 +128,6 @@ Bếp phải tự bấm Refresh. Người đang ướt tay sẽ không bấm, n�
 
 ## Bài này trên các nền tảng khác
 
-* [AWS Builder Center](https://BUILDER_URL): bản tiếng Anh, bản gốc
-* [DEV.to](https://DEVTO_URL): bản tiếng Anh
+* [AWS Builder Center](https://builder.aws.com/content/3OAn1KVTwn1zSyxkldijOOLgIRg/postgres-sign-in-and-an-api-in-under-seconds-with-no-aws-account-a-kitchen-screen-on-amplify-gen): bản tiếng Anh, bản gốc
+* [DEV.to](https://dev.to/vovanduc/postgres-sign-in-and-an-api-in-under-20-seconds-with-no-aws-account-a-kitchen-screen-on-amplify-1hg0): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2138091111243722929)

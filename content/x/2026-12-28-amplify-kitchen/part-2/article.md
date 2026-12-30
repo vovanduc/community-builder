@@ -2,7 +2,7 @@
 channel: X Article (@leebin89)
 source: ../../../drafts/2026-12-28-amplify-kitchen-bai-2-en.md
 cover: cover.png (1500x600)
-status: ready
+status: published
 ---
 
 # Postgres, sign-in and an API in under 20 seconds, no AWS account: a kitchen screen on Amplify Gen 3
@@ -140,6 +140,6 @@ The kitchen has to press Refresh. A cook with wet hands won't, so this isn't a k
 
 ## This post on other sites
 
-- [AWS Builder Center](https://BUILDER_URL), the original
-- [DEV.to](https://DEVTO_URL)
-- [Viblo](https://VIBLO_URL), in Vietnamese
+- [AWS Builder Center](https://builder.aws.com/content/3OAn1KVTwn1zSyxkldijOOLgIRg/postgres-sign-in-and-an-api-in-under-seconds-with-no-aws-account-a-kitchen-screen-on-amplify-gen), the original
+- [DEV.to](https://dev.to/vovanduc/postgres-sign-in-and-an-api-in-under-20-seconds-with-no-aws-account-a-kitchen-screen-on-amplify-1hg0)
+- [Viblo](https://viblo.asia/p/postgres-dang-nhap-va-api-trong-chua-toi-20-giay-khong-can-tai-khoan-aws-man-hinh-bep-tren-amplify-gen-3-wlVmR9P145Z), in Vietnamese

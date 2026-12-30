@@ -2,7 +2,7 @@
 title: "Postgres, đăng nhập và API trong chưa tới 20 giây, không cần tài khoản AWS: màn hình bếp trên Amplify Gen 3"
 date: 2026-12-28
 topic: Serverless × AWS, dựng màn hình đơn cho nhiều quán trên bộ chạy máy của Amplify Gen 3
-status: draft
+status: published
 serves: [aws-cb]
 source_en: ""
 series: "Làm theo một hackathon mình không được thi, phần 2"
@@ -150,3 +150,9 @@ Bước "B can't finish it" đáng xem kỹ. Lệnh sửa của B không báo l�
 ## Còn thiếu gì
 
 Bếp phải tự bấm Refresh. Người đang ướt tay sẽ không bấm, nên đây chưa phải màn hình bếp thật. Tài khoản mới cũng chưa phải xác nhận email, và mình chưa deploy gì, nên chưa nói được nó chạy trên AWS ra sao.
+
+## Bài này trên các nền tảng khác
+
+* [AWS Builder Center](https://builder.aws.com/content/3OAn1KVTwn1zSyxkldijOOLgIRg/postgres-sign-in-and-an-api-in-under-seconds-with-no-aws-account-a-kitchen-screen-on-amplify-gen): bản tiếng Anh, bản gốc
+* [DEV.to](https://dev.to/vovanduc/postgres-sign-in-and-an-api-in-under-20-seconds-with-no-aws-account-a-kitchen-screen-on-amplify-1hg0): bản tiếng Anh
+* [X Article](https://x.com/leebin89/article/2138091111243722929): bản tiếng Anh
