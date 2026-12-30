@@ -17,6 +17,9 @@ Bài "Postgres, sign-in and an API in under 20 seconds with no AWS account: a ki
 - X Article: `api.fxtwitter.com` trả 200, 3 MEDIA, 7 MARKDOWN, 6 LINK, đoạn cuối đúng. Bài đang ghim trên trang cá nhân.
 - Trước khi đăng: CI của [amplify-kitchen-screen](https://github.com/vovanduc/amplify-kitchen-screen) xanh, tag `part-2` trỏ tới commit `1a9e1f6` đã qua CI ([run](https://github.com/vovanduc/amplify-kitchen-screen/actions/runs/52229469613)).
 
+## Bình luận trên Builder Center
+KingChi khen bài lúc 09:00 ngày 2026-12-30 (`3OAp0D7glnb8i6t8fL0YopdtzRk`) và mong màn hình bếp tự cập nhật; không hỏi gì. Đã like và trả lời lúc 10:36 cùng ngày (`3OB0mnHqHyPsoBHKhuWrMS2TadU`, anh Đức duyệt nội dung), nên không trả lời lại. Câu trả lời có nói sẽ đo hỏi định kỳ so với WebSocket trong một bài sau, tức bài 4 của series.
+
 ## Phục vụ
 AWS Community Builders (hạng mục Serverless).
 
